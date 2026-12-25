@@ -1,0 +1,176 @@
+/* ==========================================================================
+   MandoLab · ajustes de aspecto
+   Diálogo de acento, tipografía y colores de conductor.
+   ========================================================================== */
+
+.dialog--settings { width: min(600px, calc(100vw - 32px)); }
+
+.setting-block + .setting-block {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.setting-hint {
+  margin: 8px 0 0;
+  color: var(--text-3);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Acentos ---------------------------------------------------------------- */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+
+.swatch:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.swatch[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.swatch-dot[data-dot="teal"] { background: #0f9d94; }
+.swatch-dot[data-dot="verde"] { background: #3f8f4a; }
+.swatch-dot[data-dot="azul"] { background: #2f6fbf; }
+.swatch-dot[data-dot="morado"] { background: #7a5bc4; }
+.swatch-dot[data-dot="naranja"] { background: #c2701c; }
+
+/* Tipografías ------------------------------------------------------------ */
+.font-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.font-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease);
+}
+
+.font-option:hover { border-color: var(--border-strong); }
+
+.font-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.font-sample {
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.font-option[aria-pressed="true"] .font-sample { color: var(--accent-strong); }
+
+.font-name { font-size: 11px; }
+
+.font-option[data-setting-font="sistema"] .font-sample {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+.font-option[data-setting-font="humanista"] .font-sample {
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, Verdana, sans-serif;
+}
+
+.font-option[data-setting-font="neutra"] .font-sample {
+  font-family: "Helvetica Neue", Arial, "Segoe UI", system-ui, sans-serif;
+}
+
+.font-option[data-setting-font="redonda"] .font-sample {
+  font-family: Verdana, Tahoma, "Segoe UI", sans-serif;
+}
+
+/* Cables ----------------------------------------------------------------- */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.check-row input {
+  width: 15px;
+  height: 15px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.wire-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.wire-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-line {
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--wire-l1);
+}
+
+.legend-line.is-l2 { background: var(--wire-l2); }
+.legend-line.is-l3 { background: var(--wire-l3); }
+.legend-line.is-n { background: var(--wire-n); }
+.legend-line.is-pe {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--wire-pe) 0 6px,
+    var(--wire-pe-dash) 6px 12px
+  );
+}

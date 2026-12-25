@@ -1,0 +1,312 @@
+/* ==========================================================================
+   MandoLab · estilos base
+   Tokens, reset, estructura general, barra superior y controles comunes.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --bg: #e9eff1;
+  --surface: #ffffff;
+  --surface-2: #f6f9fa;
+  --surface-3: #edf3f5;
+  --canvas-bg: #f7fafb;
+  --border: #dde7ea;
+  --border-strong: #c9d8de;
+
+  --text: #13242c;
+  --text-2: #526873;
+  --text-3: #637c87;
+
+  --accent: #0f9d94;
+  --accent-strong: #0b7f78;
+  --accent-soft: #dff4f1;
+  --primary-bg: #0b7f78;
+  --primary-bg-hover: #096b65;
+  --primary-fg: #ffffff;
+
+  --danger: #c43d3d;
+  --danger-soft: #fbeaea;
+  --warning: #a86a12;
+  --warning-soft: #fdf3df;
+  --success: #16794f;
+  --success-soft: #e3f6ec;
+
+  /* Estados de simulación: bobina/cable energizado y lámpara encendida. */
+  --hot: #d4483b;
+  --hot-soft: #fbe9e7;
+  --lit: #e8a01f;
+
+  /* Conductores: solo se usan al simular, si los colores están activos. */
+  --wire-l1: #a2582a;
+  --wire-l2: #3c4a50;
+  --wire-l3: #7b8b91;
+  --wire-n: #2f6bbd;
+  --wire-pe: #2f8f4e;
+  --wire-pe-dash: #e2b93b;
+
+  --wire: #37505c;
+  --grid-dot: rgba(24, 62, 74, 0.17);
+  --grid-major: rgba(24, 62, 74, 0.06);
+
+  --shadow-sm: 0 1px 2px rgba(16, 36, 44, 0.06);
+  --shadow-md: 0 10px 30px rgba(16, 36, 44, 0.10);
+  --shadow-lg: 0 24px 60px rgba(16, 36, 44, 0.16);
+
+  --radius-sm: 7px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  --topbar-h: 58px;
+  --status-h: 34px;
+  --palette-w: 256px;
+  --inspector-w: 296px;
+  --ease: cubic-bezier(.2, .7, .3, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #091116;
+  --surface: #101b21;
+  --surface-2: #142229;
+  --surface-3: #192a32;
+  --canvas-bg: #0b1419;
+  --border: #22343c;
+  --border-strong: #304750;
+  --text: #e7f0f3;
+  --text-2: #a5bac3;
+  --text-3: #78929c;
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-soft: #103a37;
+  --primary-bg: #2dd4bf;
+  --primary-bg-hover: #5eead4;
+  --primary-fg: #04211d;
+  --danger: #f08080;
+  --danger-soft: #33191b;
+  --warning: #e5b567;
+  --warning-soft: #2e2414;
+  --success: #6ee7b7;
+  --success-soft: #0f2b22;
+  --hot: #ff7a6c;
+  --hot-soft: #3a1d1b;
+  --lit: #ffc861;
+  --wire-l1: #e09a63;
+  --wire-l2: #dfe7ea;
+  --wire-l3: #95a6ad;
+  --wire-n: #7fb2ff;
+  --wire-pe: #6fcf8b;
+  --wire-pe-dash: #f2cf5b;
+  --wire: #b7cbd3;
+  --grid-dot: rgba(190, 226, 236, 0.15);
+  --grid-major: rgba(190, 226, 236, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* Reset mínimo ------------------------------------------------------------ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: var(--accent-strong); }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Estructura ------------------------------------------------------------- */
+.app {
+  display: grid;
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--status-h);
+  height: 100vh;
+  min-width: 980px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: var(--palette-w) minmax(0, 1fr) var(--inspector-w);
+  min-height: 0;
+  transition: grid-template-columns 0.22s var(--ease);
+}
+
+/* Paneles plegables (fase 43). La columna se cierra a 0 y el lienzo ocupa su
+   sitio; las asas del lienzo permiten volver a abrir cada panel por separado.
+   El selector con :root gana a los anchos de los medios de comunicación. */
+:root[data-palette="closed"] { --palette-w: 0px; }
+:root[data-inspector="closed"] { --inspector-w: 0px; }
+
+/* Barra superior --------------------------------------------------------- */
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(19, 36, 44, 0.02);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 198px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.brand:hover .brand-name { color: var(--accent-strong); }
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(145deg, #14aca1, #096d68);
+  box-shadow: 0 4px 12px rgba(11, 127, 120, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.logo svg { width: 21px; height: 21px; }
+.logo--lg { width: 52px; height: 52px; border-radius: 14px; }
+.logo--lg svg { width: 30px; height: 30px; }
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.brand-accent { color: var(--accent-strong); }
+
+.brand-sub {
+  margin-top: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.project-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+  flex: none;
+}
+
+.project-chip .icon { width: 14px; height: 14px; color: var(--text-3); }
+
+.project-name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.project-tag {
+  padding-left: 7px;
+  border-left: 1px solid var(--border-strong);
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.topbar-sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 5px;
+  background: var(--border);
+  flex: none;
+}
+
+.topbar-spacer { flex: 1 1 auto; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+

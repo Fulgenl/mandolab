@@ -1,0 +1,110 @@
+/* ==========================================================================
+   MandoLab · símbolos
+   Trazos de los símbolos SVG, estados de reposo/activo y terminales.
+   Los colores salen de los tokens: el tema oscuro los hereda solo.
+   ========================================================================== */
+
+.sym {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+  overflow: visible;
+}
+
+.sym-line,
+.sym-box,
+.sym-circle,
+.sym-ellipse {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sym-box { stroke-width: 1.8; }
+.sym-ellipse { stroke-width: 1.3; }
+
+.sym-dash {
+  stroke-dasharray: 4 3;
+  stroke-width: 1.4;
+}
+
+.sym-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.sym-source {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.sym-lamp { fill: none; }
+
+.sym-text {
+  fill: currentColor;
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: auto;
+}
+
+.sym-device {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sym-motor { font-size: 15px; font-weight: 700; }
+.sym-motor-small { font-size: 9.5px; font-weight: 600; }
+.sym-micro { font-size: 8px; font-weight: 700; }
+
+.sym-tag {
+  fill: var(--text-2);
+  font-size: 8.5px;
+  font-weight: 600;
+  text-anchor: start;
+}
+
+/* Contactos de potencia: trazo más grueso. */
+.sym-power .sym-line { stroke-width: 2.6; }
+
+/* Seta de emergencia: el casquete se distingue en rojo. */
+.sym-emergency .sym-line { stroke: var(--danger); }
+
+/* Estados ---------------------------------------------------------------- */
+.is-active .sym-line,
+.is-active .sym-box,
+.is-active .sym-circle {
+  stroke: var(--hot);
+}
+
+.is-active .sym-text { fill: var(--hot); }
+
+.is-lit .sym-line,
+.is-lit .sym-circle {
+  stroke: var(--lit);
+}
+
+.is-lit .sym-lamp {
+  fill: var(--lit);
+  fill-opacity: 0.35;
+}
+
+/* Terminales superpuestos ------------------------------------------------ */
+.sym-term {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 1.4;
+}
+
+.sym-term-label {
+  fill: var(--accent-strong);
+  font-family: var(--font);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

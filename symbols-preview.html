@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Símbolos · MandoLab</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/barra.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/controles.css">
+  <link rel="stylesheet" href="css/simbolos.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="stylesheet" href="css/paginas-simbolos.css">
+</head>
+<body class="page">
+  <header class="page-top">
+    <div class="page-top-inner">
+      <a class="page-brand" href="index.html">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h5l3 5h6"/><path d="M5 17h4"/><path d="M19 12V7"/>
+            <circle cx="5" cy="7" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="9" cy="17" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Mando<span class="brand-accent">Lab</span></span>
+          <span class="brand-sub">Simulador de esquemas</span>
+        </span>
+      </a>
+      <nav class="page-nav" aria-label="Navegación">
+        <a class="page-link" href="index.html">Volver al editor</a>
+        <a class="page-link" href="tests.html">Pruebas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <p class="page-eyebrow">Símbolos · fase 2</p>
+    <h1>Símbolos del catálogo</h1>
+    <p class="lead">
+      Los 49 símbolos del catálogo, dibujados desde cero sobre una rejilla de 20 px y
+      revisables aquí en sus estados de reposo y activo. Cada tarjeta indica el tamaño, los
+      terminales y el identificador que usará el editor.
+    </p>
+
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div>
+        <strong>Criterios de dibujo.</strong> Trazos inspirados en UNE-EN 60617, sin recursos del
+        programa de referencia. Los contactos se dibujan abiertos en reposo y cerrados en activo;
+        las protecciones, al contrario: cerradas en reposo y disparadas en activo. El rojo marca
+        el estado activo; el ámbar, la lámpara encendida.
+      </div>
+    </div>
+
+    <div class="preview-toolbar">
+      <label class="switch">
+        <input type="checkbox" id="show-terminals" checked>
+        <span>Mostrar terminales</span>
+      </label>
+      <span class="preview-summary" id="preview-total">Cargando…</span>
+    </div>
+
+    <div id="preview-sections"></div>
+
+    <p class="page-foot">
+      MandoLab · v1.0.1 · los símbolos se colocan, se cablean, se numeran y llevan valores de placa.
+    </p>
+  </main>
+
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <script src="js/components/catalog.js"></script>
+  <script src="js/components/symbols.js"></script>
+  <script src="js/components/symbols-proteccion.js"></script>
+  <script src="js/components/symbols-mando.js"></script>
+  <script src="js/components/symbols-carga.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const CADE = window.CADE || {};
+      const host = document.getElementById('preview-sections');
+      const total = document.getElementById('preview-total');
+      const toggle = document.getElementById('show-terminals');
+
+      if (!CADE.Catalog || !CADE.Symbols || !host) return;
+
+      function stateFigure(item, active, caption, showTerminals) {
+        const def = CADE.Symbols.get(item.type);
+        const figure = document.createElement('figure');
+        figure.className = 'symbol-state';
+
+        const stage = document.createElement('div');
+        stage.className = 'symbol-stage';
+        stage.innerHTML = CADE.Symbols.render(item.type, {
+          active: active,
+          terminals: showTerminals
+        });
+
+        // Escala común: los símbolos pequeños no se hinchan y los altos caben.
+        const svg = stage.querySelector('svg');
+        if (svg && def) {
+          const scale = Math.min(1.2, 130 / def.h);
+          svg.style.height = Math.round(def.h * scale) + 'px';
+        }
+
+        const label = document.createElement('figcaption');
+        label.textContent = caption;
+
+        figure.appendChild(stage);
+        figure.appendChild(label);
+        return figure;
+      }
+
+      function card(item, showTerminals) {
+        const def = CADE.Symbols.get(item.type);
+        const article = document.createElement('article');
+        article.className = 'symbol-card';
+
+        const head = document.createElement('header');
+        head.className = 'symbol-card-head';
+
+        const name = document.createElement('h3');
+        name.className = 'symbol-name';
+        name.textContent = item.name;
+
+        const type = document.createElement('code');
+        type.className = 'symbol-type';
+        type.textContent = item.type;
+
+        head.appendChild(name);
+        head.appendChild(type);
+
+        const states = document.createElement('div');
+        states.className = 'symbol-states';
+        const withStates = Boolean(def && def.states);
+
+        if (!withStates) states.className += ' symbol-states--single';
+
+        states.appendChild(stateFigure(item, false, withStates ? 'Reposo' : 'Símbolo', showTerminals));
+        if (withStates) states.appendChild(stateFigure(item, true, 'Activo', showTerminals));
+
+        const foot = document.createElement('footer');
+        foot.className = 'symbol-foot';
+
+        const size = document.createElement('span');
+        size.textContent = (def ? def.w + ' × ' + def.h : '—') + ' px';
+
+        const terminals = document.createElement('span');
+        terminals.className = 'symbol-terms';
+        terminals.textContent = def
+          ? def.terminals.length + ' term. · ' + def.terminals.map(function (t) {
+              return t.label || t.id;
+            }).join(' · ')
+          : '';
+
+        foot.appendChild(size);
+        foot.appendChild(terminals);
+
+        article.appendChild(head);
+        article.appendChild(states);
+        article.appendChild(foot);
+        return article;
+      }
+
+      function build() {
+        const showTerminals = toggle.checked;
+        host.textContent = '';
+
+        CADE.Catalog.categories.forEach(function (category) {
+          const section = document.createElement('section');
+          section.className = 'preview-section';
+
+          const head = document.createElement('div');
+          head.className = 'preview-section-head';
+
+          const title = document.createElement('h2');
+          title.textContent = category.name;
+
+          const count = document.createElement('span');
+          count.className = 'preview-count';
+          count.textContent = String(category.items.length);
+
+          head.appendChild(title);
+          head.appendChild(count);
+
+          const grid = document.createElement('div');
+          grid.className = 'symbol-grid';
+
+          category.items.forEach(function (item) {
+            grid.appendChild(card(item, showTerminals));
+          });
+
+          section.appendChild(head);
+          section.appendChild(grid);
+          host.appendChild(section);
+        });
+
+        const drawn = CADE.Symbols.list().length;
+        total.textContent = CADE.Catalog.count() + ' símbolos · ' + drawn +
+          ' dibujados · rejilla de ' + CADE.Symbols.grid + ' px';
+      }
+
+      toggle.addEventListener('change', build);
+      build();
+    })();
+  </script>
+</body>
+</html>

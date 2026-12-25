@@ -1,0 +1,89 @@
+/* ==========================================================================
+   MandoLab · acentos y tipografías
+   Solo cambian tokens: el resto del tema (fondos, textos, símbolos) no se toca.
+   Se cargan después de estilo.css para que sus reglas ganen a :root.
+   ========================================================================== */
+
+/* Acentos alternativos ----------------------------------------------------
+   Teal es el color de la casa y vive en estilo.css. */
+
+[data-accent="verde"] {
+  --accent: #3f8f4a;
+  --accent-strong: #2f7239;
+  --accent-soft: #e4f3e6;
+  --primary-bg: #2f7239;
+  --primary-bg-hover: #275f30;
+}
+
+[data-accent="azul"] {
+  --accent: #2f6fbf;
+  --accent-strong: #255a9c;
+  --accent-soft: #e3eefb;
+  --primary-bg: #255a9c;
+  --primary-bg-hover: #1e4c85;
+}
+
+[data-accent="morado"] {
+  --accent: #7a5bc4;
+  --accent-strong: #6346a8;
+  --accent-soft: #efe9fb;
+  --primary-bg: #6346a8;
+  --primary-bg-hover: #543b91;
+}
+
+[data-accent="naranja"] {
+  --accent: #c2701c;
+  --accent-strong: #a25a12;
+  --accent-soft: #fbeee0;
+  --primary-bg: #a25a12;
+  --primary-bg-hover: #8a4c0e;
+}
+
+[data-theme="dark"][data-accent="verde"] {
+  --accent: #6ee7a0;
+  --accent-strong: #86efac;
+  --accent-soft: #11301b;
+  --primary-bg: #4ade80;
+  --primary-bg-hover: #86efac;
+  --primary-fg: #04211d;
+}
+
+[data-theme="dark"][data-accent="azul"] {
+  --accent: #7db3ff;
+  --accent-strong: #a5c9ff;
+  --accent-soft: #122a44;
+  --primary-bg: #5a9bf0;
+  --primary-bg-hover: #7db3ff;
+  --primary-fg: #041f38;
+}
+
+[data-theme="dark"][data-accent="morado"] {
+  --accent: #b9a0f5;
+  --accent-strong: #cbb6ff;
+  --accent-soft: #241a3a;
+  --primary-bg: #9b7cf0;
+  --primary-bg-hover: #b9a0f5;
+  --primary-fg: #170a2e;
+}
+
+[data-theme="dark"][data-accent="naranja"] {
+  --accent: #f0b060;
+  --accent-strong: #ffc987;
+  --accent-soft: #33240f;
+  --primary-bg: #e0912f;
+  --primary-bg-hover: #f0b060;
+  --primary-fg: #241505;
+}
+
+/* Tipografías: solo familias que ya están en el sistema. */
+[data-font="humanista"] {
+  --font: "Trebuchet MS", "Segoe UI", Tahoma, Verdana, sans-serif;
+}
+
+[data-font="neutra"] {
+  --font: "Helvetica Neue", Arial, "Segoe UI", system-ui, sans-serif;
+}
+
+[data-font="redonda"] {
+  --font: Verdana, Tahoma, "Segoe UI", sans-serif;
+}

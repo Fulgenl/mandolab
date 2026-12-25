@@ -1,0 +1,241 @@
+/* ==========================================================================
+   MandoLab · lienzo y capas flotantes
+   Rejilla, SVG, guía de inicio, diálogos y avisos.
+   ========================================================================== */
+
+.canvas-area {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  isolation: isolate;
+}
+
+/* Rejilla: puntos cada 20 px de mundo y líneas cada 100 px. La posición y el
+   tamaño los actualiza canvas.js mediante variables CSS. */
+.canvas-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--grid-dot) 1.05px, transparent 1.3px);
+  background-size: var(--cell, 20px) var(--cell, 20px);
+  background-position: var(--gx, 0) var(--gy, 0);
+}
+
+.canvas-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size:
+    calc(var(--cell, 20px) * 5) calc(var(--cell, 20px) * 5);
+  background-position: var(--gx5, 0) var(--gy5, 0);
+}
+
+.canvas-area.grid-coarse .canvas-grid { background-image: none; }
+.canvas-area.grid-off .canvas-grid { display: none; }
+
+.canvas-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: default;
+  outline: none;
+}
+
+.canvas-svg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.canvas-area.is-pan-ready .canvas-svg { cursor: grab; }
+.canvas-area.is-panning .canvas-svg { cursor: grabbing; }
+.canvas-area.is-panning { user-select: none; }
+
+/* Arrastrar una pieza desde la paleta (fase 35): el lienzo se enmarca para
+   dejar claro que ahí se puede soltar. No captura el puntero. */
+.canvas-area.is-drop-target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 2px dashed var(--accent);
+  pointer-events: none;
+}
+
+/* Guía de inicio --------------------------------------------------------- */
+.welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), visibility 0.2s var(--ease);
+}
+
+.welcome-card {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 26px 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  transition: transform 0.2s var(--ease);
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 24px;
+  left: 24px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.65;
+}
+
+.welcome.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome.is-hidden .welcome-card {
+  transform: translateY(6px) scale(0.99);
+  pointer-events: none;
+}
+
+.welcome-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-3);
+}
+
+.welcome-close:hover { background: var(--surface-3); color: var(--text); }
+.welcome-close .icon { width: 16px; height: 16px; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 8px;
+  color: var(--accent-strong);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.welcome h1 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.welcome-text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.hint kbd { background: var(--surface); }
+
+.hint .icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--accent-strong);
+  stroke-width: 1.8;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Soltar un archivo (fase 34): el aviso flota centrado mientras se arrastra
+   un archivo y desaparece al soltarlo. No captura el ratón ni tapa el
+   diálogo: los modales van por encima. */
+.drop-hint {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: min(440px, calc(100vw - 48px));
+  padding: 22px 30px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  pointer-events: none;
+}
+
+.drop-hint[hidden] { display: none; }
+
+.drop-hint strong {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.drop-hint span {
+  color: var(--text-3);
+  font-size: 12px;
+}

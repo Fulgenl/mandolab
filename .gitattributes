@@ -1,0 +1,10 @@
+# Conservar los archivos byte a byte, sin cambiar finales de linea.
+* -text
+
+# Fuera del paquete para usuarios (git archive)
+.gitattributes export-ignore
+AGENTS.md export-ignore
+docs export-ignore
+tests.html export-ignore
+symbols-preview.html export-ignore
+*selftest*.js export-ignore

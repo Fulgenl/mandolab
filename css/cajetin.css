@@ -1,0 +1,77 @@
+/* ==========================================================================
+   MandoLab · cajetín del plano en la ficha «Proyecto»
+   Bloque «Cajetín del plano» (fase 54), botón para crearlo (fase 57),
+   selector de formato y giro de hoja (fase 58) y medidas propias guardadas
+   (fase 59). Vive aparte de paneles.css para no pasar de ~400 líneas.
+   ========================================================================== */
+
+/* Cajetín del plano (fase 54): se ve si el proyecto trae meta.sheet. Cuando
+   no lo trae se ofrece el botón para crearlo (fase 57). */
+.sheet-block {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.sheet-create {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.sheet-create .btn {
+  width: 100%;
+}
+
+.sheet-swap {
+  width: 100%;
+  margin: 0 0 4px;
+}
+
+.sheet-create .card-hint {
+  margin-top: 6px;
+}
+
+.sheet-title {
+  margin: 0 0 8px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sheet-block .field {
+  margin-bottom: 7px;
+}
+
+.sheet-block .card-hint {
+  margin-top: 4px;
+}
+
+/* Medida propia de hoja (fase 59): nombre para guardarla y botón para quitarla. */
+.sheet-own {
+  margin: 6px 0 4px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.sheet-own .field {
+  margin-bottom: 6px;
+}
+
+.sheet-own-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.sheet-own-actions .btn {
+  flex: 1;
+  padding: 0 8px;
+}
+
+.sheet-own .card-hint {
+  margin-top: 6px;
+}

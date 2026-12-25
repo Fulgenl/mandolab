@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guía de MandoLab</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/guia.css">
+</head>
+<body class="guide-page">
+  <main class="guide">
+    <header>
+      <h1>Guía de MandoLab</h1>
+      <p>Dibuja un esquema eléctrico de mando, ponlo en marcha y mira qué pasa. No hace falta instalar nada
+        ni tener conexión: abre <code>index.html</code> y ya está.</p>
+      <p><a href="index.html">Abrir MandoLab</a></p>
+    </header>
+
+    <nav aria-label="Contenido">
+      <ol>
+        <li><a href="#probar">Verlo funcionar en un minuto</a></li>
+        <li><a href="#primero">Tu primer circuito</a></li>
+        <li><a href="#entender">Cómo se lee un esquema de mando</a></li>
+        <li><a href="#simular">Simular</a></li>
+        <li><a href="#paginas">Varias páginas</a></li>
+        <li><a href="#cade">Traer un plano de CADe SIMU</a></li>
+        <li><a href="#guardar">Guardar e imprimir</a></li>
+        <li><a href="#problemas">Si algo no funciona</a></li>
+        <li><a href="#limites">Lo que no hace</a></li>
+      </ol>
+    </nav>
+
+    <section id="probar">
+      <h2>1. Verlo funcionar en un minuto</h2>
+      <ol>
+        <li>Pulsa <strong>Ver ejemplos</strong> y carga «Marcha y paro con enclavamiento».</li>
+        <li>Pulsa <kbd>F5</kbd> para ejecutarlo.</li>
+        <li>Haz clic en el pulsador de marcha del dibujo. El contactor entra, la lámpara se enciende y sigue así al soltar.</li>
+        <li>Haz clic en el pulsador de paro. La lámpara se apaga.</li>
+      </ol>
+      <figure>
+        <img src="img/marcha-paro.svg" alt="Esquema de marcha y paro con enclavamiento">
+        <figcaption>Marcha y paro con enclavamiento, uno de los diez ejemplos.</figcaption>
+      </figure>
+    </section>
+
+    <section id="primero">
+      <h2>2. Tu primer circuito</h2>
+      <p>Una lámpara con su interruptor:</p>
+      <ol>
+        <li>En la lista de la izquierda, haz clic en <strong>Fuente monofásica</strong> y después en el lienzo.</li>
+        <li>Coloca igual un <strong>Interruptor</strong> y una <strong>Lámpara / piloto</strong>.</li>
+        <li>Haz clic en el borne <strong>L</strong> de la fuente y luego en el borne <strong>1</strong> del
+          interruptor. Ya tienes el primer cable.</li>
+        <li>Une el borne <strong>2</strong> del interruptor con el borne de arriba de la lámpara, y el de abajo
+          con el borne <strong>N</strong> de la fuente.</li>
+        <li>Pulsa <kbd>F5</kbd> y haz clic en el interruptor. La lámpara se enciende.</li>
+      </ol>
+      <p>Para corregir: arrastra una pieza para moverla, <kbd>R</kbd> la gira, <kbd>Supr</kbd> la borra y
+        <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace. <kbd>Esc</kbd> cancela un cable a medias.</p>
+    </section>
+
+    <section id="entender">
+      <h2>3. Cómo se lee un esquema de mando</h2>
+      <p>Casi todos tienen dos partes. La <strong>potencia</strong> lleva la corriente al motor. El
+        <strong>mando</strong> decide cuándo: es un circuito pequeño con pulsadores, sensores y bobinas.</p>
+      <dl>
+        <dt>Bobina y contactos</dt>
+        <dd>Un contactor se dibuja repartido: la bobina en el mando y sus contactos donde hagan falta. Se
+          reconocen porque llevan el mismo nombre, por ejemplo KM1. Cuando la bobina recibe tensión, se mueven
+          todos a la vez.</dd>
+        <dt>NA y NC</dt>
+        <dd>NA es normalmente abierto: no deja pasar hasta que se acciona. NC es normalmente cerrado: deja pasar
+          hasta que se acciona. Un botón de marcha suele ser NA y uno de paro, NC.</dd>
+        <dt>Enclavamiento</dt>
+        <dd>Un contacto NA del propio contactor, en paralelo con el pulsador de marcha. Mantiene la bobina
+          alimentada cuando sueltas el botón.</dd>
+        <dt>Relé térmico</dt>
+        <dd>Protege el motor de una sobrecarga. Al disparar, su contacto 95-96 se abre y corta el mando; el 97-98
+          se cierra y suele encender un piloto de avería.</dd>
+        <dt>Protecciones</dt>
+        <dd>El magnetotérmico y el fusible cortan un cortocircuito. El diferencial corta una fuga a tierra.</dd>
+      </dl>
+      <p>Para seguir un esquema, empieza en la fase L del mando y avanza hasta la bobina: todo lo que haya en
+        medio tiene que estar cerrado para que el contactor entre.</p>
+    </section>
+
+    <section id="simular">
+      <h2>4. Simular</h2>
+      <ul>
+        <li><kbd>F5</kbd> ejecuta. Los cables con tensión y las piezas activas cambian de color.</li>
+        <li>Acciona pulsadores, selectores y sensores con un clic en el dibujo o desde el panel de la derecha.</li>
+        <li>En ese panel también puedes provocar una sobrecarga, disparar una protección y rearmarla.</li>
+        <li>Junto a cada bobina aparecen los contactos que mueve. Pulsa uno para ir a él.</li>
+        <li><strong>Revisar el esquema</strong> busca bornes sin cable, contactos sin bobina y nombres repetidos.</li>
+      </ul>
+    </section>
+
+    <section id="paginas">
+      <h2>5. Varias páginas</h2>
+      <p>Pulsa <strong>+ Página</strong> bajo el lienzo para separar, por ejemplo, potencia y mando. Doble clic en
+        una pestaña le cambia el nombre. Una bobina mueve sus contactos aunque estén en otra página.</p>
+      <p>Para continuar un cable en otra página, pon una pieza <strong>Enlace</strong> en cada una con el mismo
+        nombre: son el mismo punto eléctrico.</p>
+    </section>
+
+    <section id="cade">
+      <h2>6. Traer un plano de CADe SIMU</h2>
+      <p>Arrastra el archivo <code>.cad</code> al lienzo. Las piezas se recolocan y los cables se vuelven a trazar,
+        así que el dibujo no queda idéntico, pero la conexión es la del plano.</p>
+      <p>Lee el informe que aparece: dice qué piezas no se reconocieron y qué cables del plano original no llegan a
+        tocarse. Esos huecos no se unen solos; si son un descuido, cabléalos tú. También se admiten archivos
+        <code>.dxf</code> de texto.</p>
+    </section>
+
+    <section id="guardar">
+      <h2>7. Guardar e imprimir</h2>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> guarda el proyecto en un archivo <code>.json</code>. En Chrome y Edge se
+          escribe siempre sobre el mismo; en Firefox y Safari se descarga una copia cada vez.</li>
+        <li><strong>Exportar</strong> crea un PDF, un SVG o un PNG. El PDF lleva todas las páginas; el SVG y el PNG,
+          solo la que estás viendo.</li>
+        <li><strong>Lista</strong> da las piezas y los cables, y se puede exportar a una hoja de cálculo.</li>
+        <li>Si cierras sin guardar, al volver se te ofrece recuperar el borrador. Se guarda en ese navegador
+          durante 14 días: no sustituye a guardar el archivo.</li>
+      </ul>
+    </section>
+
+    <section id="problemas">
+      <h2>8. Si algo no funciona</h2>
+      <dl>
+        <dt>Pulso un mando y no pasa nada</dt>
+        <dd>Comprueba que la simulación está en marcha (<kbd>F5</kbd>).</dd>
+        <dt>Un contactor no entra</dt>
+        <dd>Pulsa «Revisar el esquema». Lo más habitual es un borne sin cable, un térmico disparado o un contacto
+          NC abierto en el camino.</dd>
+        <dt>Dos cables se cruzan y no conectan</dt>
+        <dd>Es lo correcto: un cruce no une. Para unirlos, empieza o termina el cable haciendo clic sobre el otro.</dd>
+        <dt>Un contacto no sigue a su bobina</dt>
+        <dd>Selecciónalo y escribe en «Dispositivo» el mismo nombre que la bobina.</dd>
+        <dt>La simulación se detiene al editar</dt>
+        <dd>Es normal cuando cambias piezas o cables. Vuelve a pulsar <kbd>F5</kbd>.</dd>
+      </dl>
+    </section>
+
+    <section id="limites">
+      <h2>9. Lo que no hace</h2>
+      <p>MandoLab sirve para aprender, diseñar y comprobar la lógica de un esquema. No calcula caídas de tensión,
+        secciones de cable ni corrientes de cortocircuito, y no incluye autómatas ni neumática.</p>
+      <p class="guide-warning"><strong>Antes de montar una instalación real, el esquema debe revisarlo un técnico
+        cualificado.</strong> Que funcione en la simulación no garantiza que sea seguro ni reglamentario.</p>
+    </section>
+  </main>
+</body>
+</html>

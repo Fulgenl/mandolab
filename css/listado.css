@@ -1,0 +1,239 @@
+/* ==========================================================================
+   MandoLab · lista de piezas y cables
+   Tablas del inventario: categorías, referencias pulsables y cables (fase 21).
+   ========================================================================== */
+
+.dialog--parts { width: min(880px, calc(100vw - 32px)); }
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.parts-block { margin-top: 0; min-width: 0; }
+
+.parts-subtitle {
+  margin: 0 0 6px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.parts-scroll {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Las dos tablas se desplazan dentro de su caja: el diálogo no crece sin fin.
+   En pantallas bajas la caja se encoge para no anidar dos barras de desplazamiento. */
+#parts-components,
+#parts-wires {
+  max-height: clamp(180px, 38vh, 320px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#parts-components thead th,
+#parts-wires thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.parts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.parts-table th,
+.parts-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  vertical-align: top;
+}
+
+.parts-table thead th {
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.parts-table tbody tr:last-child td,
+.parts-table tbody tr:last-child th { border-bottom: 0; }
+
+.parts-table .parts-cat th {
+  padding-top: 9px;
+  padding-bottom: 5px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.parts-type {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.parts-refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.parts-ref {
+  padding: 2px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s var(--ease), background 0.14s var(--ease),
+    color 0.14s var(--ease);
+}
+
+.parts-ref:hover {
+  border-color: var(--accent);
+  background: var(--surface-3);
+  color: var(--accent);
+}
+
+.parts-ref:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* El número de cable también es un botón (fase 56): misma píldora y cifra
+   centrada, para que la columna «#» siga alineada a la derecha. */
+.parts-wire-ref {
+  min-width: 30px;
+  padding: 2px 7px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.parts-endpoint.is-free {
+  color: var(--text-3);
+  font-style: italic;
+}
+
+.parts-table .is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Orden de las tablas (fase 38) ------------------------------------------ */
+.parts-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.parts-sort:hover { color: var(--accent); }
+
+.parts-sort:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.parts-sort-arrow {
+  font-size: 8px;
+  line-height: 1;
+}
+
+.parts-table thead th.is-sorted { color: var(--accent); }
+
+.parts-empty {
+  margin: 0;
+  padding: 14px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* Buscador del inventario (fase 36) -------------------------------------- */
+.parts-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  transition: border-color 0.14s var(--ease);
+}
+
+.parts-search:focus-within { border-color: var(--accent); }
+
+.parts-search .icon {
+  flex: none;
+  color: var(--text-3);
+}
+
+.parts-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.parts-search-input::placeholder { color: var(--text-3); }
+.parts-search-input:focus { outline: none; }
+
+.parts-search-clear {
+  flex: none;
+  padding: 3px 9px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.parts-search-clear:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.parts-search-clear[hidden] { display: none; }
+
+@media (max-width: 720px) {
+  .parts-grid { grid-template-columns: 1fr; }
+  #parts-wires { max-height: 220px; }
+}

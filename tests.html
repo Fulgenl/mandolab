@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Pruebas del entorno · MandoLab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f9d94'/%3E%3Cpath d='M6 21h5l3-10 4 14 3-11h5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/barra.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/controles.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body class="page">
+  <header class="page-top">
+    <div class="page-top-inner">
+      <a class="page-brand" href="index.html">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h5l3 5h6"/><path d="M5 17h4"/><path d="M19 12V7"/>
+            <circle cx="5" cy="7" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="9" cy="17" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Mando<span class="brand-accent">Lab</span></span>
+          <span class="brand-sub">Simulador de esquemas</span>
+        </span>
+      </a>
+      <nav class="page-nav" aria-label="Navegación">
+        <a class="page-link" href="index.html">Volver al editor</a>
+        <a class="page-link" href="symbols-preview.html">Símbolos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <p class="page-eyebrow">Pruebas</p>
+    <h1>Comprobaciones del entorno</h1>
+    <p class="lead">
+      Esta página verifica que el navegador tiene todo lo necesario para el editor y que los módulos
+      base se cargan sin errores. No se envía ningún dato a ninguna parte: todo ocurre aquí.
+    </p>
+
+    <div class="callout">
+      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+      <div>
+        <strong>Fases 1 a 68.</strong> Estas son comprobaciones del entorno, de la estructura, de los
+        símbolos, del motor de simulación, de la geometría del editor, del reloj conectado al
+        lienzo, de las propiedades de temporizadores y protecciones, de los valores eléctricos de
+        las cargas, de los sensores de proceso, del guardado y la exportación (SVG, PNG y PDF
+        vectorial con su hoja de la lista), de la importación de CADe SIMU y DXF, de los paneles
+        plegables, de los atajos y el perfil de interfaz, de la galería de ejemplos, de la lista
+        de piezas y cables, de la alineación, del encuadre de la selección y de las notas. Las pruebas resuelven
+        circuitos reales de mando, protección y potencia.
+      </div>
+    </div>
+
+    <section class="summary" id="summary" aria-live="polite">
+      <div class="summary-score" id="summary-score">—</div>
+      <div>
+        <p class="summary-title" id="summary-title">Ejecutando comprobaciones…</p>
+        <p class="summary-text" id="summary-text">Un momento.</p>
+      </div>
+    </section>
+
+    <div class="section-head section-head--narrow">
+      <h2>Resultados</h2>
+      <button class="btn btn--primary" id="run" type="button">Volver a comprobar</button>
+    </div>
+
+    <div class="test-list" id="results"></div>
+
+    <details class="env">
+      <summary>Entorno del navegador</summary>
+      <pre id="environment">Cargando…</pre>
+    </details>
+
+    <p class="page-foot">
+      MandoLab · v1.0.1 · HTML, CSS y JavaScript puro, sin dependencias.
+    </p>
+  </main>
+
+  <noscript>
+    <p style="max-width: 820px; margin: 0 auto 40px; padding: 0 20px; color: #c43d3d;">
+      Activa JavaScript para ejecutar las comprobaciones.
+    </p>
+  </noscript>
+
+  <!-- Sprite mínimo de iconos -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.5"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 21 20H3z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+
+  <script src="js/components/catalog.js"></script>
+  <script src="js/components/symbols.js"></script>
+  <script src="js/components/symbols-proteccion.js"></script>
+  <script src="js/components/symbols-mando.js"></script>
+  <script src="js/components/symbols-carga.js"></script>
+  <script src="js/engine/net.js"></script>
+  <script src="js/engine/devices.js"></script>
+  <script src="js/engine/values.js"></script>
+  <script src="js/engine/solver.js"></script>
+  <script src="js/engine/trips.js"></script>
+  <script src="js/engine/sim.js"></script>
+  <script src="js/engine/index.js"></script>
+  <script src="js/examples/circuits.js"></script>
+  <script src="js/examples/filtro.js"></script>
+  <script src="js/examples/circuits-mas.js"></script>
+  <script src="js/examples/selftest.js"></script>
+  <script src="js/engine/selftest.js"></script>
+  <script src="js/engine/selftest-cargas.js"></script>
+  <script src="js/engine/selftest-potencia.js"></script>
+  <script src="js/engine/selftest-mando.js"></script>
+  <script src="js/io/pages.js"></script>
+  <script src="js/io/project.js"></script>
+  <script src="js/io/files.js"></script>
+  <script src="js/io/export-frame.js"></script>
+  <script src="js/io/export.js"></script>
+  <script src="js/io/export-raster.js"></script>
+  <script src="js/io/pdf.js"></script>
+  <script src="js/io/pdf-lista.js"></script>
+  <script src="js/io/pdf-path.js"></script>
+  <script src="js/io/pdf-estilo.js"></script>
+  <script src="js/io/pdf-svg.js"></script>
+  <script src="js/io/draft.js"></script>
+  <script src="js/io/cade-map.js"></script>
+  <script src="js/io/cade-parse.js"></script>
+  <script src="js/io/cade-gaps.js"></script>
+  <script src="js/io/cade-report.js"></script>
+  <script src="js/io/cade-lanes.js"></script>
+  <script src="js/io/cade-route.js"></script>
+  <script src="js/io/cade-layout.js"></script>
+  <script src="js/io/import-notes.js"></script>
+  <script src="js/io/cade-nets.js"></script>
+  <script src="js/io/cade.js"></script>
+  <script src="js/io/dxf-blocks.js"></script>
+  <script src="js/io/dxf-text.js"></script>
+  <script src="js/io/dxf-parse.js"></script>
+  <script src="js/io/dxf-junctions.js"></script>
+  <script src="js/io/dxf-wires.js"></script>
+  <script src="js/io/dxf.js"></script>
+  <script src="js/io/importar.js"></script>
+  <script src="js/io/importar-selftest.js"></script>
+  <script src="js/io/importar-selftest-planos.js"></script>
+  <script src="js/io/importar-selftest-trazado.js"></script>
+  <script src="js/io/importar-selftest-cajetin.js"></script>
+  <script src="js/io/dxf-selftest.js"></script>
+  <script src="js/io/dxf-selftest-curvas.js"></script>
+  <script src="js/io/index.js"></script>
+  <script src="js/io/exportar.js"></script>
+  <script src="js/ui/util.js"></script>
+  <script src="js/ui/canvas-fit.js"></script>
+  <script src="js/ui/canvas.js"></script>
+  <script src="js/ui/palette.js"></script>
+  <script src="js/ui/layout.js"></script>
+  <script src="js/ui/layout-keys.js"></script>
+  <script src="js/ui/paneles.js"></script>
+  <script src="js/ui/atajos.js"></script>
+  <script src="js/ui/ajustes.js"></script>
+  <script src="js/ui/perfil.js"></script>
+  <script src="js/ui/wire-labels.js"></script>
+  <script src="js/ui/editor-render.js"></script>
+  <script src="js/ui/editor-route.js"></script>
+  <script src="js/ui/editor-note-render.js"></script>
+  <script src="js/ui/cross-refs.js"></script>
+  <script src="js/ui/hojas.js"></script>
+  <script src="js/ui/editor-project.js"></script>
+  <script src="js/ui/editor-model.js"></script>
+  <script src="js/ui/editor-wires.js"></script>
+  <script src="js/ui/editor-notes.js"></script>
+  <script src="js/ui/editor-clipboard.js"></script>
+  <script src="js/ui/editor-sheet.js"></script>
+  <script src="js/ui/editor-align.js"></script>
+  <script src="js/ui/editor-device.js"></script>
+  <script src="js/ui/editor-frame.js"></script>
+  <script src="js/ui/editor-junction.js"></script>
+  <script src="js/ui/wire-colors.js"></script>
+  <script src="js/ui/editor-layers.js"></script>
+  <script src="js/ui/editor-view.js"></script>
+  <script src="js/ui/editor-status.js"></script>
+  <script src="js/ui/editor.js"></script>
+  <script src="js/ui/editor-pointer.js"></script>
+  <script src="js/ui/editor-keys.js"></script>
+  <script src="js/ui/note-inline.js"></script>
+  <script src="js/ui/paginas.js"></script>
+  <script src="js/ui/sim-notices.js"></script>
+  <script src="js/ui/simulation.js"></script>
+  <script src="js/ui/sim-rows.js"></script>
+  <script src="js/ui/sim-panel.js"></script>
+  <script src="js/ui/inspector-cards.js"></script>
+  <script src="js/ui/inspector-note.js"></script>
+  <script src="js/ui/inspector.js"></script>
+  <script src="js/ui/archivo.js"></script>
+  <script src="js/ui/cajetin.js"></script>
+  <script src="js/ui/borrador.js"></script>
+  <script src="js/ui/ejemplos.js"></script>
+  <script src="js/ui/listado.js"></script>
+  <script src="js/ui/listado-texto.js"></script>
+  <script src="js/ui/listado-tablas.js"></script>
+  <script src="js/ui/listado-panel.js"></script>
+  <script src="js/ui/revision.js"></script>
+  <script src="js/ui/revision-panel.js"></script>
+  <script src="js/ui/importar-informe.js"></script>
+  <script src="js/ui/importar.js"></script>
+  <script src="js/ui/soltar.js"></script>
+  <script src="js/ui/arrastrar-piezas.js"></script>
+  <script src="js/ui/atajos-ui.js"></script>
+
+  <script src="js/ui/selftest-base.js"></script>
+  <script src="js/ui/selftest-editor.js"></script>
+  <script src="js/ui/selftest-view.js"></script>
+  <script src="js/ui/selftest-sim.js"></script>
+  <script src="js/ui/selftest-export.js"></script>
+  <script src="js/ui/selftest-files.js"></script>
+  <script src="js/ui/selftest-list.js"></script>
+  <script src="js/ui/selftest-sheet.js"></script>
+  <script src="js/ui/selftest-ui.js"></script>
+  <script src="js/ui/selftest-profile.js"></script>
+  <script src="js/ui/selftest-align.js"></script>
+  <script src="js/ui/selftest-notes.js"></script>
+  <script src="js/ui/selftest-robust.js"></script>
+  <script src="js/ui/selftest-review.js"></script>
+  <script src="js/ui/selftest-pages.js"></script>
+  <script src="js/ui/selftest-drag.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CADE = window.CADE || {};
+      const resultsEl = document.getElementById('results');
+      const summaryEl = document.getElementById('summary');
+      const scoreEl = document.getElementById('summary-score');
+      const titleEl = document.getElementById('summary-title');
+      const textEl = document.getElementById('summary-text');
+      const runButton = document.getElementById('run');
+
+      /* Las comprobaciones del editor viven en js/ui/selftest-*.js (fase 66). */
+      const checks = (CADE.Tests && Array.isArray(CADE.Tests.checks))
+        ? CADE.Tests.checks.slice()
+        : [];
+
+      /* Las pruebas del motor viven en js/engine/selftest.js. */
+      if (CADE.engine && Array.isArray(CADE.engine.tests)) {
+        Array.prototype.push.apply(checks, CADE.engine.tests);
+      }
+
+      /* Los ejemplos traen sus propias comprobaciones (fases 20 y 31). */
+      if (CADE.Examples && Array.isArray(CADE.Examples.tests)) {
+        Array.prototype.push.apply(checks, CADE.Examples.tests);
+      }
+
+      /* La importación trae las suyas (fases 23 a 55). */
+      if (CADE.Import && Array.isArray(CADE.Import.tests)) {
+        Array.prototype.push.apply(checks, CADE.Import.tests);
+      }
+
+      /* Arrastrar un archivo y una pieza (fases 34 y 35). */
+      if (CADE.Tests && Array.isArray(CADE.Tests.drag)) {
+        Array.prototype.push.apply(checks, CADE.Tests.drag);
+      }
+
+      function row(name, ok, detail) {
+        const article = document.createElement('article');
+        article.className = 'test-row ' + (ok ? 'test-row--pass' : 'test-row--fail');
+
+        const icon = document.createElement('span');
+        icon.className = 'test-icon';
+        icon.innerHTML = '<svg class="icon" aria-hidden="true"><use href="' +
+          (ok ? '#i-check' : '#i-warning') + '"></use></svg>';
+
+        const main = document.createElement('div');
+        main.className = 'test-main';
+
+        const title = document.createElement('p');
+        title.className = 'test-name';
+        title.textContent = name;
+
+        const description = document.createElement('p');
+        description.className = 'test-detail';
+        description.textContent = detail;
+
+        main.appendChild(title);
+        main.appendChild(description);
+
+        const status = document.createElement('span');
+        status.className = 'test-status';
+        status.textContent = ok ? 'Correcta' : 'Revisar';
+
+        article.appendChild(icon);
+        article.appendChild(main);
+        article.appendChild(status);
+        return article;
+      }
+
+      function updateSummary(passed, total) {
+        const ok = passed === total;
+        summaryEl.className = 'summary ' + (ok ? 'summary--ok' : 'summary--fail');
+        scoreEl.textContent = passed + '/' + total;
+        titleEl.textContent = ok ? 'Todo listo · MandoLab en marcha' : 'Hay comprobaciones que revisar';
+        textEl.textContent = ok
+          ? 'El navegador puede ejecutar el editor, el motor resuelve circuitos y el proyecto se guarda y se exporta.'
+          : 'Revisa el detalle de los avisos. La interfaz puede seguir funcionando, pero alguna función no estará disponible.';
+      }
+
+      async function runChecks() {
+        resultsEl.textContent = '';
+        let passed = 0;
+
+        for (const check of checks) {
+          let ok = true;
+          let detail = '';
+
+          try {
+            detail = (await check.run()) || 'Correcta';
+          } catch (error) {
+            ok = false;
+            detail = error && error.message ? error.message : String(error);
+          }
+
+          if (ok) passed += 1;
+          resultsEl.appendChild(row(check.name, ok, detail));
+        }
+
+        updateSummary(passed, checks.length);
+      }
+
+      function fillEnvironment() {
+        const environment = document.getElementById('environment');
+        const lines = [
+          'Navegador: ' + navigator.userAgent,
+          'Origen: ' + (location.protocol === 'file:' ? 'file:// (sin servidor)' : location.origin),
+          'Idioma: ' + (navigator.language || 'desconocido'),
+          'Fecha: ' + new Date().toLocaleString('es-ES')
+        ];
+        environment.textContent = lines.join('\n');
+      }
+
+      runButton.addEventListener('click', runChecks);
+
+      runChecks();
+      fillEnvironment();
+    })();
+  </script>
+</body>
+</html>

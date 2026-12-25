@@ -1,0 +1,23 @@
+/* ==========================================================================
+   MandoLab · piezas del mismo dispositivo (fase 64)
+   Marco discontinuo de acento en las hermanas de la pieza seleccionada.
+   Es una guía visual: no captura el puntero ni altera la selección.
+   ========================================================================== */
+
+.device-peer-box {
+  fill: var(--accent);
+  fill-opacity: 0.05;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+/* El botón de la ficha ocupa el ancho de la columna: el texto es largo. */
+.selection-actions--device {
+  margin-top: 6px;
+}
+
+.selection-actions--device .btn {
+  width: 100%;
+}
