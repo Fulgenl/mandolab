@@ -5,7 +5,9 @@
 Editor y simulador de esquemas eléctricos de mando y automatismos. Funciona en el navegador, sin
 instalar nada y sin conexión.
 
-## Empezar
+**[Usar MandoLab en línea](https://fulgenl.github.io/mandolab/)**, sin descargar nada.
+
+## Empezar en tu equipo
 
 1. [Descarga el ZIP](https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip) y descomprime la carpeta entera.
 2. Abre `index.html` con doble clic.
@@ -36,6 +38,13 @@ técnico cualificado.
 
 Abre un aviso en [Issues](https://github.com/Fulgenl/mandolab/issues) y cuenta qué hacías, qué esperabas y qué
 pasó. Si adjuntas un plano, revisa antes que no lleve datos personales: será público.
+
+## Créditos
+
+- **Fulgenl:** idea, dirección del proyecto y pruebas con planos reales.
+- **Claude (Anthropic) y DeepSeek:** programación asistida por inteligencia artificial.
+
+Mencionarlos no implica que Anthropic o DeepSeek respalden el proyecto.
 
 ## Licencia
 
