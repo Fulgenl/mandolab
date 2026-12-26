@@ -158,6 +158,16 @@
     const fontBold = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold ' +
       '/Encoding /WinAnsiEncoding >>');
 
+    /* La letra con cirílico solo entra en el archivo si alguna hoja la pide. */
+    let extraFonts = '';
+    [false, true].forEach(function (bold) {
+      const name = bold ? 'F4' : 'F3';
+      const used = pages.some(function (page) {
+        return String(page.content || '').indexOf('/' + name + ' ') >= 0;
+      });
+      if (used) extraFonts += ' /' + name + ' ' + io.pdfFont.embed(add, bold) + ' 0 R';
+    });
+
     pages.forEach(function (page) {
       const image = page.image || null;
       const box = image
@@ -167,7 +177,7 @@
         ? imageContent(page.width, page.height, box.w, box.h)
         : String(page.content || '');
 
-      let resources = '<< /Font << /F1 ' + font + ' 0 R /F2 ' + fontBold + ' 0 R >> >>';
+      let resources = '<< /Font << /F1 ' + font + ' 0 R /F2 ' + fontBold + ' 0 R' + extraFonts + ' >> >>';
 
       if (image) {
         const imageRef = add([

@@ -92,8 +92,7 @@
     });
   }
 
-  /* Valores de placa de las cargas y consumo cuando están excitadas. La
-     intensidad es la nominal calculada, no una medición del circuito. */
+  /* Tensión, intensidad e impedancia calculadas de cada carga, y su placa. */
   function syncLoads(info) {
     const container = document.getElementById('sim-loads');
     if (!container || !CADE.engine.values) return;
@@ -117,6 +116,7 @@
     }
 
     const snapshot = info && info.snapshot;
+    const measures = snapshot && CADE.engine.medidas.of(project, snapshot);
     const byId = Object.create(null);
     ((snapshot && snapshot.loads) || []).forEach(function (load) {
       byId[load.id] = load;
@@ -133,8 +133,11 @@
 
       row.classList.toggle('is-on', on);
       if (value && rating) {
-        value.textContent = decimal(rating.voltage, 0) + ' V · ' +
-          powerText(rating.power) + ' · ' + decimal(on ? rating.current : 0, 2) + ' A' +
+        const branches = on && measures && measures.loads[component.id];
+        value.textContent = (branches
+          ? CADE.Medidas.loadText(branches)
+          : '0 V · 0,00 A') +
+          ' · placa ' + decimal(rating.voltage, 0) + ' V, ' + powerText(rating.power) +
           loadSuffix(load);
       }
     });

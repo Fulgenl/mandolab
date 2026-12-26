@@ -238,10 +238,13 @@
 
     const tm = [matrix.a, matrix.b, -matrix.c, -matrix.d, ex, ey].map(f).join(' ');
 
-    return 'BT\n' + io.pdfStyle.rgb(text.colour) + ' rg\n/' + (text.bold ? 'F2' : 'F1') +
+    const own = io.pdfFont && io.pdfFont.needed(value);
+    const font = own ? (text.bold ? 'F4' : 'F3') : (text.bold ? 'F2' : 'F1');
+    return 'BT\n' + io.pdfStyle.rgb(text.colour) + ' rg\n/' + font +
       ' ' + f(text.size) + ' Tf\n' +
       (text.spacing ? f(text.spacing) + ' Tc\n' : '') +
-      tm + ' Tm\n' + io.pdfStyle.literal(value) + ' Tj\nET\n';
+      tm + ' Tm\n' +
+      (own ? io.pdfFont.encode(value, text.bold) : io.pdfStyle.literal(value)) + ' Tj\nET\n';
   }
 
   /* Hoja A4 del dibujo: fondo blanco, trazos y texto. Vectorial de verdad. */

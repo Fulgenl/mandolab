@@ -19,6 +19,8 @@ La guía completa está en `guia.html`.
 
 - 49 componentes con símbolos según UNE-EN 60617 y diez esquemas de ejemplo.
 - Simulación de contactores, temporizadores, sensores, térmicos, diferenciales y cortocircuitos.
+- Medidas de voltios, amperios y ohmios, y animación del recorrido de la corriente.
+- Interfaz y PDF en español, inglés, francés, alemán, italiano, portugués y ruso.
 - Proyectos de varias páginas, revisión del esquema y lista de piezas y cables.
 - Importa `.cad` de CADe SIMU y `.dxf` de texto. Exporta PDF, SVG, PNG y CSV.
 - Los datos se quedan en tu equipo: no hay cuentas, telemetría ni servidores.
@@ -42,6 +44,7 @@ pasó. Si adjuntas un plano, revisa antes que no lleve datos personales: será p
 ## Créditos
 
 - **Fulgenl:** idea, dirección del proyecto y pruebas con planos reales.
+- **DejaVu Sans:** letra usada en los PDF en ruso ([licencia](js/io/LICENSE-DejaVu.txt)).
 - **Claude (Anthropic) y DeepSeek:** programación asistida por inteligencia artificial.
 
 Mencionarlos no implica que Anthropic o DeepSeek respalden el proyecto.

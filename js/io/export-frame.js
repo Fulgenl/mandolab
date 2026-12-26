@@ -130,12 +130,23 @@
     return html;
   }
 
+  /* Texto en el idioma de la interfaz. */
+  function t(text) { return CADE.I18n ? CADE.I18n.translate(text) : text; }
+
+  /* Solo el nombre de un ejemplo es nuestro: el que pone el usuario no se toca. */
+  function exampleName(name) {
+    const own = CADE.Examples && CADE.Examples.list().some(function (item) {
+      return item.project && item.project.meta && item.project.meta.name === name;
+    });
+    return own ? t(name) : name;
+  }
+
   /* Número de página en el cajetín, solo si hay varias. */
   function pageMarkup(project, x, y) {
     const total = CADE.Pages.count(project);
     if (total < 2) return '';
-    return '<text class="tb-value" text-anchor="end" x="' + fmt(x) + '" y="' + fmt(y) + '">Pág. ' +
-      (CADE.Pages.current(project) + 1) + ' de ' + total + '</text>';
+    return '<text class="tb-value" text-anchor="end" x="' + fmt(x) + '" y="' + fmt(y) + '">' +
+      esc(t('Pág. ' + (CADE.Pages.current(project) + 1) + ' de ' + total)) + '</text>';
   }
 
   function frameMarkup(box, project) {
@@ -146,10 +157,10 @@
     const h = area.h;
     const sheet = originalSheet(project);
     const name = (sheet && sheet.title) ||
-      (project.meta && project.meta.name) || 'Sin título';
+      (project.meta && project.meta.name) || t('Sin título');
     const date = (sheet && sheet.date) || dateLabel(project.meta && project.meta.modified);
     const size = sheet && sheet.size;
-    const formatLabel = size ? 'Hoja' : 'Esquema';
+    const formatLabel = t(size ? 'Hoja' : 'Esquema');
     const formatValue = size || 'MandoLab';
 
     const tx = x + w - TITLE_W;
@@ -169,15 +180,15 @@
       '<line class="frame-soft" x1="' + fmt(tx) + '" y1="' + fmt(rows[2]) +
       '" x2="' + fmt(tx + TITLE_W) + '" y2="' + fmt(rows[2]) + '"/>' +
       '<text class="tb-name" x="' + fmt(tx + 10) + '" y="' + fmt(ty + 15) + '">' +
-        esc(name) + '</text>' +
+        esc(exampleName(name)) + '</text>' +
       '<text class="tb-label" x="' + fmt(tx + 10) + '" y="' + fmt(ty + 33) + '">' +
         formatLabel + '</text>' +
       '<text class="tb-value" x="' + fmt(tx + 66) + '" y="' + fmt(ty + 33) + '">' +
         esc(formatValue) + '</text>' +
-      '<text class="tb-label" x="' + fmt(tx + 10) + '" y="' + fmt(ty + 53) + '">Fecha</text>' +
+      '<text class="tb-label" x="' + fmt(tx + 10) + '" y="' + fmt(ty + 53) + '">' + t('Fecha') + '</text>' +
       '<text class="tb-value" x="' + fmt(tx + 66) + '" y="' + fmt(ty + 53) + '">' +
         esc(date) + '</text>' +
-      '<text class="tb-label" x="' + fmt(tx + 10) + '" y="' + fmt(ty + 73) + '">Norma</text>' +
+      '<text class="tb-label" x="' + fmt(tx + 10) + '" y="' + fmt(ty + 73) + '">' + t('Norma') + '</text>' +
       '<text class="tb-value" x="' + fmt(tx + 66) + '" y="' + fmt(ty + 73) + '">' +
         'UNE-EN 60617</text>' + pageMarkup(project, tx + TITLE_W - 10, ty + 73);
   }

@@ -217,6 +217,7 @@
       loads: loads,
       nets: network.nets,
       netOf: network.netOf,
+      conducting: conducting,
       maskOf: network.maskOf,
       faults: faults,
       groundFault: faults.some(function (fault) { return fault.kind === 'ground'; }),

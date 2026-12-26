@@ -259,7 +259,28 @@
       '" text-anchor="' + at.anchor + '">' + escapeHtml(String(number)) + '</text>';
   }
 
-  function wireMarkup(wire, selected, live, conductor, number, spot) {
+  /* La lectura va en el centro del tramo más largo, al otro lado del número. */
+  function measureMarkup(points, text) {
+    let best = 1;
+    let length = -1;
+    for (let i = 1; i < points.length; i += 1) {
+      const size = Math.abs(points[i].x - points[i - 1].x) + Math.abs(points[i].y - points[i - 1].y);
+      if (size > length) { length = size; best = i; }
+    }
+    const x = (points[best].x + points[best - 1].x) / 2;
+    const y = (points[best].y + points[best - 1].y) / 2;
+    const flat = points[best].y === points[best - 1].y;
+
+    /* En los tramos verticales se escribe a lo largo, para no pisar al vecino. */
+    const at = flat ? { x: x, y: y + 12 } : { x: x + 10, y: y };
+
+    return '<text class="wire-measure" x="' + fmt(at.x) + '" y="' + fmt(at.y) +
+      '" text-anchor="middle"' +
+      (flat ? '' : ' transform="rotate(-90 ' + fmt(at.x) + ' ' + fmt(at.y) + ')"') + '>' +
+      escapeHtml(text) + '</text>';
+  }
+
+  function wireMarkup(wire, selected, live, conductor, number, spot, measure) {
     const points = (wire.points || []).map(function (point) {
       return { x: point[0], y: point[1] };
     });
@@ -276,11 +297,16 @@
       ? ''
       : 'Cable ' + number + (manual ? ' · número movido a mano' : '');
     const conductorName = cond && names && names.label(cond) ? names.label(cond) : '';
-    const titleText = [heading, conductorName].filter(Boolean).join(' · ');
+    const reading = measure && CADE.Medidas ? CADE.Medidas.wireText(measure) : '';
+    const titleText = [heading, conductorName, reading].filter(Boolean).join(' · ');
     const title = titleText ? '<title>' + escapeHtml(titleText) + '</title>' : '';
 
-    const flow = cond && cond !== 'pe'
-      ? '<polyline class="wire-flow" points="' + attr + '"/>'
+    /* Los puntos solo recorren los cables por los que de verdad pasa corriente,
+       en su sentido; en modo electrones van y vienen con la fase que llevan. */
+    const flow = measure && measure.direction
+      ? '<polyline class="wire-flow' + (measure.direction < 0 ? ' is-reverse' : '') +
+        '" style="--fase:' + fmt(((measure.angle % 360) + 360) % 360 / 360) +
+        '" points="' + attr + '"/>'
       : '';
 
     return '<g class="wire-node' + (selected ? ' is-selected' : '') +
@@ -294,6 +320,7 @@
       '<circle class="wire-junction" cx="' + fmt(first.x) + '" cy="' + fmt(first.y) + '" r="2.6"/>' +
       '<circle class="wire-junction" cx="' + fmt(last.x) + '" cy="' + fmt(last.y) + '" r="2.6"/>' +
       wireNumberMarkup(points, number, spot) +
+      (measure && measure.current ? measureMarkup(points, reading) : '') +
       '</g>';
   }
 

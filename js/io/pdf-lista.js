@@ -57,6 +57,17 @@
     '\u25cf': '\u00b7', '\u25aa': '\u00b7'
   };
 
+  /* Texto en el idioma de la interfaz. */
+  function t(text) { return CADE.I18n ? CADE.I18n.translate(text) : text; }
+
+  /* Solo el nombre de un ejemplo es nuestro: el que pone el usuario no se toca. */
+  function exampleName(name) {
+    const own = CADE.Examples && CADE.Examples.list().some(function (item) {
+      return item.project && item.project.meta && item.project.meta.name === name;
+    });
+    return own ? t(name) : name;
+  }
+
   function num(value) {
     return String(Math.round((Number(value) || 0) * 100) / 100);
   }
@@ -78,7 +89,7 @@
         continue;
       }
 
-      const swapped = SUBSTITUTE[ch];
+      const swapped = SUBSTITUTE[ch] && t(SUBSTITUTE[ch]);
       if (swapped) {
         out += bytesOf(swapped);
         continue;
@@ -131,6 +142,7 @@
     const table = bold ? BOLD : REGULAR;
     let total = 0;
 
+    if (io.pdfFont && io.pdfFont.needed(text)) return io.pdfFont.width(text, size, bold);
     for (const ch of String(text == null ? '' : text)) total += charWidth(ch, table);
     return (total / 1000) * (Number(size) || 10);
   }
@@ -178,9 +190,11 @@
 
   function summaryOf(data) {
     const summary = data.summary;
-    return summary.components + (summary.components === 1 ? ' pieza' : ' piezas') + ' · ' +
-      summary.wires + (summary.wires === 1 ? ' cable' : ' cables') + ' · ' +
-      summary.references + (summary.references === 1 ? ' referencia' : ' referencias');
+    return [
+      t(summary.components + (summary.components === 1 ? ' pieza' : ' piezas')),
+      t(summary.wires + (summary.wires === 1 ? ' cable' : ' cables')),
+      t(summary.references + (summary.references === 1 ? ' referencia' : ' referencias'))
+    ].join(' · ');
   }
 
   /* Contenido de la hoja, como una lista de líneas con su alto y su base. */
@@ -191,37 +205,37 @@
     const lines = [];
 
     lines.push(line(30, 8, [
-      cell(x, fit(name, 17, true, right - x), { size: 17, bold: true })
+      cell(x, fit(exampleName(name), 17, true, right - x), { size: 17, bold: true })
     ]));
     lines.push(line(14, 4, [
-      cell(x, 'Lista de piezas y cables', { size: 9, color: SOFT })
+      cell(x, t('Lista de piezas y cables'), { size: 9, color: SOFT })
     ]));
     lines.push(ruleLine(10));
     lines.push(line(22, 7, [cell(x, summaryOf(data), { size: 9.5, color: SOFT })]));
 
     /* Piezas */
-    lines.push(line(24, 9, [cell(x, 'Piezas', { size: 11, bold: true, color: TEAL })]));
+    lines.push(line(24, 9, [cell(x, t('Piezas'), { size: 11, bold: true, color: TEAL })]));
     lines.push(ruleLine(8));
 
     if (!data.groups.length) {
-      lines.push(line(16, 4, [cell(x, 'Sin piezas.', { size: 9.5, color: SOFT })]));
+      lines.push(line(16, 4, [cell(x, t('Sin piezas.'), { size: 9.5, color: SOFT })]));
     } else {
       /* La cabecera se repite al empezar una hoja de continuación. */
       const pieceCols = [
-        cell(x + 8, 'Tipo', { size: 8, bold: true, color: SOFT }),
-        rightCell(340, 'Cant.', { size: 8, bold: true, color: SOFT }),
-        cell(352, 'Referencias', { size: 8, bold: true, color: SOFT })
+        cell(x + 8, t('Tipo'), { size: 8, bold: true, color: SOFT }),
+        rightCell(340, t('Cant.'), { size: 8, bold: true, color: SOFT }),
+        cell(352, t('Referencias'), { size: 8, bold: true, color: SOFT })
       ];
       lines.push(line(15, 4, pieceCols));
 
       data.groups.forEach(function (group) {
         lines.push(line(19, 6, [
-          cell(x, group.name.toUpperCase(), { size: 9, bold: true })
+          cell(x, t(group.name).toUpperCase(), { size: 9, bold: true })
         ]));
 
         group.rows.forEach(function (row) {
           const item = line(14, 4, [
-            cell(x + 8, fit(row.name, 9.5, false, 236), { size: 9.5 }),
+            cell(x + 8, fit(t(row.name), 9.5, false, 236), { size: 9.5 }),
             rightCell(340, '\u00d7' + row.count, { size: 9.5 }),
             cell(352, fit((row.labels || []).join(', '), 9.5, false, right - 352),
               { size: 9.5, color: SOFT })
@@ -236,27 +250,27 @@
 
     /* Cables */
     lines.push(line(24, 9, [
-      cell(x, 'Cables (' + data.wires.length + ')', { size: 11, bold: true, color: TEAL })
+      cell(x, t('Cables (' + data.wires.length + ')'), { size: 11, bold: true, color: TEAL })
     ]));
     lines.push(ruleLine(8));
 
     if (!data.wires.length) {
-      lines.push(line(16, 4, [cell(x, 'Sin cables.', { size: 9.5, color: SOFT })]));
+      lines.push(line(16, 4, [cell(x, t('Sin cables.'), { size: 9.5, color: SOFT })]));
     } else {
       const wireCols = [
         rightCell(70, '#', { size: 8, bold: true, color: SOFT }),
-        cell(84, 'Desde', { size: 8, bold: true, color: SOFT }),
-        cell(236, 'Hasta', { size: 8, bold: true, color: SOFT }),
-        rightCell(430, 'Tramos', { size: 8, bold: true, color: SOFT }),
-        rightCell(right, 'Longitud', { size: 8, bold: true, color: SOFT })
+        cell(84, t('Desde'), { size: 8, bold: true, color: SOFT }),
+        cell(236, t('Hasta'), { size: 8, bold: true, color: SOFT }),
+        rightCell(430, t('Tramos'), { size: 8, bold: true, color: SOFT }),
+        rightCell(right, t('Longitud'), { size: 8, bold: true, color: SOFT })
       ];
       lines.push(line(15, 4, wireCols));
 
       data.wires.forEach(function (wire) {
         const item = line(14, 4, [
           rightCell(70, String(wire.number), { size: 9 }),
-          cell(84, fit(wire.from.text, 9.5, false, 142), { size: 9.5 }),
-          cell(236, fit(wire.to.text, 9.5, false, 142), { size: 9.5 }),
+          cell(84, fit(t(wire.from.text), 9.5, false, 142), { size: 9.5 }),
+          cell(236, fit(t(wire.to.text), 9.5, false, 142), { size: 9.5 }),
           rightCell(430, String(wire.segments), { size: 9 }),
           rightCell(right, Math.round(wire.length) + ' px', { size: 9 })
         ]);
@@ -272,8 +286,8 @@
     const right = PAGE.w - M.right;
     return [
       line(30, 9, [
-        cell(M.left, fit(name, 10, true, 300), { size: 10, bold: true }),
-        rightCell(right, 'Lista de piezas y cables · continuación',
+        cell(M.left, fit(exampleName(name), 10, true, 300), { size: 10, bold: true }),
+        rightCell(right, t('Lista de piezas y cables · continuación'),
           { size: 8.5, color: SOFT })
       ]),
       ruleLine(10)
@@ -308,10 +322,11 @@
   }
 
   function textOp(item, baseline) {
-    return 'BT\n' + triple(item.color) + ' rg\n/' +
-      (item.bold ? 'F2' : 'F1') + ' ' + num(item.size) + ' Tf\n' +
+    const own = io.pdfFont && io.pdfFont.needed(item.text);
+    const font = own ? (item.bold ? 'F4' : 'F3') : (item.bold ? 'F2' : 'F1');
+    return 'BT\n' + triple(item.color) + ' rg\n/' + font + ' ' + num(item.size) + ' Tf\n' +
       '1 0 0 1 ' + num(item.x) + ' ' + num(baseline) + ' Tm\n' +
-      pdfString(item.text) + ' Tj\nET\n';
+      (own ? io.pdfFont.encode(item.text, item.bold) : pdfString(item.text)) + ' Tj\nET\n';
   }
 
   function ruleOp(y) {
@@ -334,7 +349,7 @@
 
     ops.push(ruleOp(46));
     ops.push(textOp(cell(M.left, 'MandoLab · UNE-EN 60617', { size: 8, color: SOFT }), 32));
-    ops.push(textOp(rightCell(PAGE.w - M.right, 'Página ' + (index + 1) + ' de ' + total,
+    ops.push(textOp(rightCell(PAGE.w - M.right, t('Página ' + (index + 1) + ' de ' + total),
       { size: 8, color: SOFT }), 32));
 
     return ops.join('');
@@ -343,13 +358,13 @@
   function pages(project) {
     const current = project ||
       (CADE.Editor && typeof CADE.Editor.project === 'function' ? CADE.Editor.project() : null) || {};
-    const name = (current.meta && current.meta.name) || 'Sin título';
+    const name = (current.meta && current.meta.name) || t('Sin título');
 
     if (!CADE.PartsList || typeof CADE.PartsList.inventory !== 'function') {
       return [{
         width: PAGE.w,
         height: PAGE.h,
-        content: textOp(cell(M.left, 'La lista no está disponible.', { size: 10 }), 400)
+        content: textOp(cell(M.left, t('La lista no está disponible.'), { size: 10 }), 400)
       }];
     }
 

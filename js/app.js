@@ -10,7 +10,7 @@
   const CADE = global.CADE = global.CADE || {};
 
   CADE.App = {
-    version: '1.0.1',
+    version: '1.1.0',
     ready: false
   };
 

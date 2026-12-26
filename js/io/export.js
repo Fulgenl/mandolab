@@ -31,6 +31,14 @@
   const INK = '#1f2d34';
   const INK_SOFT = '#43565e';
   const WIRE = '#33474f';
+  /* Traduce el contenido de los <text> que genera el programa. */
+  function translated(markup) {
+    if (!CADE.I18n) return markup;
+    return markup.replace(/>([^<>]+)</g, function (whole, text) {
+      return '>' + CADE.I18n.translate(text) + '<';
+    });
+  }
+
   const PAPER = '#ffffff';
   /* Colores normalizados de conductor y estados activos, con los mismos
      valores que los tokens de css/estilo.css. */
@@ -275,7 +283,7 @@
         const active = (color && snapshot && snapshot.active &&
         snapshot.active[component.id]) || false;
         return componentMarkup(component, { active: active }) + (refs[component.id]
-          ? CADE.CrossRefs.markup(refs[component.id], { zoneOf: zones && zones.of })
+          ? translated(CADE.CrossRefs.markup(refs[component.id], { zoneOf: zones && zones.of }))
           : '');
       }).join('');
 

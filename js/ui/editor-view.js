@@ -58,13 +58,22 @@
     const labels = wireLabelSpots(project, refs);
     const first = CADE.Pages.wireOffset(project) + 1;
 
+    const measures = measuresNow();
+
     CADE.Layers.update(wiresLayer, project.wires.map(function (wire, index) {
       return {
         id: wire.id,
         html: Render.wireMarkup(wire, Editor.isSelected(wire.id), isWireLive(wire),
-          conductorOf(wire), index + first, labels[index])
+          conductorOf(wire), index + first, labels[index], measures[wire.id])
       };
     }));
+  }
+
+  /* Tensión, intensidad y sentido de cada cable mientras se simula. */
+  function measuresNow() {
+    const snapshot = state().sim;
+    if (!snapshot || !CADE.engine.medidas) return {};
+    return CADE.engine.medidas.of(Editor.whole(), snapshot).wires;
   }
 
   function drawComponents(refs) {
@@ -168,9 +177,13 @@
       components += heading === 1 ? 'f' : heading === -1 ? 'r' : '-';
     });
 
+    const measures = measuresNow();
     state().project.wires.forEach(function (wire) {
+      const measure = measures[wire.id];
       wires += isWireLive(wire) ? '1' : '0';
       wires += conductorOf(wire).charAt(0);
+      wires += measure ? CADE.Medidas.wireText(measure) + measure.direction +
+        Math.round(measure.angle) + ';' : '-';
     });
 
     return { components: components, wires: wires };

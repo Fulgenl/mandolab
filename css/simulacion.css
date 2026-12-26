@@ -50,6 +50,40 @@
   animation: wire-flow 0.8s linear infinite;
 }
 
+.wire-flow.is-reverse { animation-direction: reverse; }
+
+/* Electrones en alterna: no avanzan, oscilan; el retardo es el desfase. */
+[data-flujo="electrones"] .wire-flow {
+  animation: wire-sway 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--fase, 0) * -1.6s);
+}
+
+@keyframes wire-sway {
+  0%, 100% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: -12; }
+}
+
+.wire-measure {
+  display: none;
+  fill: var(--text);
+  stroke: var(--surface);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-size: 9px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+[data-medidas="si"] .wire-measure { display: inline; }
+
+.sim-view {
+  display: grid;
+  gap: 5px;
+  margin-top: 8px;
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
 @keyframes wire-flow {
   to { stroke-dashoffset: -16.4; }
 }
@@ -280,6 +314,7 @@
 @media (prefers-reduced-motion: reduce) {
   .icon-btn--run.is-on { animation: none; }
   .sim-timer-bar i { transition: none; }
-  .wire-flow { animation: none; opacity: 0; }
+  .wire-flow,
+  [data-flujo] .wire-flow { animation: none; opacity: 0; }
   .is-lit .sym-lamp { animation: none; }
 }

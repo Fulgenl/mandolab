@@ -177,9 +177,16 @@
             const render = CADE.EditorRender;
             const wire = { id: 'w-1', points: [[0, 0], [100, 0]] };
 
-            const live = render.wireMarkup(wire, false, true, 'l1');
+            const current = { voltage: 230, current: 0.26, direction: 1, angle: 0 };
+            const live = render.wireMarkup(wire, false, true, 'l1', 1, null, current);
             if (live.indexOf('wire-flow') === -1) {
-              throw new Error('El cable en tensión no lleva la guía animada');
+              throw new Error('El cable con corriente no lleva la guía animada');
+            }
+            const back = render.wireMarkup(wire, false, true, 'n', 1, null,
+              { voltage: 0, current: 0.26, direction: -1, angle: 0 });
+            if (back.indexOf('is-reverse') === -1) throw new Error('El retorno no se invierte');
+            if (render.wireMarkup(wire, false, true, 'l1').indexOf('wire-flow') !== -1) {
+              throw new Error('En tensión sin corriente no debe haber flujo');
             }
 
             const rest = render.wireMarkup(wire, false, false, '');
@@ -192,7 +199,7 @@
               throw new Error('La tierra no debe llevar flujo animado');
             }
 
-            return 'Los conductores de fase y neutro muestran puntos en movimiento; la tierra no';
+            return 'Solo se mueven los puntos donde pasa corriente y en su sentido';
           }
         },
         {
