@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fulgenl.github.io/mandolab/presentacion.html</loc></url>
+  <url><loc>https://fulgenl.github.io/mandolab/presentacion-en.html</loc></url>
+  <url><loc>https://fulgenl.github.io/mandolab/presentacion-fr.html</loc></url>
+  <url><loc>https://fulgenl.github.io/mandolab/presentacion-de.html</loc></url>
+  <url><loc>https://fulgenl.github.io/mandolab/presentacion-it.html</loc></url>
+  <url><loc>https://fulgenl.github.io/mandolab/presentacion-pt.html</loc></url>
+  <url><loc>https://fulgenl.github.io/mandolab/presentacion-ru.html</loc></url>
   <url><loc>https://fulgenl.github.io/mandolab/</loc></url>
   <url><loc>https://fulgenl.github.io/mandolab/guia.html</loc></url>
 </urlset>

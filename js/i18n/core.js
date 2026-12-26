@@ -151,6 +151,8 @@
   function preferred() {
     var saved = null;
     try { saved = window.localStorage.getItem(STORE); } catch (e) { saved = null; }
+    var asked = /[?&]lang=([a-z]{2})/.exec(window.location.search);
+    if (asked && LANGS[asked[1]]) return asked[1];
     var code = saved || String(navigator.language || 'es').slice(0, 2).toLowerCase();
     return LANGS[code] ? code : 'es';
   }

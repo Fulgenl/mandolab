@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kostenloser Schaltplan-Simulator: Schütze und Steuerungstechnik | MandoLab</title>
+  <meta name="description" content="Elektrische Steuerungsschaltpläne im Browser zeichnen und simulieren. Kostenlos und ohne Installation. Eine Alternative zu CADe SIMU.">
+  <link rel="canonical" href="https://fulgenl.github.io/mandolab/presentacion-de.html">
+  <link rel="alternate" hreflang="es" href="https://fulgenl.github.io/mandolab/presentacion.html">
+  <link rel="alternate" hreflang="en" href="https://fulgenl.github.io/mandolab/presentacion-en.html">
+  <link rel="alternate" hreflang="fr" href="https://fulgenl.github.io/mandolab/presentacion-fr.html">
+  <link rel="alternate" hreflang="de" href="https://fulgenl.github.io/mandolab/presentacion-de.html">
+  <link rel="alternate" hreflang="it" href="https://fulgenl.github.io/mandolab/presentacion-it.html">
+  <link rel="alternate" hreflang="pt" href="https://fulgenl.github.io/mandolab/presentacion-pt.html">
+  <link rel="alternate" hreflang="ru" href="https://fulgenl.github.io/mandolab/presentacion-ru.html">
+  <link rel="alternate" hreflang="x-default" href="https://fulgenl.github.io/mandolab/presentacion-en.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MandoLab: Schaltplan-Simulator im Browser">
+  <meta property="og:description" content="Schütze, Zeitrelais, Motorschutzrelais und Motoren. Kostenlos, ohne Installation.">
+  <meta property="og:url" content="https://fulgenl.github.io/mandolab/presentacion-de.html">
+  <meta property="og:image" content="https://fulgenl.github.io/mandolab/img/captura-editor-de.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: light dark; --fondo: #f6f9fa; --caja: #fff; --texto: #13242c; --suave: #526873; --acento: #0b7f78; --sobre: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo: #091116; --caja: #101b21; --texto: #e7f0f3; --suave: #a5bac3; --acento: #2dd4bf; --sobre: #06211e; }
+    }
+    body { margin: 0; font: 17px/1.6 system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 2rem; line-height: 1.2; }
+    h2 { margin-top: 40px; font-size: 1.35rem; }
+    a { color: var(--acento); }
+    img { max-width: 100%; height: auto; border-radius: 10px; }
+    figure { margin: 24px 0; }
+    figcaption, footer { color: var(--suave); font-size: .9rem; }
+    .boton { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-weight: 600; text-decoration: none; }
+    ul { padding-left: 22px; }
+    footer { margin-top: 48px; }
+    .idiomas { font-size: .9rem; color: var(--suave); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="idiomas"><a href="presentacion.html" hreflang="es" lang="es">Español</a> · <a href="presentacion-en.html" hreflang="en" lang="en">English</a> · <a href="presentacion-fr.html" hreflang="fr" lang="fr">Français</a> · <strong>Deutsch</strong> · <a href="presentacion-it.html" hreflang="it" lang="it">Italiano</a> · <a href="presentacion-pt.html" hreflang="pt" lang="pt">Português</a> · <a href="presentacion-ru.html" hreflang="ru" lang="ru">Русский</a></p>
+  <h1>MandoLab: Simulator für elektrische Steuerungsschaltpläne</h1>
+  <p>Zeichnen Sie einen Schaltplan mit Schützen, Relais, Zeitrelais, Tastern und Motoren, drücken Sie <kbd>F5</kbd> und sehen Sie, wie er reagiert. Läuft im Browser, kostenlos und ohne Installation, auf Deutsch, Spanisch, Englisch, Französisch, Italienisch, Portugiesisch und Russisch.</p>
+  <p><a class="boton" href="index.html?lang=de">MandoLab öffnen</a></p>
+
+  <figure>
+    <img src="img/captura-editor-de.png" width="1440" height="900" alt="MandoLab-Editor mit dem Schaltplan für den Direktanlauf eines Drehstrommotors">
+    <figcaption>Direktanlauf eines Motors: Haupt- und Steuerstromkreis.</figcaption>
+  </figure>
+
+  <h2>Was Sie tun können</h2>
+  <ul>
+    <li>Zeichnen mit 49 Bauteilen, mit Schaltzeichen nach IEC 60617 (UNE-EN 60617).</li>
+    <li>Schütze, Zeitrelais, Sensoren, Motorschutzrelais, FI-Schutzschalter und Kurzschlüsse simulieren.</li>
+    <li>Mehrseitige Projekte anlegen, den Schaltplan prüfen und die Stück- und Leitungsliste ausgeben.</li>
+    <li>Den Stromweg sowie Spannung, Stromstärke und Widerstand sehen.</li>
+    <li>Als PDF, SVG, PNG und CSV exportieren.</li>
+  </ul>
+
+  <h2>Beispiele zum Üben</h2>
+  <p>Zehn fertige Schaltpläne sind enthalten, darunter Ein/Aus mit Selbsthaltung, Direktanlauf, Wendeschaltung, Stern-Dreieck-Anlauf, Treppenlicht und Not-Aus.</p>
+  <figure>
+    <img src="img/captura-estrella-triangulo-de.png" width="1440" height="900" loading="lazy" alt="Stern-Dreieck-Anlauf in MandoLab">
+    <figcaption>Stern-Dreieck-Anlauf mit Zeitrelais.</figcaption>
+  </figure>
+
+  <h2>Suchen Sie eine Alternative zu CADe SIMU?</h2>
+  <p>MandoLab läuft im Browser und kann <code>.cad</code>-Pläne aus CADe SIMU und <code>.dxf</code>-Textdateien importieren. Der Import ist nicht perfekt: Prüfen Sie das Ergebnis.</p>
+
+  <h2>Für den Berufsschulunterricht</h2>
+  <p>Keine Programme installieren, keine Konten anlegen, und die Pläne bleiben auf dem jeweiligen Rechner. Man kann es auch <a href="https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip">herunterladen</a> und offline nutzen. Die <a href="guia.html">Anleitung</a> (auf Spanisch) erklärt die ersten Schritte.</p>
+
+  <h2>Was es nicht kann</h2>
+  <p>Es berechnet keine Querschnitte, Spannungsfälle oder Kurzschlussströme und enthält weder SPS noch Pneumatik. Vor dem Aufbau einer echten Anlage muss eine Elektrofachkraft den Plan prüfen.</p>
+
+  <footer>
+    Freie Software, <a href="LICENSE">GNU GPL v3</a>. <a href="https://github.com/Fulgenl/mandolab">Quellcode und Fehlermeldungen</a>. Unabhängiges Projekt ohne Verbindung zu CADe SIMU oder dessen Autor.
+  </footer>
+</main>
+</body>
+</html>
