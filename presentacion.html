@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de esquemas eléctricos gratis: contactores y automatismos | MandoLab</title>
+  <meta name="description" content="Dibuja y simula esquemas eléctricos de mando y automatismos en el navegador. Gratis, en español y sin instalar nada. Una alternativa a CADe SIMU.">
+  <link rel="canonical" href="https://fulgenl.github.io/mandolab/presentacion.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MandoLab: simulador de esquemas eléctricos en el navegador">
+  <meta property="og:description" content="Contactores, temporizadores, térmicos y motores. Gratis y sin instalar nada.">
+  <meta property="og:url" content="https://fulgenl.github.io/mandolab/presentacion.html">
+  <meta property="og:image" content="https://fulgenl.github.io/mandolab/img/captura-editor.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root { color-scheme: light dark; --fondo: #f6f9fa; --caja: #fff; --texto: #13242c; --suave: #526873; --acento: #0b7f78; --sobre: #fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fondo: #091116; --caja: #101b21; --texto: #e7f0f3; --suave: #a5bac3; --acento: #2dd4bf; --sobre: #06211e; }
+    }
+    body { margin: 0; font: 17px/1.6 system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 2rem; line-height: 1.2; }
+    h2 { margin-top: 40px; font-size: 1.35rem; }
+    a { color: var(--acento); }
+    img { max-width: 100%; height: auto; border-radius: 10px; }
+    figure { margin: 24px 0; }
+    figcaption, footer { color: var(--suave); font-size: .9rem; }
+    .boton { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-weight: 600; text-decoration: none; }
+    ul { padding-left: 22px; }
+    footer { margin-top: 48px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>MandoLab: simulador de esquemas eléctricos de mando y automatismos</h1>
+  <p>Dibuja un esquema con contactores, relés, temporizadores, pulsadores y motores, pulsa <kbd>F5</kbd> y
+  comprueba cómo responde. Funciona en el navegador, en español, gratis y sin instalar nada.</p>
+  <p><a class="boton" href="index.html">Abrir MandoLab</a></p>
+
+  <figure>
+    <img src="img/captura-editor.png" width="1440" height="900" alt="Editor de MandoLab con el esquema de arranque directo de un motor trifásico">
+    <figcaption>Arranque directo de un motor: potencia y mando.</figcaption>
+  </figure>
+
+  <h2>Qué puedes hacer</h2>
+  <ul>
+    <li>Dibujar con 49 componentes, con símbolos según UNE-EN 60617.</li>
+    <li>Simular contactores, temporizadores, sensores, relés térmicos, diferenciales y cortocircuitos.</li>
+    <li>Hacer proyectos de varias páginas, revisar el esquema y sacar la lista de piezas y cables.</li>
+    <li>Exportar a PDF, SVG, PNG y CSV.</li>
+  </ul>
+
+  <h2>Ejemplos para practicar</h2>
+  <p>Trae diez esquemas listos, entre ellos marcha y paro con enclavamiento, arranque directo, marcha y
+  marcha atrás, arranque estrella-triángulo, luz de escalera y paro de emergencia.</p>
+  <figure>
+    <img src="img/captura-estrella-triangulo.png" width="1440" height="900" loading="lazy" alt="Esquema de arranque estrella-triángulo en MandoLab">
+    <figcaption>Arranque estrella-triángulo con temporizador.</figcaption>
+  </figure>
+
+  <h2>¿Buscas una alternativa a CADe SIMU?</h2>
+  <p>MandoLab funciona en el navegador y puede importar planos <code>.cad</code> de CADe SIMU y
+  <code>.dxf</code> de texto. La importación no es perfecta: conviene revisar el resultado.</p>
+
+  <h2>Para aulas de Formación Profesional</h2>
+  <p>No hay que instalar programas ni crear cuentas, y los planos se quedan en cada equipo. También se puede
+  <a href="https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip">descargar</a> y usar sin
+  conexión. La <a href="guia.html">guía de uso</a> explica los primeros pasos.</p>
+
+  <h2>Qué no hace</h2>
+  <p>No calcula secciones, caídas de tensión ni corrientes de cortocircuito, y no incluye autómatas ni
+  neumática. Antes de montar una instalación real, el esquema debe revisarlo un técnico cualificado.</p>
+
+  <footer>
+    Software libre, <a href="LICENSE">GNU GPL v3</a>. <a href="https://github.com/Fulgenl/mandolab">Código y avisos de fallos</a>.
+    Proyecto independiente, sin relación con CADe SIMU ni con su autor.
+  </footer>
+</main>
+</body>
+</html>
