@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/listado.css">
   <link rel="stylesheet" href="css/atajos.css">
   <link rel="stylesheet" href="css/importar.css">
+  <link rel="stylesheet" href="css/calculo.css">
 </head>
 <body>
   <!-- Iconos propios, dibujados con trazos simples. Se definen una vez y se usan con <use>. -->
@@ -183,7 +184,10 @@
         </button>
       </div>
 
-      <select class="lang-select" id="ui-lang" translate="no" aria-label="Idioma · Language" title="Idioma · Language"></select>
+      <span class="lang-pick">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg>
+        <select class="lang-select" id="ui-lang" translate="no" aria-label="Idioma · Language" title="Idioma · Language"></select>
+      </span>
       <button class="icon-btn" id="btn-theme" type="button" data-action="theme" data-tip="Tema claro / oscuro (T)" aria-label="Cambiar de tema">
         <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
         <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
@@ -221,7 +225,7 @@
         <div class="panel-scroll palette-list" id="palette-list"></div>
 
         <div class="palette-foot">
-          <span id="palette-foot-text">49 componentes · símbolos SVG</span>
+          <span id="palette-foot-text">60 componentes · símbolos SVG</span>
         </div>
       </aside>
 
@@ -249,7 +253,7 @@
             <p class="eyebrow"><span class="eyebrow-dot"></span>Simulador de esquemas de mando</p>
             <h1>Empieza con un circuito hecho.</h1>
             <p class="welcome-text">
-              Abre uno de los diez esquemas de ejemplo y pulsa <kbd>F5</kbd> para verlo funcionar,
+              Abre uno de los trece esquemas de ejemplo y pulsa <kbd>F5</kbd> para verlo funcionar,
               o arrastra al lienzo un <strong>.cad</strong> de CADe SIMU, un <strong>.dxf</strong>
               o un <strong>.json</strong>. Para montar el tuyo, elige una pieza de la paleta, haz
               clic en el lienzo y une sus bornes: los libres se encienden mientras cableas. Un
@@ -329,6 +333,7 @@
               <button class="btn btn--sm" type="button" data-action="export">Exportar</button>
               <button class="btn btn--sm" type="button" data-dialog="dlg-parts">Lista</button>
               <button class="btn btn--sm is-wide" type="button" data-action="review">Revisar el esquema</button>
+              <button class="btn btn--sm is-wide" type="button" data-action="cables">Cálculo de cables</button>
             </div>
             <p class="project-file" id="project-card-file" hidden></p>
             <dl class="kv">
@@ -438,7 +443,7 @@
       <span class="status-dot" aria-hidden="true"></span>
       <span id="status-text">Listo</span>
       <span class="status-sep" aria-hidden="true"></span>
-      <span class="status-version" id="status-version">v1.1.0</span>
+      <span class="status-version" id="status-version">v1.2.0</span>
     </div>
 
     <div class="status-center">
@@ -727,6 +732,90 @@
     </div>
   </dialog>
 
+  <!-- CÁLCULO DE CABLES -->
+  <dialog class="dialog dialog--narrow" id="dlg-cables" aria-labelledby="dlg-cables-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Orientativo</p>
+        <h2 class="dialog-title" id="dlg-cables-title">Cálculo de cables</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <dl class="kv">
+        <div><dt>Cables con datos</dt><dd id="cables-known">0</dd></div>
+        <div><dt>Cables sin datos</dt><dd id="cables-missing">0</dd></div>
+      </dl>
+      <h3 class="calc-title">Caída de tensión</h3>
+      <table class="parts-table calc-table" id="cables-drops" hidden>
+        <thead><tr><th scope="col">Carga</th><th scope="col">Tensión</th><th scope="col">Caída</th><th scope="col">%</th><th scope="col">Límite</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="card-hint" id="cables-drops-empty"></p>
+      <h3 class="calc-title">Corriente de cortocircuito</h3>
+      <table class="parts-table calc-table" id="cables-faults" hidden>
+        <thead><tr><th scope="col">Pieza</th><th scope="col">Máxima</th><th scope="col">Mínima</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="card-hint" id="cables-faults-empty"></p>
+      <p class="card-hint" id="cables-icc" hidden>Sin la Icc de la fuente, la corriente máxima no se puede dar por buena: escríbela en la ficha de la alimentación.</p>
+      <h3 class="calc-title">Rellenar los cables que faltan</h3>
+      <div class="calc-form">
+        <div id="cables-form"></div>
+        <button class="btn btn--sm" type="button" id="cables-apply">Poner estos datos</button>
+      </div>
+      <p class="card-hint">Cuenta la resistencia del cable a 70 °C para la caída y para el cortocircuito mínimo, y a 20 °C para el máximo. No cuenta la reactancia ni el arranque de los motores. Límites: 3 % en alumbrado y 5 % en lo demás. Un técnico cualificado debe revisar cualquier instalación real.</p>
+    </div>
+
+    <div class="dialog-foot">
+      <form method="dialog"><button class="btn btn--primary" type="submit">Cerrar</button></form>
+    </div>
+  </dialog>
+
+  <!-- PROGRAMA DEL AUTÓMATA -->
+  <dialog class="dialog dialog--plc" id="dlg-plc" aria-labelledby="dlg-plc-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow" id="plc-name" translate="no"></p>
+        <h2 class="dialog-title" id="dlg-plc-title">Programa del autómata</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body plc-grid">
+      <div>
+        <textarea class="plc-text" id="plc-text" spellcheck="false" maxlength="4000" aria-label="Programa del autómata"></textarea>
+        <ul class="plc-errors" id="plc-errors" hidden></ul>
+        <details class="plc-help">
+          <summary>Cómo se escribe</summary>
+          <ul>
+            <li><code translate="no">I1…I6</code> <span>Entradas</span></li>
+            <li><code translate="no">Q1…Q4</code> <span>Salidas</span></li>
+            <li><code translate="no">M1…M16</code> <span>Memorias internas</span></li>
+            <li><code translate="no">AND · OR · NOT</code> <span>Serie, paralelo y contacto cerrado</span></li>
+            <li><code translate="no">T1 = TON(I1, 3s)</code> <span>Temporizador; también TOF y TP</span></li>
+            <li><code translate="no">C1 = CTU(I1, I2, 5)</code> <span>Contador: cuenta, puesta a cero y consigna</span></li>
+          </ul>
+        </details>
+        <div class="plc-samples">
+          <button class="btn btn--sm" type="button" data-plc-example="Q1 = (I1 OR Q1) AND NOT I2">Añadir marcha y paro</button>
+          <button class="btn btn--sm" type="button" data-plc-example="T1 = TON(I1, 3s)&#10;Q2 = T1">Añadir retardo</button>
+          <button class="btn btn--sm" type="button" data-plc-example="C1 = CTU(I3, I4, 5)&#10;Q3 = C1">Añadir contador</button>
+        </div>
+      </div>
+      <div class="plc-ladder" id="plc-ladder"></div>
+    </div>
+
+    <div class="dialog-foot">
+      <form method="dialog"><button class="btn btn--primary" type="submit">Cerrar</button></form>
+    </div>
+  </dialog>
+
   <!-- IMPORTAR DE OTRO PROGRAMA -->
   <dialog class="dialog dialog--import" id="dlg-import" aria-labelledby="dlg-import-title">
     <div class="dialog-head">
@@ -950,7 +1039,7 @@
         </span>
         <div>
           <p class="about-name">MandoLab</p>
-          <p class="about-version" id="about-version">Versión 1.1.0</p>
+          <p class="about-version" id="about-version">Versión 1.2.0</p>
         </div>
       </div>
       <p class="about-text">
@@ -982,18 +1071,26 @@
   <script src="js/components/symbols-proteccion.js"></script>
   <script src="js/components/symbols-mando.js"></script>
   <script src="js/components/symbols-carga.js"></script>
+  <script src="js/components/symbols-automata.js"></script>
+  <script src="js/components/symbols-neumatica.js"></script>
   <script src="js/engine/net.js"></script>
   <script src="js/engine/devices.js"></script>
   <script src="js/engine/values.js"></script>
   <script src="js/engine/solver.js"></script>
   <script src="js/engine/medidas.js"></script>
+  <script src="js/engine/cables.js"></script>
+  <script src="js/engine/plc-lang.js"></script>
+  <script src="js/engine/plc.js"></script>
+  <script src="js/engine/neumatica.js"></script>
   <script src="js/engine/trips.js"></script>
   <script src="js/engine/sim.js"></script>
   <script src="js/engine/index.js"></script>
   <script src="js/examples/circuits.js"></script>
   <script src="js/examples/filtro.js"></script>
   <script src="js/examples/circuits-mas.js"></script>
+  <script src="js/examples/circuits-calculo.js"></script>
   <script src="js/io/pages.js"></script>
+  <script src="js/io/project-extra.js"></script>
   <script src="js/io/project.js"></script>
   <script src="js/io/files.js"></script>
   <script src="js/io/export-frame.js"></script>
@@ -1066,7 +1163,9 @@
   <script src="js/ui/simulation.js"></script>
   <script src="js/ui/medidas-ui.js"></script>
   <script src="js/ui/sim-rows.js"></script>
+  <script src="js/ui/sim-extras.js"></script>
   <script src="js/ui/sim-panel.js"></script>
+  <script src="js/ui/inspector-extras.js"></script>
   <script src="js/ui/inspector-cards.js"></script>
   <script src="js/ui/inspector-note.js"></script>
   <script src="js/ui/inspector.js"></script>
@@ -1078,12 +1177,16 @@
   <script src="js/ui/listado-texto.js"></script>
   <script src="js/ui/listado-tablas.js"></script>
   <script src="js/ui/listado-panel.js"></script>
+  <script src="js/ui/revision-extra.js"></script>
   <script src="js/ui/revision.js"></script>
   <script src="js/ui/revision-panel.js"></script>
   <script src="js/ui/importar-informe.js"></script>
   <script src="js/ui/importar.js"></script>
   <script src="js/ui/soltar.js"></script>
   <script src="js/ui/arrastrar-piezas.js"></script>
+  <script src="js/ui/cables-panel.js"></script>
+  <script src="js/ui/ladder.js"></script>
+  <script src="js/ui/plc-ui.js"></script>
   <script src="js/ui/atajos-ui.js"></script>
   <script src="js/app.js"></script>
   <script src="js/i18n/en-1.js"></script>
@@ -1105,6 +1208,9 @@
   <script src="js/i18n/ru-2.js"></script>
   <script src="js/i18n/ru-3.js"></script>
   <script src="js/i18n/extra.js"></script>
+  <script src="js/i18n/calculo-1.js"></script>
+  <script src="js/i18n/calculo-2.js"></script>
+  <script src="js/i18n/calculo-3.js"></script>
   <script src="js/i18n/core.js"></script>
 </body>
 </html>

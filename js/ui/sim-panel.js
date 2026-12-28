@@ -147,6 +147,7 @@
       html = '<p class="card-hint">Añade un pulsador, un selector o una protección para manejarlos desde aquí.</p>';
     }
 
+    html += '<div id="sim-extras"></div>';
     html += '<p class="sim-group-title">Temporizadores</p><div id="sim-timers" class="sim-timers"></div>';
 
     controlsEl.innerHTML = html;
@@ -190,6 +191,7 @@
 
     CADE.SimRows.timers(engineState);
     CADE.SimRows.loads(engineState);
+    CADE.SimExtras.sync(engineState);
     syncMandos(engineState);
   }
 

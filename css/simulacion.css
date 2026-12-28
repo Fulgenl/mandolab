@@ -19,6 +19,7 @@
 .wire-node.cond-l3 .wire { stroke: var(--wire-l3); stroke-width: 3; }
 .wire-node.cond-n .wire { stroke: var(--wire-n); stroke-width: 3; }
 .wire-node.cond-pe .wire { stroke: var(--wire-pe); stroke-width: 3; }
+.wire-node.cond-aire .wire { stroke: var(--wire-air); stroke-width: 3; }
 .wire-node.cond-mixed .wire { stroke: var(--hot); stroke-width: 3.4; }
 
 .wire-node.cond-l1 .wire-junction { fill: var(--wire-l1); }
@@ -26,6 +27,7 @@
 .wire-node.cond-l3 .wire-junction { fill: var(--wire-l3); }
 .wire-node.cond-n .wire-junction { fill: var(--wire-n); }
 .wire-node.cond-pe .wire-junction { fill: var(--wire-pe); }
+.wire-node.cond-aire .wire-junction { fill: var(--wire-air); }
 .wire-node.cond-mixed .wire-junction { fill: var(--hot); }
 
 /* La tierra se dibuja verde con una guía amarilla discontinua. */

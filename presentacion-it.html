@@ -20,6 +20,7 @@
   <meta property="og:url" content="https://fulgenl.github.io/mandolab/presentacion-it.html">
   <meta property="og:image" content="https://fulgenl.github.io/mandolab/img/captura-editor-it.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
   <style>
     :root { color-scheme: light dark; --fondo: #f6f9fa; --caja: #fff; --texto: #13242c; --suave: #526873; --acento: #0b7f78; --sobre: #fff; }
     @media (prefers-color-scheme: dark) {
@@ -34,6 +35,8 @@
     figure { margin: 24px 0; }
     figcaption, footer { color: var(--suave); font-size: .9rem; }
     .boton { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-weight: 600; text-decoration: none; }
+    .boton--linea { background: transparent; color: var(--acento); box-shadow: inset 0 0 0 1.5px var(--acento); }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; }
     ul { padding-left: 22px; }
     footer { margin-top: 48px; }
     .idiomas { font-size: .9rem; color: var(--suave); }
@@ -44,7 +47,8 @@
   <p class="idiomas"><a href="presentacion.html" hreflang="es" lang="es">Español</a> · <a href="presentacion-en.html" hreflang="en" lang="en">English</a> · <a href="presentacion-fr.html" hreflang="fr" lang="fr">Français</a> · <a href="presentacion-de.html" hreflang="de" lang="de">Deutsch</a> · <strong>Italiano</strong> · <a href="presentacion-pt.html" hreflang="pt" lang="pt">Português</a> · <a href="presentacion-ru.html" hreflang="ru" lang="ru">Русский</a></p>
   <h1>MandoLab: simulatore di schemi elettrici di comando e automazione</h1>
   <p>Disegna uno schema con contattori, relè, temporizzatori, pulsanti e motori, premi <kbd>F5</kbd> e guarda come risponde. Funziona nel browser, gratis e senza installare nulla, in italiano, spagnolo, inglese, francese, tedesco, portoghese e russo.</p>
-  <p><a class="boton" href="index.html?lang=it">Apri MandoLab</a></p>
+  <p class="botones"><a class="boton" href="index.html?lang=it">Apri MandoLab</a>
+    <a class="boton boton--linea" href="https://github.com/Fulgenl/mandolab">Vedi il progetto su GitHub</a></p>
 
   <figure>
     <img src="img/captura-editor-it.png" width="1440" height="900" alt="Editor di MandoLab con lo schema di avviamento diretto di un motore trifase">
@@ -53,15 +57,18 @@
 
   <h2>Cosa puoi fare</h2>
   <ul>
-    <li>Disegnare con 49 componenti, con simboli secondo la IEC 60617 (UNE-EN 60617).</li>
+    <li>Disegnare con 60 componenti, con simboli secondo la IEC 60617 (UNE-EN 60617).</li>
     <li>Simulare contattori, temporizzatori, sensori, relè termici, differenziali e cortocircuiti.</li>
     <li>Creare progetti di più fogli, controllare lo schema e ricavare l’elenco di componenti e cavi.</li>
     <li>Vedere il percorso della corrente e le misure di tensione, corrente e resistenza.</li>
+    <li>Calcolare la caduta di tensione e la corrente di cortocircuito con lunghezza e sezione dei cavi.</li>
+    <li>Programmare un PLC semplice e seguirne lo schema a contatti mentre funziona.</li>
+    <li>Montare circuiti pneumatici con cilindri, valvole ed elettrovalvole.</li>
     <li>Esportare in PDF, SVG, PNG e CSV.</li>
   </ul>
 
   <h2>Esempi per esercitarsi</h2>
-  <p>Include dieci schemi pronti, tra cui marcia e arresto con autoritenuta, avviamento diretto, marcia avanti e indietro, avviamento stella-triangolo, luce scale e arresto di emergenza.</p>
+  <p>Include tredici schemi pronti, tra cui marcia e arresto con autoritenuta, avviamento diretto, marcia avanti e indietro, avviamento stella-triangolo, luce scale e arresto di emergenza.</p>
   <figure>
     <img src="img/captura-estrella-triangulo-it.png" width="1440" height="900" loading="lazy" alt="Schema di avviamento stella-triangolo in MandoLab">
     <figcaption>Avviamento stella-triangolo con temporizzatore.</figcaption>
@@ -74,7 +81,7 @@
   <p>Nessun programma da installare né account da creare, e i disegni restano su ogni computer. Si può anche <a href="https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip">scaricare</a> e usare senza connessione. La <a href="guia.html">guida</a> (in spagnolo) spiega i primi passi.</p>
 
   <h2>Cosa non fa</h2>
-  <p>Non calcola sezioni, cadute di tensione né correnti di cortocircuito, e non include PLC né pneumatica. Prima di realizzare un impianto vero, un tecnico qualificato deve controllare lo schema.</p>
+  <p>Il calcolo dei cavi è indicativo: non considera la reattanza, l’avviamento dei motori né la scelta delle protezioni. Il PLC non imita nessuna marca e non si collega ad apparecchi reali, e l’aria è simulata senza pressioni né portate esatte. Prima di realizzare un impianto vero, un tecnico qualificato deve controllare lo schema.</p>
 
   <footer>
     Software libero, <a href="LICENSE">GNU GPL v3</a>. <a href="https://github.com/Fulgenl/mandolab">Codice sorgente e segnalazioni</a>. Progetto indipendente, senza legami con CADe SIMU né con il suo autore.

@@ -18,7 +18,8 @@
   }
 
   /* Cada modelo declara:
-     - kind: source · manual · coil · contact · protection · lamp · motor · motor3 · joint
+     - kind: source · manual · coil · contact · protection · lamp · motor · motor3 · joint ·
+       plc (plc.js) · air (neumatica.js)
      - source: terminal -> fase (solo fuentes)
      - load: par de terminales que forman una carga (bobina, lámpara, motor)
      - active(componente, control, entorno) -> estado visual
@@ -356,6 +357,8 @@
   }
 
   engine.devices = {
+    /* Alta de modelos que viven en su propio archivo (autómata, neumática). */
+    define: function (type, model) { MODELS[type] = model; },
     get: get,
     kindOf: kindOf,
     deviceOf: deviceOf,

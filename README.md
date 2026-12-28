@@ -17,8 +17,11 @@ La guía completa está en `guia.html`.
 
 ## Qué hace
 
-- 49 componentes con símbolos según UNE-EN 60617 y diez esquemas de ejemplo.
+- 60 componentes con símbolos según UNE-EN 60617 y trece esquemas de ejemplo.
 - Simulación de contactores, temporizadores, sensores, térmicos, diferenciales y cortocircuitos.
+- Cálculo orientativo de la caída de tensión y de la corriente de cortocircuito.
+- Autómata compacto programable, con vista en contactos.
+- Neumática: cilindros, válvulas, reguladores y electroválvulas.
 - Medidas de voltios, amperios y ohmios, y animación del recorrido de la corriente.
 - Interfaz y PDF en español, inglés, francés, alemán, italiano, portugués y ruso.
 - Proyectos de varias páginas, revisión del esquema y lista de piezas y cables.
@@ -32,7 +35,8 @@ macOS no se han probado. Está pensado para una ventana de al menos 980 px de an
 
 ## Límites
 
-No calcula caídas de tensión, secciones ni corrientes de cortocircuito, y no incluye autómatas ni neumática.
+El cálculo de cables es orientativo: no cuenta la reactancia, el arranque de los motores ni la elección de protecciones.
+El autómata no imita a ninguna marca ni se conecta a equipos reales, y el aire se simula sin presiones ni caudales exactos.
 Es una herramienta para aprender y diseñar: antes de montar una instalación real, el esquema debe revisarlo un
 técnico cualificado.
 

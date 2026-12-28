@@ -18,6 +18,7 @@
     l3: 'Fase L3',
     n: 'Neutro',
     pe: 'Tierra (PE)',
+    aire: 'Aire a presión',
     mixed: 'Fases mezcladas: revisa el cableado'
   };
 
@@ -37,6 +38,8 @@
 
     const reference = wire.from || wire.to;
     if (!reference) return '';
+
+    if (snapshot.air && snapshot.air.tubes[wire.id]) return 'aire';
 
     const mask = snapshot.maskOf(reference.component, reference.terminal) || 0;
     if (!mask) return '';
@@ -68,7 +71,8 @@
     { name: 'l2', text: 'Fase L2' },
     { name: 'l3', text: 'Fase L3' },
     { name: 'n', text: 'Neutro' },
-    { name: 'pe', text: 'Tierra (PE)' }
+    { name: 'pe', text: 'Tierra (PE)' },
+    { name: 'aire', text: 'Aire a presión' }
   ];
 
   CADE.WireColors = {

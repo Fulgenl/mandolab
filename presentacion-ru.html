@@ -20,6 +20,7 @@
   <meta property="og:url" content="https://fulgenl.github.io/mandolab/presentacion-ru.html">
   <meta property="og:image" content="https://fulgenl.github.io/mandolab/img/captura-editor-ru.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
   <style>
     :root { color-scheme: light dark; --fondo: #f6f9fa; --caja: #fff; --texto: #13242c; --suave: #526873; --acento: #0b7f78; --sobre: #fff; }
     @media (prefers-color-scheme: dark) {
@@ -34,6 +35,8 @@
     figure { margin: 24px 0; }
     figcaption, footer { color: var(--suave); font-size: .9rem; }
     .boton { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-weight: 600; text-decoration: none; }
+    .boton--linea { background: transparent; color: var(--acento); box-shadow: inset 0 0 0 1.5px var(--acento); }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; }
     ul { padding-left: 22px; }
     footer { margin-top: 48px; }
     .idiomas { font-size: .9rem; color: var(--suave); }
@@ -44,7 +47,8 @@
   <p class="idiomas"><a href="presentacion.html" hreflang="es" lang="es">Español</a> · <a href="presentacion-en.html" hreflang="en" lang="en">English</a> · <a href="presentacion-fr.html" hreflang="fr" lang="fr">Français</a> · <a href="presentacion-de.html" hreflang="de" lang="de">Deutsch</a> · <a href="presentacion-it.html" hreflang="it" lang="it">Italiano</a> · <a href="presentacion-pt.html" hreflang="pt" lang="pt">Português</a> · <strong>Русский</strong></p>
   <h1>MandoLab: симулятор электрических схем управления и автоматики</h1>
   <p>Начертите схему с контакторами, реле, реле времени, кнопками и двигателями, нажмите <kbd>F5</kbd> и посмотрите, как она работает. Программа работает в браузере, бесплатно и без установки, на русском, испанском, английском, французском, немецком, итальянском и португальском.</p>
-  <p><a class="boton" href="index.html?lang=ru">Открыть MandoLab</a></p>
+  <p class="botones"><a class="boton" href="index.html?lang=ru">Открыть MandoLab</a>
+    <a class="boton boton--linea" href="https://github.com/Fulgenl/mandolab">Проект на GitHub</a></p>
 
   <figure>
     <img src="img/captura-editor-ru.png" width="1440" height="900" alt="Редактор MandoLab со схемой прямого пуска трёхфазного двигателя">
@@ -53,15 +57,18 @@
 
   <h2>Что можно делать</h2>
   <ul>
-    <li>Чертить из 49 компонентов с обозначениями по IEC 60617 (UNE-EN 60617).</li>
+    <li>Чертить из 60 компонентов с обозначениями по IEC 60617 (UNE-EN 60617).</li>
     <li>Моделировать контакторы, реле времени, датчики, тепловые реле, УЗО и короткие замыкания.</li>
     <li>Создавать многостраничные проекты, проверять схему и получать перечень элементов и проводов.</li>
     <li>Видеть путь тока и показания напряжения, силы тока и сопротивления.</li>
+    <li>Рассчитывать падение напряжения и ток короткого замыкания по длине и сечению проводов.</li>
+    <li>Программировать простой ПЛК и видеть его лестничную схему во время работы.</li>
+    <li>Собирать пневматические схемы с цилиндрами, распределителями и электромагнитными клапанами.</li>
     <li>Экспортировать в PDF, SVG, PNG и CSV.</li>
   </ul>
 
   <h2>Примеры для практики</h2>
-  <p>В комплекте десять готовых схем, в том числе пуск и стоп с самоподхватом, прямой пуск, реверс, пуск «звезда-треугольник», освещение лестницы и аварийный останов.</p>
+  <p>В комплекте тринадцать готовых схем, в том числе пуск и стоп с самоподхватом, прямой пуск, реверс, пуск «звезда-треугольник», освещение лестницы и аварийный останов.</p>
   <figure>
     <img src="img/captura-estrella-triangulo-ru.png" width="1440" height="900" loading="lazy" alt="Схема пуска «звезда-треугольник» в MandoLab">
     <figcaption>Пуск «звезда-треугольник» с реле времени.</figcaption>
@@ -74,7 +81,7 @@
   <p>Не нужно устанавливать программы и создавать учётные записи, а чертежи остаются на каждом компьютере. Программу можно <a href="https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip">скачать</a> и пользоваться без интернета. <a href="guia.html">Руководство</a> (на испанском) объясняет первые шаги.</p>
 
   <h2>Чего программа не делает</h2>
-  <p>Она не рассчитывает сечения, падения напряжения и токи короткого замыкания, в ней нет ПЛК и пневматики. Перед монтажом настоящей установки схему должен проверить квалифицированный специалист.</p>
+  <p>Расчёт проводов ориентировочный: он не учитывает реактивное сопротивление, пуск двигателей и выбор защиты. ПЛК не повторяет ни одну марку и не подключается к реальному оборудованию, а воздух моделируется без точных давлений и расходов. Перед монтажом настоящей установки схему должен проверить квалифицированный специалист.</p>
 
   <footer>
     Свободное ПО, <a href="LICENSE">GNU GPL v3</a>. <a href="https://github.com/Fulgenl/mandolab">Исходный код и сообщения об ошибках</a>. Независимый проект, не связанный с CADe SIMU и его автором.

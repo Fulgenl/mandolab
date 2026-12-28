@@ -88,6 +88,29 @@
       ]
     },
     {
+      id: 'automatas',
+      name: 'Autómatas',
+      items: [
+        { type: 'automata', name: 'Autómata compacto', hint: '6 entradas · 4 salidas', keywords: 'plc automata programable rele ladder contactos logica' }
+      ]
+    },
+    {
+      id: 'neumatica',
+      name: 'Neumática',
+      items: [
+        { type: 'compresor', name: 'Fuente de aire', hint: 'Compresor', keywords: 'neumatica aire presion' },
+        { type: 'unidad-aire', name: 'Unidad de mantenimiento', hint: 'Filtro y regulador', keywords: 'neumatica frl lubricador' },
+        { type: 'valvula-32-pulsador', name: 'Válvula 3/2 pulsador', hint: 'Retorno por muelle', keywords: 'neumatica manual' },
+        { type: 'valvula-32-electro', name: 'Válvula 3/2 eléctrica', hint: 'Bobina y muelle', keywords: 'neumatica electrovalvula' },
+        { type: 'valvula-52-palanca', name: 'Válvula 5/2 palanca', hint: 'Se queda puesta', keywords: 'neumatica manual' },
+        { type: 'valvula-52-electro', name: 'Válvula 5/2 eléctrica', hint: 'Bobina y muelle', keywords: 'neumatica electrovalvula monoestable' },
+        { type: 'valvula-52-biestable', name: 'Válvula 5/2 biestable', hint: 'Dos bobinas', keywords: 'neumatica electrovalvula memoria' },
+        { type: 'regulador-caudal', name: 'Regulador de caudal', hint: 'Con antirretorno', keywords: 'neumatica estrangulador velocidad' },
+        { type: 'cilindro-simple', name: 'Cilindro simple efecto', hint: 'Retorno por muelle', keywords: 'neumatica actuador' },
+        { type: 'cilindro-doble', name: 'Cilindro doble efecto', hint: 'Dos bocas', keywords: 'neumatica actuador' }
+      ]
+    },
+    {
       id: 'conexion',
       name: 'Conexión',
       items: [

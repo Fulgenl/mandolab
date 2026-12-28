@@ -147,6 +147,21 @@
     });
   }
 
+  /* Longitud, sección y material de uno o varios cables. Sin datos el cable
+     vuelve a ser ideal. */
+  function setCable(ids, cable) {
+    const wires = Editor.whole().wires.filter(function (wire) { return ids.indexOf(wire.id) !== -1; });
+    if (!wires.length) return;
+    Editor.pushHistory('cable:' + ids.join(','));
+    wires.forEach(function (wire) {
+      if (cable) wire.cable = Object.assign({}, cable);
+      else delete wire.cable;
+    });
+    Editor.emitSelection();
+    Editor.emitChange('edit');
+  }
+
+  Editor.setCable = setCable;
   Editor.obstacleRects = obstacleRects;
   Editor.ownRects = ownRects;
   Editor.wireRects = wireRects;

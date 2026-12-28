@@ -27,6 +27,7 @@
     'cond-l3': '#7b8b91',
     'cond-n': '#2f6bbd',
     'cond-pe': '#2f8f4e',
+    'cond-aire': '#1583a8',
     'cond-mixed': '#d4483b'
   };
 

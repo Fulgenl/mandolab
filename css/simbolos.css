@@ -75,6 +75,12 @@
 /* Seta de emergencia: el casquete se distingue en rojo. */
 .sym-emergency .sym-line { stroke: var(--danger); }
 
+/* Luces del autómata y piezas de neumática. */
+.sym-led { fill: none; stroke: currentColor; stroke-width: 1.1; opacity: 0.6; }
+.sym-led.is-on { fill: var(--success); stroke: var(--success); opacity: 1; }
+.sym-piston { fill: currentColor; }
+.sym-spring { stroke-width: 1.1; }
+
 /* Estados ---------------------------------------------------------------- */
 .is-active .sym-line,
 .is-active .sym-box,

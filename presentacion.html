@@ -20,6 +20,7 @@
   <meta property="og:url" content="https://fulgenl.github.io/mandolab/presentacion.html">
   <meta property="og:image" content="https://fulgenl.github.io/mandolab/img/captura-editor.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
   <style>
     :root { color-scheme: light dark; --fondo: #f6f9fa; --caja: #fff; --texto: #13242c; --suave: #526873; --acento: #0b7f78; --sobre: #fff; }
     @media (prefers-color-scheme: dark) {
@@ -34,6 +35,8 @@
     figure { margin: 24px 0; }
     figcaption, footer { color: var(--suave); font-size: .9rem; }
     .boton { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-weight: 600; text-decoration: none; }
+    .boton--linea { background: transparent; color: var(--acento); box-shadow: inset 0 0 0 1.5px var(--acento); }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; }
     ul { padding-left: 22px; }
     footer { margin-top: 48px; }
     .idiomas { font-size: .9rem; color: var(--suave); }
@@ -46,7 +49,8 @@
   <p>Dibuja un esquema con contactores, relés, temporizadores, pulsadores y motores, pulsa <kbd>F5</kbd> y
   comprueba cómo responde. Funciona en el navegador, gratis y sin instalar nada,
   en español, inglés, francés, alemán, italiano, portugués y ruso.</p>
-  <p><a class="boton" href="index.html">Abrir MandoLab</a></p>
+  <p class="botones"><a class="boton" href="index.html">Abrir MandoLab</a>
+    <a class="boton boton--linea" href="https://github.com/Fulgenl/mandolab">Ver el proyecto en GitHub</a></p>
 
   <figure>
     <img src="img/captura-editor.png" width="1440" height="900" alt="Editor de MandoLab con el esquema de arranque directo de un motor trifásico">
@@ -55,15 +59,18 @@
 
   <h2>Qué puedes hacer</h2>
   <ul>
-    <li>Dibujar con 49 componentes, con símbolos según UNE-EN 60617.</li>
+    <li>Dibujar con 60 componentes, con símbolos según UNE-EN 60617.</li>
     <li>Simular contactores, temporizadores, sensores, relés térmicos, diferenciales y cortocircuitos.</li>
     <li>Hacer proyectos de varias páginas, revisar el esquema y sacar la lista de piezas y cables.</li>
     <li>Ver el recorrido de la corriente y las medidas de voltios, amperios y ohmios.</li>
+    <li>Calcular la caída de tensión y la corriente de cortocircuito con la longitud y la sección de los cables.</li>
+    <li>Programar un autómata sencillo y ver su programa en contactos mientras funciona.</li>
+    <li>Montar circuitos neumáticos con cilindros, válvulas y electroválvulas.</li>
     <li>Exportar a PDF, SVG, PNG y CSV.</li>
   </ul>
 
   <h2>Ejemplos para practicar</h2>
-  <p>Trae diez esquemas listos, entre ellos marcha y paro con enclavamiento, arranque directo, marcha y
+  <p>Trae trece esquemas listos, entre ellos marcha y paro con enclavamiento, arranque directo, marcha y
   marcha atrás, arranque estrella-triángulo, luz de escalera y paro de emergencia.</p>
   <figure>
     <img src="img/captura-estrella-triangulo.png" width="1440" height="900" loading="lazy" alt="Esquema de arranque estrella-triángulo en MandoLab">
@@ -80,8 +87,9 @@
   conexión. La <a href="guia.html">guía de uso</a> explica los primeros pasos.</p>
 
   <h2>Qué no hace</h2>
-  <p>No calcula secciones, caídas de tensión ni corrientes de cortocircuito, y no incluye autómatas ni
-  neumática. Antes de montar una instalación real, el esquema debe revisarlo un técnico cualificado.</p>
+  <p>El cálculo de cables es orientativo: no cuenta la reactancia, el arranque de los motores ni la elección
+  de protecciones. El autómata no imita a ninguna marca ni se conecta a equipos reales, y el aire se simula
+  sin presiones ni caudales exactos. Antes de montar una instalación real, el esquema debe revisarlo un técnico cualificado.</p>
 
   <footer>
     Software libre, <a href="LICENSE">GNU GPL v3</a>. <a href="https://github.com/Fulgenl/mandolab">Código y avisos de fallos</a>.

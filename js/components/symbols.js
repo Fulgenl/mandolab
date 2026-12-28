@@ -91,7 +91,7 @@
     const catalog = CADE.Catalog && CADE.Catalog.find(type);
     const name = o.title || (catalog ? catalog.name : type);
     const label = esc(o.label || def.label || '');
-    let body = def.body({ active: o.active || false, label: label });
+    let body = def.body({ active: o.active || false, label: label, detail: o.detail || null });
 
     if (o.terminals) body += terminalOverlay(def);
 

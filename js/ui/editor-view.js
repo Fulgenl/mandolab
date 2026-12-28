@@ -121,6 +121,8 @@
     return {
       active: (snapshot && snapshot.active && snapshot.active[component.id]) || false,
       live: Boolean(snapshot && snapshot.energized && snapshot.energized[component.id]),
+      /* Vástago de un cilindro o luces de un autómata. */
+      detail: (snapshot && snapshot.detail && snapshot.detail[component.id]) || null,
       direction: snapshot && snapshot.direction
         ? (snapshot.direction[component.id] || 0)
         : 0,
@@ -175,6 +177,9 @@
       /* El sentido de giro también se dibuja en la referencia del motor. */
       const heading = snapshot.direction ? snapshot.direction[component.id] || 0 : 0;
       components += heading === 1 ? 'f' : heading === -1 ? 'r' : '-';
+      if (snapshot.detail && snapshot.detail[component.id]) {
+        components += JSON.stringify(snapshot.detail[component.id]);
+      }
     });
 
     const measures = measuresNow();

@@ -47,6 +47,8 @@
   --wire-pe: #2f8f4e;
   --wire-pe-dash: #e2b93b;
 
+  --wire-air: #1583a8;
+
   --wire: #37505c;
   --grid-dot: rgba(24, 62, 74, 0.17);
   --grid-major: rgba(24, 62, 74, 0.06);
@@ -99,6 +101,7 @@
   --wire-n: #7fb2ff;
   --wire-pe: #6fcf8b;
   --wire-pe-dash: #f2cf5b;
+  --wire-air: #58c7ea;
   --wire: #b7cbd3;
   --grid-dot: rgba(190, 226, 236, 0.15);
   --grid-major: rgba(190, 226, 236, 0.05);

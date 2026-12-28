@@ -87,7 +87,7 @@
     /* Contactos de las referencias cruzadas: «NA 13-14», «NC 21-22». */
     out = out.replace(/\b(NA|NC)(?= \d)/g, function (kind) { return CONTACTS[code] ? CONTACTS[code][kind] : kind; });
     /* En inglés los decimales de las medidas van con punto. */
-    if (code === 'en') out = out.replace(/(\d),(\d+)(?=\s?(?:k?V|m?A|k?W|Ω)(?![A-Za-z]))/g, '$1.$2');
+    if (code === 'en') out = out.replace(/(\d),(\d+)(?=\s?(?:(?:k?V|[mk]?A|k?W|Ω)(?![A-Za-z])|%|mm²))/g, '$1.$2').replace(/^(\s*\d+),(\d+\s*)$/, '$1.$2');
     return out;
   }
 

@@ -20,6 +20,7 @@
   <meta property="og:url" content="https://fulgenl.github.io/mandolab/presentacion-de.html">
   <meta property="og:image" content="https://fulgenl.github.io/mandolab/img/captura-editor-de.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
   <style>
     :root { color-scheme: light dark; --fondo: #f6f9fa; --caja: #fff; --texto: #13242c; --suave: #526873; --acento: #0b7f78; --sobre: #fff; }
     @media (prefers-color-scheme: dark) {
@@ -34,6 +35,8 @@
     figure { margin: 24px 0; }
     figcaption, footer { color: var(--suave); font-size: .9rem; }
     .boton { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--acento); color: var(--sobre); font-weight: 600; text-decoration: none; }
+    .boton--linea { background: transparent; color: var(--acento); box-shadow: inset 0 0 0 1.5px var(--acento); }
+    .botones { display: flex; flex-wrap: wrap; gap: 12px; }
     ul { padding-left: 22px; }
     footer { margin-top: 48px; }
     .idiomas { font-size: .9rem; color: var(--suave); }
@@ -44,7 +47,8 @@
   <p class="idiomas"><a href="presentacion.html" hreflang="es" lang="es">Español</a> · <a href="presentacion-en.html" hreflang="en" lang="en">English</a> · <a href="presentacion-fr.html" hreflang="fr" lang="fr">Français</a> · <strong>Deutsch</strong> · <a href="presentacion-it.html" hreflang="it" lang="it">Italiano</a> · <a href="presentacion-pt.html" hreflang="pt" lang="pt">Português</a> · <a href="presentacion-ru.html" hreflang="ru" lang="ru">Русский</a></p>
   <h1>MandoLab: Simulator für elektrische Steuerungsschaltpläne</h1>
   <p>Zeichnen Sie einen Schaltplan mit Schützen, Relais, Zeitrelais, Tastern und Motoren, drücken Sie <kbd>F5</kbd> und sehen Sie, wie er reagiert. Läuft im Browser, kostenlos und ohne Installation, auf Deutsch, Spanisch, Englisch, Französisch, Italienisch, Portugiesisch und Russisch.</p>
-  <p><a class="boton" href="index.html?lang=de">MandoLab öffnen</a></p>
+  <p class="botones"><a class="boton" href="index.html?lang=de">MandoLab öffnen</a>
+    <a class="boton boton--linea" href="https://github.com/Fulgenl/mandolab">Projekt auf GitHub ansehen</a></p>
 
   <figure>
     <img src="img/captura-editor-de.png" width="1440" height="900" alt="MandoLab-Editor mit dem Schaltplan für den Direktanlauf eines Drehstrommotors">
@@ -53,15 +57,18 @@
 
   <h2>Was Sie tun können</h2>
   <ul>
-    <li>Zeichnen mit 49 Bauteilen, mit Schaltzeichen nach IEC 60617 (UNE-EN 60617).</li>
+    <li>Zeichnen mit 60 Bauteilen, mit Schaltzeichen nach IEC 60617 (UNE-EN 60617).</li>
     <li>Schütze, Zeitrelais, Sensoren, Motorschutzrelais, FI-Schutzschalter und Kurzschlüsse simulieren.</li>
     <li>Mehrseitige Projekte anlegen, den Schaltplan prüfen und die Stück- und Leitungsliste ausgeben.</li>
     <li>Den Stromweg sowie Spannung, Stromstärke und Widerstand sehen.</li>
+    <li>Spannungsfall und Kurzschlussstrom aus Länge und Querschnitt der Leitungen berechnen.</li>
+    <li>Eine einfache SPS programmieren und ihren Kontaktplan im Betrieb verfolgen.</li>
+    <li>Pneumatikschaltungen mit Zylindern, Ventilen und Magnetventilen aufbauen.</li>
     <li>Als PDF, SVG, PNG und CSV exportieren.</li>
   </ul>
 
   <h2>Beispiele zum Üben</h2>
-  <p>Zehn fertige Schaltpläne sind enthalten, darunter Ein/Aus mit Selbsthaltung, Direktanlauf, Wendeschaltung, Stern-Dreieck-Anlauf, Treppenlicht und Not-Aus.</p>
+  <p>Dreizehn fertige Schaltpläne sind enthalten, darunter Ein/Aus mit Selbsthaltung, Direktanlauf, Wendeschaltung, Stern-Dreieck-Anlauf, Treppenlicht und Not-Aus.</p>
   <figure>
     <img src="img/captura-estrella-triangulo-de.png" width="1440" height="900" loading="lazy" alt="Stern-Dreieck-Anlauf in MandoLab">
     <figcaption>Stern-Dreieck-Anlauf mit Zeitrelais.</figcaption>
@@ -74,7 +81,7 @@
   <p>Keine Programme installieren, keine Konten anlegen, und die Pläne bleiben auf dem jeweiligen Rechner. Man kann es auch <a href="https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip">herunterladen</a> und offline nutzen. Die <a href="guia.html">Anleitung</a> (auf Spanisch) erklärt die ersten Schritte.</p>
 
   <h2>Was es nicht kann</h2>
-  <p>Es berechnet keine Querschnitte, Spannungsfälle oder Kurzschlussströme und enthält weder SPS noch Pneumatik. Vor dem Aufbau einer echten Anlage muss eine Elektrofachkraft den Plan prüfen.</p>
+  <p>Die Leitungsberechnung dient nur der Orientierung: Reaktanz, Motoranlauf und die Auswahl der Schutzgeräte bleiben unberücksichtigt. Die SPS ahmt keine Marke nach und verbindet sich nicht mit echten Geräten, und Druckluft wird ohne genaue Drücke und Durchflüsse simuliert. Vor dem Aufbau einer echten Anlage muss eine Elektrofachkraft den Plan prüfen.</p>
 
   <footer>
     Freie Software, <a href="LICENSE">GNU GPL v3</a>. <a href="https://github.com/Fulgenl/mandolab">Quellcode und Fehlermeldungen</a>. Unabhängiges Projekt ohne Verbindung zu CADe SIMU oder dessen Autor.

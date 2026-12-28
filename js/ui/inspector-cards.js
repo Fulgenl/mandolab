@@ -80,6 +80,8 @@
      guardan en milisegundos, que es lo que entiende el motor. */
   function propsCard(component) {
     const props = component.props || {};
+    const extra = CADE.InspectorExtras.propsFor(component);
+    if (extra) return extra;
 
     if (component.type === 'fuente-1f' || component.type === 'fuente-3f') {
       const values = CADE.engine && CADE.engine.values;
@@ -92,8 +94,8 @@
           decimal(voltage, 0) +
           '" aria-label="Tensión nominal de la alimentación en voltios">' +
         '</label>' +
-        '<p class="card-hint">Tensión nominal de la alimentación. El motor comprueba presencia ' +
-        'de tensión, no su valor; cada carga conserva su tensión de placa.</p>';
+        '<p class="card-hint">Tensión nominal de la alimentación. Cada carga conserva su ' +
+        'tensión de placa.</p>' + CADE.InspectorExtras.sourceFields(component);
     }
 
     if (component.type === 'temporizador') {
@@ -280,8 +282,9 @@
       '<dl class="kv">' +
         '<div><dt>Desde</dt><dd>' + esc(referenceName(wire.from)) + '</dd></div>' +
         '<div><dt>Hasta</dt><dd>' + esc(referenceName(wire.to)) + '</dd></div>' +
-        '<div><dt>Longitud</dt><dd>' + Math.round(wireLength(wire)) + ' px</dd></div>' +
+        '<div><dt>En el dibujo</dt><dd>' + Math.round(wireLength(wire)) + ' px</dd></div>' +
       '</dl>' +
+      CADE.InspectorExtras.wireFields(wire) +
       '<p class="card-hint">' + (manual
         ? 'El número está movido a mano. Arrástralo en el lienzo o devuélvelo a su sitio.'
         : 'Arrastra el número del cable en el lienzo para moverlo; doble clic sobre él lo ' +

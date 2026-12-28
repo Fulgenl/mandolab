@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/estilo.css">
   <link rel="stylesheet" href="css/temas.css">
   <link rel="stylesheet" href="css/guia.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
 </head>
 <body class="guide-page">
   <main class="guide">
@@ -25,6 +26,9 @@
         <li><a href="#primero">Tu primer circuito</a></li>
         <li><a href="#entender">Cómo se lee un esquema de mando</a></li>
         <li><a href="#simular">Simular</a></li>
+        <li><a href="#cables">Calcular los cables</a></li>
+        <li><a href="#automata">Programar un autómata</a></li>
+        <li><a href="#neumatica">Neumática</a></li>
         <li><a href="#paginas">Varias páginas</a></li>
         <li><a href="#cade">Traer un plano de CADe SIMU</a></li>
         <li><a href="#guardar">Guardar e imprimir</a></li>
@@ -43,7 +47,7 @@
       </ol>
       <figure>
         <img src="img/marcha-paro.svg" alt="Esquema de marcha y paro con enclavamiento">
-        <figcaption>Marcha y paro con enclavamiento, uno de los diez ejemplos.</figcaption>
+        <figcaption>Marcha y paro con enclavamiento, uno de los trece ejemplos.</figcaption>
       </figure>
     </section>
 
@@ -98,14 +102,53 @@
           En <strong>Animación</strong> puedes elegir <strong>Electrones</strong>, que van y vienen como en
           corriente alterna.</li>
         <li>Marca <strong>Medidas en el esquema</strong> para ver voltios y amperios en cada tramo. La lista de
-          cargas muestra además los ohmios. Se calculan con los datos de placa y cables ideales.</li>
+          cargas muestra además los ohmios. Se calculan con los datos de placa; un
+          cable sin longitud ni sección cuenta como ideal.</li>
         <li>Junto a cada bobina aparecen los contactos que mueve. Pulsa uno para ir a él.</li>
         <li><strong>Revisar el esquema</strong> busca bornes sin cable, contactos sin bobina y nombres repetidos.</li>
       </ul>
     </section>
 
+    <section id="cables">
+      <h2>5. Calcular los cables</h2>
+      <ol>
+        <li>Selecciona un cable y escribe su longitud y su sección. Para ponérselas a todos los que falten, abre
+          <strong>Cálculo de cables</strong> en la ficha del proyecto.</li>
+        <li>Si conoces la corriente de cortocircuito de la red, escríbela en la ficha de la fuente (Icc).</li>
+        <li>Ejecuta y pon en marcha las cargas: la ventana dice cuántos voltios pierde cada una y avisa si pasa
+          del 3 % en alumbrado o del 5 % en lo demás.</li>
+      </ol>
+      <p>El ejemplo <strong>Caída de tensión en una línea larga</strong> lo trae preparado.</p>
+    </section>
+
+    <section id="automata">
+      <h2>6. Programar un autómata</h2>
+      <p>Coloca un <strong>Autómata compacto</strong>, aliméntalo entre L y N, selecciónalo y pulsa
+        <strong>Programar</strong>. Se escribe una línea por salida y al lado aparece su dibujo en contactos.</p>
+      <dl>
+        <dt><code>Q1 = (I1 OR Q1) AND NOT I2</code></dt>
+        <dd>Marcha con I1, paro con I2 y enclavamiento.</dd>
+        <dt><code>T1 = TON(I1, 3s)</code></dt>
+        <dd>Temporizador: T1 se activa cuando I1 lleva tres segundos a 1.</dd>
+        <dt><code>C1 = CTU(I3, I4, 5)</code></dt>
+        <dd>Contador: C1 se activa a la quinta pulsación de I3; I4 lo pone a cero.</dd>
+      </dl>
+      <p>Las salidas son contactos: llevan a Q1 lo que conectes en C.</p>
+    </section>
+
+    <section id="neumatica">
+      <h2>7. Neumática</h2>
+      <ol>
+        <li>Une el compresor, la válvula y el cilindro por sus bocas: esos cables se dibujan como tubos.</li>
+        <li>Para mover una válvula eléctrica, pon el mismo nombre (YV1, por ejemplo) en ella y en la electroválvula
+          del mando, en <strong>Dispositivo</strong>.</li>
+        <li>En la ficha del cilindro escribe qué finales de carrera pisa: al llegar, cambian sus contactos.</li>
+      </ol>
+      <p>El ejemplo <strong>Vaivén de un cilindro</strong> lo trae todo montado.</p>
+    </section>
+
     <section id="paginas">
-      <h2>5. Varias páginas</h2>
+      <h2>8. Varias páginas</h2>
       <p>Pulsa <strong>+ Página</strong> bajo el lienzo para separar, por ejemplo, potencia y mando. Doble clic en
         una pestaña le cambia el nombre. Una bobina mueve sus contactos aunque estén en otra página.</p>
       <p>Para continuar un cable en otra página, pon una pieza <strong>Enlace</strong> en cada una con el mismo
@@ -113,7 +156,7 @@
     </section>
 
     <section id="cade">
-      <h2>6. Traer un plano de CADe SIMU</h2>
+      <h2>9. Traer un plano de CADe SIMU</h2>
       <p>Arrastra el archivo <code>.cad</code> al lienzo. Las piezas se recolocan y los cables se vuelven a trazar,
         así que el dibujo no queda idéntico, pero la conexión es la del plano.</p>
       <p>Lee el informe que aparece: dice qué piezas no se reconocieron y qué cables del plano original no llegan a
@@ -122,7 +165,7 @@
     </section>
 
     <section id="guardar">
-      <h2>7. Guardar e imprimir</h2>
+      <h2>10. Guardar e imprimir</h2>
       <ul>
         <li><kbd>Ctrl</kbd>+<kbd>S</kbd> guarda el proyecto en un archivo <code>.json</code>. En Chrome y Edge se
           escribe siempre sobre el mismo; en Firefox y Safari se descarga una copia cada vez.</li>
@@ -138,7 +181,7 @@
     </section>
 
     <section id="problemas">
-      <h2>8. Si algo no funciona</h2>
+      <h2>11. Si algo no funciona</h2>
       <dl>
         <dt>Pulso un mando y no pasa nada</dt>
         <dd>Comprueba que la simulación está en marcha (<kbd>F5</kbd>).</dd>
@@ -155,9 +198,11 @@
     </section>
 
     <section id="limites">
-      <h2>9. Lo que no hace</h2>
-      <p>MandoLab sirve para aprender, diseñar y comprobar la lógica de un esquema. No calcula caídas de tensión,
-        secciones de cable ni corrientes de cortocircuito, y no incluye autómatas ni neumática.</p>
+      <h2>12. Lo que no hace</h2>
+      <p>MandoLab sirve para aprender, diseñar y comprobar la lógica de un esquema. El cálculo de cables es
+        orientativo: no cuenta la reactancia, el arranque de los motores ni la elección de protecciones. El
+        autómata no imita a ninguna marca ni se conecta a equipos reales, y el aire se simula sin presiones
+        ni caudales exactos.</p>
       <p class="guide-warning"><strong>Antes de montar una instalación real, el esquema debe revisarlo un técnico
         cualificado.</strong> Que funcione en la simulación no garantiza que sea seguro ni reglamentario.</p>
     </section>

@@ -286,7 +286,7 @@
     const list = CADE.Examples.list();
     const families = CADE.Examples.families(list);
 
-    assert(families.length === 4, 'Se esperaban cuatro familias');
+    assert(families.length === 7, 'Se esperaban siete familias');
     assert(families[0] === 'Mando', 'El orden de las familias es el del catálogo');
     assert(families.indexOf('Protección') !== -1, 'Falta la familia Protección');
 
@@ -327,7 +327,7 @@
     assert(CADE.Examples.filter(list, 'zzz', '').length === 0,
       'Una búsqueda sin coincidencias debe quedar vacía');
 
-    return 'Cuatro familias y el filtro de la galería responden';
+    return 'Siete familias y el filtro de la galería responden';
   }
 
   CADE.Examples.tests = [

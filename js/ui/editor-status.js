@@ -79,7 +79,7 @@
     if (type === 'interruptor' || type === 'seccionador-3p') return 'un clic lo abre o lo cierra';
     if (type === 'selector-2p' || type === 'selector-3p') return 'un clic cambia de posición';
     if (type === 'seta-emergencia') return 'queda enclavado; se rearma en el panel';
-    if (CADE.engine.devices.isSensor(type)) {
+    if (CADE.engine.devices.isSensor(type) || type === 'valvula-52-palanca') {
       return 'un clic lo acciona o lo rearma';
     }
     return 'mantenlo pulsado';

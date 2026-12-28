@@ -1,0 +1,90 @@
+/* ==========================================================================
+   MandoLab · cables, autómata y neumática
+   ========================================================================== */
+
+.calc-title { margin: 18px 0 6px; font-size: 13px; }
+.calc-title:first-child { margin-top: 0; }
+
+.calc-form { display: grid; gap: 8px; margin-top: 10px; }
+.calc-form .btn { justify-self: start; }
+
+.calc-table { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.calc-table[hidden] { display: none; }
+.calc-table td { font-variant-numeric: tabular-nums; }
+.calc-table .is-over th,
+.calc-table .is-over td { color: var(--danger); font-weight: 700; }
+
+#sim-extras .sim-group-title { margin-top: 12px; }
+
+.sim-load.is-over .sim-load-name,
+.sim-load.is-over .sim-load-value,
+.air-leak { color: var(--danger); }
+
+/* Programa del autómata --------------------------------------------------- */
+.dialog.dialog--plc { width: min(1000px, calc(100vw - 32px)); }
+
+.plc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+.plc-grid > div { min-width: 0; }
+
+.plc-text {
+  width: 100%;
+  min-height: 210px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 13px/1.6 ui-monospace, Consolas, monospace;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.plc-errors { margin: 8px 0 0; padding: 0; color: var(--danger); font-size: 12px; list-style: none; }
+
+.plc-ladder {
+  max-height: min(430px, 52vh);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.plc-ladder .card-hint { margin: 14px; }
+
+.plc-help { margin-top: 10px; color: var(--text-2); font-size: 12px; }
+.plc-help summary { cursor: pointer; font-weight: 600; }
+.plc-help ul { display: grid; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none; }
+.plc-help code { font-family: ui-monospace, Consolas, monospace; color: var(--text); }
+.plc-help .btn { margin-top: 2px; }
+.plc-samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.ladder { display: block; }
+.ld-wire, .ld-mark, .ld-rail { fill: none; stroke: var(--text-3); stroke-width: 1.6; }
+.ld-mark { stroke: var(--text); }
+.ld-rail { stroke-width: 2.4; }
+.ld-wire.is-live, .ld-mark.is-live { stroke: var(--accent); stroke-width: 2.4; }
+.ld-out > * { fill: var(--surface); stroke: var(--text); stroke-width: 1.6; }
+.ld-out.is-live > * { stroke: var(--accent); fill: var(--accent-soft); stroke-width: 2.4; }
+.ld-name, .ld-detail { fill: var(--text); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.ld-detail { font-size: 9.5px; font-weight: 600; }
+
+.plc-row { display: grid; gap: 5px; }
+.plc-row .sim-btn { justify-self: start; }
+.plc-bits { display: flex; flex-wrap: wrap; gap: 3px; }
+.plc-bit {
+  min-width: 24px;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+.plc-bit.is-on { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+
+@media (max-width: 760px) {
+  .plc-grid { grid-template-columns: 1fr; }
+}
+
+.card-hint + .field,
+.card-hint + .field-row { margin-top: 10px; }

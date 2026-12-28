@@ -103,13 +103,14 @@
   }
 
   /* El símbolo es un <svg> anidado con el tamaño de su viewBox. */
-  function symbolSvg(component, active) {
+  function symbolSvg(component, active, detail) {
     const def = defOf(component);
     if (!def) return '';
 
     const markup = CADE.Symbols.render(component.type, {
       label: component.label,
-      active: active || false
+      active: active || false,
+      detail: detail
     });
     return markup.replace(
       '<svg ',
@@ -188,7 +189,7 @@
             '" width="' + fmt(box.w) + '" height="' + fmt(box.h) + '" rx="4"/>'
         : '') +
       '<g class="component-shape" transform="' + transform(component) + '">' +
-        symbolSvg(component, opts.active) +
+        symbolSvg(component, opts.active, opts.detail) +
       '</g>' + tag + (opts.xref || '') + '</g>';
   }
 

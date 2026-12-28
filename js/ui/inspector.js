@@ -149,6 +149,11 @@
   }
 
   function onChange(event) {
+    if (event.target.dataset.cable) {
+      CADE.CablesUI.change(event.target);
+      return;
+    }
+
     const prop = event.target.dataset.prop;
     if (prop) {
       onPropChange(event.target, prop);
@@ -193,7 +198,9 @@
       voltage: [12, 690, 0],
       power: [0.1, 100000, 2],
       cosphi: [0.3, 1, 2],
-      efficiency: [0.3, 1, 2]
+      efficiency: [0.3, 1, 2],
+      icc: [0, 200, 2],
+      open: [1, 100, 0]
     };
 
     if (Object.prototype.hasOwnProperty.call(numeric, prop)) {
@@ -205,6 +212,13 @@
       }
       const factor = Math.pow(10, limits[2]);
       props[prop] = Math.round(value * factor) / factor;
+    } else if (prop === 'stroke') {
+      const time = Number(input.value);
+      if (!Number.isFinite(time) || time < 0.1) {
+        refresh();
+        return;
+      }
+      props.stroke = Math.round(Math.min(60, time) * 1000);
     } else if (prop === 'preset') {
       const seconds = Number(input.value);
       if (!Number.isFinite(seconds) || seconds < 0.1) {

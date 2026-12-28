@@ -11,7 +11,8 @@
   const utils = CADE.util;
   const bus = utils.bus;
 
-  const MOMENTARY = ['pulsador-na', 'pulsador-nc', 'pulsador-doble', 'final-carrera'];
+  const MOMENTARY = ['pulsador-na', 'pulsador-nc', 'pulsador-doble', 'final-carrera',
+    'valvula-32-pulsador'];
   const SELECTOR = 'selector-2p';
   const STRUCTURAL = ['init', 'place', 'wire', 'delete', 'edit', 'history', 'load', 'new', 'paste'];
 
@@ -242,7 +243,7 @@
 
     /* Termostato, presostato, flotador y detector: conmutan al alcanzar su consigna y
        se quedan en la posición elegida hasta volver a pulsarlos. */
-    if (CADE.engine.devices.isSensor(component.type)) {
+    if (CADE.engine.devices.isSensor(component.type) || component.type === 'valvula-52-palanca') {
       const controls = state.sim.state().controls;
       const actuated = Boolean(controls[component.id] && controls[component.id].actuated);
       apply(state.sim.setControl(component.id, { actuated: !actuated }));

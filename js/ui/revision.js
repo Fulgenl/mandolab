@@ -50,6 +50,9 @@
     const free = all.filter(function (id) { return !wired.has(component.id + ':' + id); });
 
     if (free.length === all.length) return { alone: true, free: free };
+    if (CADE.ReviewExtra.isExtra(component.type)) {
+      return { alone: false, free: CADE.ReviewExtra.missing(component, free) };
+    }
     if (kind === 'source' || kind === 'joint') return { alone: false, free: [] };
     /* Un conmutado puede usar solo una de sus dos salidas. */
     if (component.type === 'contacto-conmutado') {
@@ -142,6 +145,7 @@
   }
 
   function checkPower(project, add) {
+    if (CADE.ReviewExtra.onlyAir(project)) return;
     const hasSource = project.components.some(function (component) {
       return kindOf(component.type) === 'source';
     });
@@ -172,6 +176,7 @@
     checkPower(project, add);
     checkDevices(project, add);
     checkNames(project, add);
+    CADE.ReviewExtra.check(project, add, nameOf);
     checkWiring(project, add);
 
     return issues.filter(function (item) { return item.level === 'fallo'; })

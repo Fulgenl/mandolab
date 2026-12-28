@@ -112,7 +112,7 @@
             }
 
             const legend = CADE.WireColors.legend;
-            if (!legend || legend.length !== 5) {
+            if (!legend || legend.length !== 6) {
               throw new Error('La leyenda de conductores está incompleta');
             }
             legend.forEach(function (item) {

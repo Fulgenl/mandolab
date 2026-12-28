@@ -27,8 +27,8 @@
             if (!CADE.Catalog) throw new Error('No existe CADE.Catalog');
             const count = CADE.Catalog.count();
             const categories = CADE.Catalog.categories.length;
-            if (count !== 49) throw new Error('Se esperaban 49 componentes y hay ' + count);
-            if (categories !== 6) throw new Error('Se esperaban 6 categorías y hay ' + categories);
+            if (count !== 60) throw new Error('Se esperaban 60 componentes y hay ' + count);
+            if (categories !== 8) throw new Error('Se esperaban 8 categorías y hay ' + categories);
 
             const types = new Set();
             CADE.Catalog.all().forEach(function (item) {

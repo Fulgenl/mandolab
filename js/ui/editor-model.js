@@ -27,6 +27,7 @@
     'contacto-temp-na',
     'contacto-temp-nc'
   ];
+  const SOLENOIDS = ['valvula-32-electro', 'valvula-52-electro', 'valvula-52-biestable'];
   const TIMED_CONTACTS = ['contacto-temp-na', 'contacto-temp-nc'];
   const COILS = ['bobina-contactor', 'temporizador'];
   const DEFAULT_LABELS = { 'fuente-1f': 'G', 'fuente-3f': 'G' };
@@ -89,6 +90,7 @@
   }
 
   function defaultDevice(type, label) {
+    if (SOLENOIDS.indexOf(type) !== -1) return coilNames()[0] || 'YV1';
     if (CONTACTS.indexOf(type) === -1) return label;
 
     /* Los temporizados buscan un temporizador; los de disparo, un térmico o
@@ -102,6 +104,14 @@
     });
 
     return found;
+  }
+
+  /* Electroválvulas del mando eléctrico: mueven a las válvulas de aire que
+     llevan su nombre. */
+  function coilNames() {
+    return Editor.whole().components.filter(function (component) {
+      return component.type === 'electrovalvula';
+    }).map(function (component) { return component.device || component.label; });
   }
 
   /* Valores de partida de las propiedades editables. Las cargas reciben su
@@ -121,6 +131,10 @@
       return Object.assign(base, { mode: 'conexion', preset: 3000 });
     }
     if (type === 'rele-termico' || type === 'guardamotor') return { preset: 5000 };
+    if (type === 'automata') return { program: CADE.engine.plc.DEFAULT_PROGRAM };
+    if (type === 'regulador-caudal') return { open: 50 };
+    if (type === 'valvula-52-biestable') return { coil12: coilNames()[1] || 'YV2' };
+    if (type.indexOf('cilindro') === 0) return { stroke: CADE.engine.air.STROKE.base };
     return base;
   }
 

@@ -2,7 +2,7 @@
    MandoLab · motor · medidas
    Tensión, intensidad e impedancia en régimen alterno senoidal. Cada carga es
    la impedancia que sale de su placa; cables y contactos cerrados son ideales
-   (0 Ω): no se conoce su longitud ni su sección. Sin DOM.
+   (0 Ω). Con longitud y sección, la caída se calcula en cables.js. Sin DOM.
    ========================================================================== */
 
 (function (global) {
@@ -291,5 +291,11 @@
     return last.value;
   }
 
-  engine.medidas = { compute: compute, of: of };
+  engine.medidas = {
+    compute: compute,
+    of: of,
+    /* Piezas que reutiliza el cálculo con cables reales (cables.js). */
+    kit: { add: add, sub: sub, mul: mul, abs: abs, branchesOf: branchesOf,
+      sourceNets: sourceNets, voltages: voltages }
+  };
 })(window);

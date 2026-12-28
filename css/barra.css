@@ -120,6 +120,51 @@
 }
 
 /* Selector de idioma */
-.lang-select { max-width: 112px; height: 32px; padding: 0 6px; border: 1px solid var(--border);
-  border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 13px; }
-.lang-select option { color: #111; background: #fff; }
+/* El icono y la flecha van dibujados en el envoltorio: el control nativo
+   queda sin adorno propio y se ve igual que los botones vecinos. */
+.lang-pick { position: relative; display: inline-flex; align-items: center; color: var(--text-2); }
+.lang-pick .icon { position: absolute; left: 9px; pointer-events: none; }
+.lang-pick::after {
+  content: ""; position: absolute; right: 11px; top: 50%; width: 6px; height: 6px;
+  margin-top: -5px; border: solid currentColor; border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg); pointer-events: none;
+}
+.lang-select {
+  appearance: none; height: 34px; padding: 0 26px 0 33px; border: 1px solid transparent;
+  border-radius: 8px; background: transparent; color: inherit;
+  font: inherit; font-size: 12.5px; font-weight: 550; line-height: 32px; cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.lang-select:hover { background: var(--surface-3); color: var(--text); }
+.lang-select option { background: var(--surface); color: var(--text); font-size: 12.5px; }
+
+/* Con poco sitio queda solo el globo, como los botones de al lado. */
+@media (max-width: 1440px) {
+  .lang-pick::after { display: none; }
+  .lang-select { width: 34px; padding: 0; overflow: hidden; font-size: 0; }
+}
+
+/* Lista desplegada con el estilo de la aplicación donde el navegador lo
+   permite; en los demás queda la lista del sistema con los mismos colores. */
+@supports (appearance: base-select) {
+  .lang-select, .speed select,
+  .lang-select::picker(select), .speed select::picker(select) { appearance: base-select; }
+  .speed select { align-items: center; line-height: 26px; }
+  .speed select option::checkmark { display: none; }
+  .speed select::picker-icon { font-size: 8px; align-self: center; line-height: 1; }
+  .lang-select::picker-icon { display: none; }
+  .lang-select::picker(select), .speed select::picker(select) {
+    margin-top: 6px; padding: 5px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-md);
+  }
+  .lang-select option { min-width: 128px; }
+  .lang-select option, .speed select option {
+    padding: 7px 10px; border-radius: 7px; font-size: 12.5px; line-height: 1.4; cursor: pointer;
+  }
+  .lang-select option:hover, .speed select option:hover,
+  .lang-select option:focus-visible, .speed select option:focus-visible {
+    background: var(--surface-3); outline: none;
+  }
+  .lang-select option:checked, .speed select option:checked { background: var(--accent-soft); color: var(--accent-strong); }
+  .lang-select option::checkmark { order: 1; margin-left: auto; }
+}

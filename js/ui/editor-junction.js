@@ -176,6 +176,7 @@
       to: copyRef(wire.to)
     };
 
+    CADE.ProjectExtra.splitCable(wire, first, second);
     state.project.wires.splice(at, 1, first, second);
   }
 

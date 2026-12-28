@@ -99,7 +99,7 @@
         const item = value[key];
         if (typeof item === 'number' && Number.isFinite(item)) props[key] = item;
         else if (typeof item === 'boolean') props[key] = item;
-        else if (typeof item === 'string') props[key] = item.slice(0, 80);
+        else if (typeof item === 'string') props[key] = CADE.ProjectExtra.text(key, item);
         /* Los bornes que la importación no pudo casar viajan con la pieza
            para que el aviso siga en el lienzo al guardar y volver a abrir. */
         else if (key === 'importUnmatched' && Array.isArray(item)) {
@@ -175,6 +175,8 @@
     };
     const label = normalizeWireLabel(raw.label);
     if (label) wire.label = label;
+    const cable = CADE.ProjectExtra.cable(raw.cable);
+    if (cable) wire.cable = cable;
 
     return wire;
   }

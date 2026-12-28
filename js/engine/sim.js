@@ -50,12 +50,26 @@
       return null;
     }
 
+    /* Autómata y neumática se enganchan aquí (plc.js, neumatica.js): `step`
+       avanza su estado en cada paso y `view` completa la foto del instante. */
+    function extensions() { return engine.extensions || []; }
+
+    function solve() {
+      const snapshot = engine.solve(sim.project, sim.controls, sim.active);
+      sim.active = snapshot.active;
+      extensions().forEach(function (part) {
+        if (part.view) part.view(sim, snapshot, controlOf);
+      });
+      return snapshot;
+    }
+
     /* Los props del proyecto (preset, modo, posición...) son el estado inicial. */
     function seedControls() {
       sim.controls = Object.create(null);
       (sim.project.components || []).forEach(function (component) {
         if (component.props) sim.controls[component.id] = copy(component.props);
       });
+      extensions().forEach(function (part) { if (part.start) part.start(sim, controlOf); });
     }
 
     function controlOf(id) {
@@ -193,17 +207,16 @@
     }
 
     function step(dt) {
-      let snapshot = engine.solve(sim.project, sim.controls, sim.active);
-      sim.active = snapshot.active;
+      let snapshot = solve();
 
       applyTrips(snapshot);
       updateTimers(snapshot, dt);
       updateTimedContacts();
       updateThermal(dt);
+      extensions().forEach(function (part) { part.step(sim, snapshot, dt, controlOf); });
       sim.time += dt;
 
-      snapshot = engine.solve(sim.project, sim.controls, sim.active);
-      sim.active = snapshot.active;
+      snapshot = solve();
       sim.snapshot = snapshot;
 
       if (snapshot.oscillation) sim.running = false;
@@ -229,8 +242,7 @@
       const control = controlOf(id);
       Object.keys(patch || {}).forEach(function (key) { control[key] = patch[key]; });
       propagateHead(id, patch);
-      sim.snapshot = engine.solve(sim.project, sim.controls, sim.active);
-      sim.active = sim.snapshot.active;
+      sim.snapshot = solve();
       return sim.snapshot;
     }
 
@@ -260,8 +272,7 @@
         });
       }
 
-      sim.snapshot = engine.solve(sim.project, sim.controls, sim.active);
-      sim.active = sim.snapshot.active;
+      sim.snapshot = solve();
       return sim.snapshot;
     }
 
@@ -273,8 +284,7 @@
       sim.lastEvent = null;
       sim.running = false;
       sim.active = null;
-      sim.snapshot = engine.solve(sim.project, sim.controls, null);
-      sim.active = sim.snapshot.active;
+      sim.snapshot = solve();
       return sim.snapshot;
     }
 
@@ -284,16 +294,14 @@
     }
 
     seedControls();
-    sim.snapshot = engine.solve(sim.project, sim.controls, null);
-    sim.active = sim.snapshot.active;
+    sim.snapshot = solve();
 
     return {
       project: function () { return sim.project; },
       setProject: setProject,
       snapshot: function () {
         if (!sim.snapshot) {
-          sim.snapshot = engine.solve(sim.project, sim.controls, sim.active);
-          sim.active = sim.snapshot.active;
+          sim.snapshot = solve();
         }
         return sim.snapshot;
       },
@@ -320,8 +328,7 @@
       play: function () {
         sim.running = true;
         if (!sim.snapshot) {
-          sim.snapshot = engine.solve(sim.project, sim.controls, sim.active);
-          sim.active = sim.snapshot.active;
+          sim.snapshot = solve();
         }
         return sim.snapshot;
       },
