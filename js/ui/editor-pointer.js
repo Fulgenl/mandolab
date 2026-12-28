@@ -84,6 +84,13 @@
       if (owner && onLabelDown(owner.dataset.id, event)) return;
     }
 
+    /* La lectura de medidas también se agarra: se separa para que no se pise. */
+    const readingNode = event.target.closest('.wire-measure');
+    if (readingNode) {
+      const owner = readingNode.closest('.wire-node');
+      if (owner && onMeasureDown(owner.dataset.id, event)) return;
+    }
+
     const wireNode = event.target.closest('.wire-node');
     if (wireNode) {
       if (event.shiftKey) Editor.toggleSelection(wireNode.dataset.id);
@@ -198,6 +205,67 @@
     Editor.scheduleRender();
   }
 
+  /* Arrastre de la lectura de medidas: mismo imán de 10 px que el número,
+     pero guarda su desplazamiento en `wire.measure` sin tocar `wire.label`. */
+  function onMeasureDown(wireId, event) {
+    const wire = Editor.findWire(wireId);
+    if (!wire) return false;
+
+    if (!Editor.isSelected(wireId)) Editor.selectOnly(wireId);
+
+    const place = wire.measure && Number.isFinite(wire.measure.dx) && Number.isFinite(wire.measure.dy)
+      ? wire.measure : null;
+
+    /* Sin preventDefault: el doble clic debe llegar como tal para ocultarla. */
+    state.drag = {
+      kind: 'measure',
+      pointerId: event.pointerId,
+      wireId: wireId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startWorld: worldPoint(event),
+      baseDx: place ? place.dx : 0,
+      baseDy: place ? place.dy : 0,
+      moved: false
+    };
+    return true;
+  }
+
+  function moveMeasureDrag(event) {
+    const screenX = event.clientX - state.drag.startX;
+    const screenY = event.clientY - state.drag.startY;
+
+    if (!state.drag.moved && Math.abs(screenX) < 3 && Math.abs(screenY) < 3) return;
+
+    const wire = Editor.findWire(state.drag.wireId);
+    if (!wire) return;
+
+    event.preventDefault();
+
+    if (!state.drag.moved) {
+      state.drag.moved = true;
+      Editor.pushHistory();
+
+      try {
+        core.svg.setPointerCapture(state.drag.pointerId);
+      } catch (error) {
+        // La captura es opcional, como en el arrastre de piezas.
+      }
+    }
+
+    const point = worldPoint(event);
+    const dx = snapLabel(state.drag.baseDx + point.x - state.drag.startWorld.x);
+    const dy = snapLabel(state.drag.baseDy + point.y - state.drag.startWorld.y);
+    const next = Object.assign({}, wire.measure || {});
+
+    if (dx === 0 && dy === 0) { delete next.dx; delete next.dy; }
+    else { next.dx = dx; next.dy = dy; }
+    if (next.hidden || next.dx !== undefined) wire.measure = next;
+    else delete wire.measure;
+
+    Editor.scheduleRender();
+  }
+
   /* Doble clic (fase 67): en una nota lleva a su texto y en una zona vacía
      crea otra. La captura del puntero cambia el destino del evento, así que se
      mira qué hay de verdad bajo el cursor. */
@@ -218,6 +286,20 @@
   }
 
   function onDoubleClick(event) {
+    const readingNode = event.target.closest('.wire-measure');
+    if (readingNode) {
+      const owner = readingNode.closest('.wire-node');
+      if (owner) {
+        event.preventDefault();
+        const hidden = Editor.toggleWireMeasure(owner.dataset.id);
+        if (hidden !== null) {
+          toast(hidden ? 'Lectura oculta: recupérala con «Mostrar las lecturas ocultas».'
+            : 'Lectura visible otra vez.', 'success', 2400);
+        }
+        return;
+      }
+    }
+
     const numberNode = event.target.closest('.wire-number');
     if (!numberNode) {
       onNoteDoubleClick(event);
@@ -265,6 +347,11 @@
   function moveDrag(event) {
     if (state.drag.kind === 'label') {
       moveLabelDrag(event);
+      return;
+    }
+
+    if (state.drag.kind === 'measure') {
+      moveMeasureDrag(event);
       return;
     }
 

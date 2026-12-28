@@ -153,6 +153,17 @@
     return { dx: clamp(dx), dy: clamp(dy) };
   }
 
+  /* Lectura de medidas: desplazamiento manual { dx, dy } y opción de ocultarla.
+     Se guarda con el cable para que siga al tramo si el dibujo cambia. */
+  function normalizeWireMeasure(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const out = {};
+    const offset = normalizeWireLabel(raw);
+    if (offset) { out.dx = offset.dx; out.dy = offset.dy; }
+    if (raw.hidden === true) out.hidden = true;
+    return out.dx !== undefined || out.hidden ? out : null;
+  }
+
   function normalizeWire(raw, index) {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.points)) return null;
 
@@ -175,6 +186,8 @@
     };
     const label = normalizeWireLabel(raw.label);
     if (label) wire.label = label;
+    const measure = normalizeWireMeasure(raw.measure);
+    if (measure) wire.measure = measure;
     const cable = CADE.ProjectExtra.cable(raw.cable);
     if (cable) wire.cable = cable;
 

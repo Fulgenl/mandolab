@@ -76,7 +76,55 @@
   pointer-events: none;
 }
 
-[data-medidas="si"] .wire-measure { display: inline; }
+/* Visible solo con las medidas puestas. Se arrastra para separarla de otras
+   lecturas y se oculta con doble clic; el botón del panel las recupera. */
+[data-medidas="si"] .wire-measure {
+  display: inline;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+[data-medidas="si"] .wire-measure.is-manual { fill: var(--accent-strong); }
+[data-medidas="si"] .wire-measure.is-hidden { display: none; }
+
+/* Panel del reto de práctica: va sobre el lienzo, sin tapar los diálogos. */
+.practice-hud {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 6;
+  display: grid;
+  gap: 5px;
+  width: min(430px, calc(100% - 28px));
+  padding: 12px 14px;
+  transform: translateX(-50%);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.practice-hud[hidden] { display: none; }
+.practice-hud .eyebrow { margin: 0; }
+.practice-hud-title { font-size: 14px; }
+.practice-goal { margin: 0; color: var(--text-2); }
+.practice-hint {
+  margin: 0;
+  padding: 7px 9px;
+  border-left: 3px solid var(--accent);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.practice-hint[hidden] { display: none; }
+.practice-feedback { margin: 0; font-weight: 600; color: var(--text-2); }
+.practice-feedback:empty { display: none; }
+.practice-feedback.is-ok { color: var(--accent-strong); }
+.practice-feedback.is-fail { color: var(--danger, var(--hot)); }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .sim-view {
   display: grid;

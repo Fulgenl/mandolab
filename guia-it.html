@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guida di MandoLab</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+</head>
+<body class="guide-page">
+  <main class="guide">
+    <header>
+      <h1>Guida di MandoLab</h1>
+      <p>Disegna uno schema elettrico di comando, mettilo in funzione e guarda che succede. Non serve installare
+        nulla né avere una connessione: apri <code>index.html</code> e sei pronto.</p>
+      <p><a href="index.html?lang=it">Apri MandoLab</a></p>
+      <nav class="guide-langs" aria-label="Lingue della guida">
+        <a href="guia.html" hreflang="es">Español</a>
+        <a href="guia-en.html" hreflang="en">English</a>
+        <a href="guia-fr.html" hreflang="fr">Français</a>
+        <a href="guia-de.html" hreflang="de">Deutsch</a>
+        <a href="guia-it.html" hreflang="it" aria-current="page">Italiano</a>
+        <a href="guia-pt.html" hreflang="pt">Português</a>
+        <a href="guia-ru.html" hreflang="ru">Русский</a>
+      </nav>
+    </header>
+
+    <nav aria-label="Indice">
+      <ol>
+        <li><a href="#probar">Vederlo funzionare in un minuto</a></li>
+        <li><a href="#primero">Il tuo primo circuito</a></li>
+        <li><a href="#entender">Come si legge uno schema di comando</a></li>
+        <li><a href="#simular">Simulare</a></li>
+        <li><a href="#cables">Calcolare i cavi</a></li>
+        <li><a href="#automata">Programmare un PLC</a></li>
+        <li><a href="#neumatica">Pneumatica</a></li>
+        <li><a href="#paginas">Più pagine</a></li>
+        <li><a href="#cade">Importare un disegno di CADe SIMU</a></li>
+        <li><a href="#guardar">Salvare e stampare</a></li>
+        <li><a href="#problemas">Se qualcosa non funziona</a></li>
+        <li><a href="#limites">Cosa non fa</a></li>
+      </ol>
+    </nav>
+
+    <section id="probar">
+      <h2>1. Vederlo funzionare in un minuto</h2>
+      <ol>
+        <li>Premi <strong>Vedi esempi</strong> e carica «Marcia e arresto con autoritenuta».</li>
+        <li>Premi <kbd>F5</kbd> per eseguirlo.</li>
+        <li>Fai clic sul pulsante di marcia nel disegno. Il contattore si chiude, la lampada si accende e resta accesa quando lo rilasci.</li>
+        <li>Fai clic sul pulsante di arresto. La lampada si spegne.</li>
+      </ol>
+      <figure>
+        <img src="img/marcha-paro.svg" alt="Schema di marcia e arresto con autoritenuta">
+        <figcaption>Marcia e arresto con autoritenuta, uno dei tredici esempi.</figcaption>
+      </figure>
+      <p>Dopo aver visto un esempio, premi <strong>Pratica guidata</strong>: ci sono tre esercizi con un filo
+        mancante. La correzione non guarda il disegno, esegue il circuito con i suoi pulsanti.</p>
+    </section>
+
+    <section id="primero">
+      <h2>2. Il tuo primo circuito</h2>
+      <p>Una lampada con il suo interruttore:</p>
+      <ol>
+        <li>Nella lista a sinistra, fai clic su <strong>Sorgente monofase</strong> e poi sulla tela.</li>
+        <li>Posiziona allo stesso modo un <strong>Interruttore</strong> e una <strong>Lampada / spia</strong>.</li>
+        <li>Fai clic sul morsetto <strong>L</strong> della sorgente e poi sul morsetto <strong>1</strong>
+          dell'interruttore. Ecco il primo filo.</li>
+        <li>Unisci il morsetto <strong>2</strong> dell'interruttore con il morsetto in alto della lampada, e quello in basso
+          con il morsetto <strong>N</strong> della sorgente.</li>
+        <li>Premi <kbd>F5</kbd> e fai clic sull'interruttore. La lampada si accende.</li>
+      </ol>
+      <p>Per correggere: trascina un componente per spostarlo, <kbd>R</kbd> lo ruota, <kbd>Canc</kbd> lo elimina e
+        <kbd>Ctrl</kbd>+<kbd>Z</kbd> annulla. <kbd>Esc</kbd> annulla un filo disegnato a metà.</p>
+    </section>
+
+    <section id="entender">
+      <h2>3. Come si legge uno schema di comando</h2>
+      <p>Quasi tutti hanno due parti. La <strong>potenza</strong> porta la corrente al motore. Il
+        <strong>comando</strong> decide quando: è un piccolo circuito con pulsanti, sensori e bobine.</p>
+      <dl>
+        <dt>Bobina e contatti</dt>
+        <dd>Un contattore si disegna in parti: la bobina nel comando e i suoi contatti dove servono. Si riconoscono
+          perché hanno lo stesso nome, per esempio KM1. Quando la bobina riceve tensione, si muovono tutti insieme.</dd>
+        <dt>NA e NC</dt>
+        <dd>NA significa normalmente aperto: non lascia passare finché non viene azionato. NC significa normalmente
+          chiuso: lascia passare finché non viene azionato. Un pulsante di marcia di solito è NA e uno di arresto NC.</dd>
+        <dt>Autoritenuta</dt>
+        <dd>Un contatto NA del contattore stesso, in parallelo al pulsante di marcia. Mantiene alimentata la bobina
+          quando rilasci il pulsante.</dd>
+        <dt>Relè termico</dt>
+        <dd>Protegge il motore dal sovraccarico. Quando scatta, il suo contatto 95-96 si apre e interrompe il comando;
+          il 97-98 si chiude e di solito accende una spia di guasto.</dd>
+        <dt>Protezioni</dt>
+        <dd>L'interruttore magnetotermico e il fusibile interrompono un cortocircuito. Il differenziale interrompe una dispersione verso terra.</dd>
+      </dl>
+      <p>Per seguire uno schema, parti dalla fase L del comando e avanza fino alla bobina: tutto ciò che sta in mezzo
+        deve essere chiuso perché il contattore si chiuda.</p>
+    </section>
+
+    <section id="simular">
+      <h2>4. Simulare</h2>
+      <ul>
+        <li><kbd>F5</kbd> esegue. I fili in tensione e i componenti attivi cambiano colore.</li>
+        <li>Aziona pulsanti, selettori e sensori con un clic sul disegno o dal pannello a destra.</li>
+        <li>In quel pannello puoi anche provocare un sovraccarico, far scattare una protezione e riarmarla.</li>
+        <li>I punti in movimento mostrano il percorso della corrente: esce dalla fase e torna dal neutro.
+          In <strong>Animazione</strong> puoi scegliere <strong>Elettroni</strong>, che vanno e vengono come in corrente alternata.</li>
+        <li>Spunta <strong>Misure nello schema</strong> per vedere volt e ampere su ogni tratto. Trascina una misura
+          per allontanarla dalle altre e fai doppio clic su di essa per nasconderla; il pulsante
+          <strong>Mostra le misure nascoste</strong> la riporta al suo posto. La lista dei carichi mostra anche gli ohm.
+          Si calcolano con i dati di targa; un cavo senza lunghezza né sezione conta come ideale.</li>
+        <li>Accanto a ogni bobina compaiono i contatti che aziona. Fai clic su uno per andarci.</li>
+        <li><strong>Controlla lo schema</strong> cerca morsetti senza filo, contatti senza bobina e nomi ripetuti.</li>
+      </ul>
+    </section>
+
+    <section id="cables">
+      <h2>5. Calcolare i cavi</h2>
+      <ol>
+        <li>Seleziona un cavo e scrivi la sua lunghezza e la sua sezione. Per metterle a tutti quelli che ne sono privi, apri
+          <strong>Calcolo dei cavi</strong> nella scheda del progetto.</li>
+        <li>Se conosci la corrente di cortocircuito della rete, scrivila nella scheda della sorgente (Icc).</li>
+        <li>Esegui e avvia i carichi: la finestra dice quanti volt perde ciascuno e avvisa se supera
+          il 3 % nell'illuminazione o il 5 % nel resto.</li>
+      </ol>
+      <p>Per la caduta e il cortocircuito minimo conta la resistenza del cavo a 70 °C, e a 20 °C per il massimo, più
+        una reattanza orientativa di 0,08 Ω/km. Stima anche la caduta all'avvio di un motore (6 volte la corrente
+        nominale e coseno 0,35) e avvisa se supera il 15 %. Se un carico supera il limite, la finestra suggerisce la
+        sezione normalizzata più piccola che lo corregge in tutti i cavi con dati; è orientativa e non sceglie la protezione.</p>
+      <p>L'esempio <strong>Caduta di tensione su una linea lunga</strong> è già pronto.</p>
+    </section>
+
+    <section id="automata">
+      <h2>6. Programmare un PLC</h2>
+      <p>Posiziona un <strong>PLC compatto</strong>, alimentalo tra L e N, selezionalo e premi
+        <strong>Programma</strong>. Si scrive una riga per uscita e accanto compare il suo disegno a contatti.</p>
+      <dl>
+        <dt><code>Q1 = (I1 OR Q1) AND NOT I2</code></dt>
+        <dd>Marcia con I1, arresto con I2 e autoritenuta.</dd>
+        <dt><code>T1 = TON(I1, 3s)</code></dt>
+        <dd>Temporizzatore: T1 si attiva quando I1 è a 1 da tre secondi.</dd>
+        <dt><code>C1 = CTU(I3, I4, 5)</code></dt>
+        <dd>Contatore: C1 si attiva alla quinta pressione di I3; I4 lo azzera.</dd>
+      </dl>
+      <p>Le uscite sono contatti: portano a Q1 quello che colleghi a C.</p>
+    </section>
+
+    <section id="neumatica">
+      <h2>7. Pneumatica</h2>
+      <ol>
+        <li>Unisci compressore, valvola e cilindro per le loro bocche: quei cavi sono disegnati come tubi.</li>
+        <li>Per azionare una valvola elettrica, metti lo stesso nome (YV1, per esempio) in essa e nell'elettrovalvola
+          del comando, in <strong>Dispositivo</strong>.</li>
+        <li>Nella scheda del cilindro scrivi quali finecorsa tocca: all'arrivo, i loro contatti cambiano.</li>
+      </ol>
+      <p>L'esempio <strong>Va e vieni di un cilindro</strong> è già montato.</p>
+    </section>
+
+    <section id="paginas">
+      <h2>8. Più pagine</h2>
+      <p>Premi <strong>+ Pagina</strong> sotto la tela per separare, per esempio, potenza e comando. Un doppio clic su
+        una scheda la rinomina. Una bobina aziona i suoi contatti anche se sono in un'altra pagina.</p>
+      <p>Per continuare un cavo in un'altra pagina, metti un componente <strong>Collegamento</strong> in ciascuna con lo stesso
+        nome: sono lo stesso punto elettrico.</p>
+    </section>
+
+    <section id="cade">
+      <h2>9. Importare un disegno di CADe SIMU</h2>
+      <p>Trascina il file <code>.cad</code> sulla tela. I componenti vengono riposizionati e i cavi ridisegnati, quindi il
+        disegno non resta identico, ma i collegamenti sono quelli del disegno originale.</p>
+      <p>Leggi il rapporto che compare: dice quali componenti non sono stati riconosciuti e quali cavi dell'originale non
+        arrivano a toccarsi. Quei vuoti non si uniscono da soli; se sono una svista, collegali tu. Sono ammessi anche file
+        <code>.dxf</code> di testo.</p>
+    </section>
+
+    <section id="guardar">
+      <h2>10. Salvare e stampare</h2>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> salva il progetto in un file <code>.json</code>. In Chrome ed Edge scrive
+          sempre sullo stesso; in Firefox e Safari scarica una copia ogni volta.</li>
+        <li><strong>Esporta</strong> crea un PDF, un SVG o un PNG. Il PDF contiene tutte le pagine; SVG e PNG,
+          solo quella che stai vedendo.</li>
+        <li>Il selettore della barra cambia la lingua: spagnolo, inglese, francese, tedesco, italiano, portoghese o russo.
+          PDF, SVG e PNG escono nella lingua scelta; quello che scrivi tu e il CSV non vengono tradotti.
+          Questa guida esiste anche nelle altre sei lingue: usa i collegamenti in alto.</li>
+        <li><strong>Lista</strong> dà i componenti e i cavi, e si può esportare in un foglio di calcolo.</li>
+        <li>Se chiudi senza salvare, al ritorno ti viene offerta la bozza. Resta in quel browser per 14 giorni:
+          non sostituisce il salvataggio del file.</li>
+      </ul>
+    </section>
+
+    <section id="problemas">
+      <h2>11. Se qualcosa non funziona</h2>
+      <dl>
+        <dt>Premo un comando e non succede nulla</dt>
+        <dd>Controlla che la simulazione sia in corso (<kbd>F5</kbd>).</dd>
+        <dt>Un contattore non si chiude</dt>
+        <dd>Premi «Controlla lo schema». Il più delle volte è un morsetto senza filo, un termico scattato o un contatto
+          NC aperto sul percorso.</dd>
+        <dt>Due cavi si incrociano e non si collegano</dt>
+        <dd>È giusto: un incrocio non unisce. Per unirli, inizia o termina il cavo facendo clic sull'altro.</dd>
+        <dt>Un contatto non segue la sua bobina</dt>
+        <dd>Selezionalo e scrivi in «Dispositivo» lo stesso nome della bobina.</dd>
+        <dt>La simulazione si ferma quando modifico</dt>
+        <dd>È normale quando cambi componenti o cavi. Premi di nuovo <kbd>F5</kbd>.</dd>
+      </dl>
+    </section>
+
+    <section id="limites">
+      <h2>12. Cosa non fa</h2>
+      <p>MandoLab serve per imparare, progettare e controllare la logica di uno schema. Il calcolo dei cavi è
+        orientativo: usa una reattanza fissa e un avvio standard del motore, e non sceglie le protezioni. La pratica
+        corregge il cablaggio, non la qualità del montaggio. Il PLC non imita nessuna marca né si collega a dispositivi
+        reali, e l'aria viene simulata senza pressioni né portate esatte.</p>
+      <p class="guide-warning"><strong>Prima di montare un impianto reale, lo schema deve essere controllato da un tecnico
+        qualificato.</strong> Che funzioni nella simulazione non garantisce che sia sicuro o a norma.</p>
+    </section>
+  </main>
+</body>
+</html>

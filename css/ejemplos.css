@@ -181,6 +181,12 @@
   margin-top: 4px;
 }
 
+/* Retos de práctica ------------------------------------------------------ */
+.dialog--practice { width: min(760px, calc(100vw - 32px)); }
+.practice-card.is-done { border-color: var(--accent); background: var(--accent-soft); }
+.practice-card.is-done .mini-badge { color: var(--accent-strong); }
+#practice-reset { margin-right: auto; }
+
 @media (max-width: 700px) {
   .examples-grid { grid-template-columns: 1fr; }
 }

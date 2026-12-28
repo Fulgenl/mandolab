@@ -4,13 +4,15 @@
    sección y el material de cada cable. Un cable sin datos cuenta como ideal.
 
    Hipótesis (se enseñan también en pantalla):
-   - Solo resistencia: la reactancia del cable se desprecia, algo razonable
-     hasta secciones de unos 120 mm².
+   - Reactancia del cable: 0,08 Ω/km por conductor, valor orientativo de cable
+     multiconductor. Es pequeña frente a la resistencia salvo en secciones grandes.
    - Conductividad en m/(Ω·mm²): cobre 56 y aluminio 35 a 20 °C; cobre 48 y
      aluminio 30 a 70 °C.
    - Caída: cable a 70 °C y cada carga como impedancia constante de su placa.
    - Cortocircuito franco. Máximo: cable a 20 °C y tensión +5 %. Mínimo: cable
      a 70 °C y tensión −5 %.
+   - Arranque de motor: corriente 6 veces la nominal y coseno 0,35 (arranque
+     directo típico). Aviso orientativo si la tensión cae más de un 15 %.
    ========================================================================== */
 
 (function (global) {
@@ -31,6 +33,11 @@
   /* Límites del REBT (ITC-BT-19) para la instalación interior. */
   const DROP_LAMP = 3;
   const DROP_OTHER = 5;
+  /* Reactancia orientativa por conductor (Ω/km) y arranque directo de motor. */
+  const X_PER_KM = 0.08;
+  const START_FACTOR = 6;
+  const START_COSPHI = 0.35;
+  const START_LIMIT = 15;
   const NONE = 1e-9;
 
   function inside(value, range) {
@@ -92,9 +99,11 @@
     return { find: merge.find, cables: cables, fixed: sources.fixed, feeds: sources.feeds };
   }
 
+  /* Ramas de un cable: resistencia según temperatura y reactancia inductiva. */
   function branchOf(item, state) {
-    const ohms = ohmsOf(item.cable, state);
-    return { id: item.id, a: item.a, b: item.b, z: [ohms, 0], ohms: ohms };
+    const r = ohmsOf(item.cable, state);
+    const x = X_PER_KM * item.cable.length / 1000;
+    return { id: item.id, a: item.a, b: item.b, z: [r, x], ohms: Math.hypot(r, x), r: r, x: x };
   }
 
   /* Nodos a los que se llega desde `start` recorriendo ramas. */
@@ -137,7 +146,9 @@
     wires.forEach(function (branch) {
       const drop = fed.has(network.find(branch.a)) ? across(branch) : 0;
       const current = drop / branch.ohms;
-      out.wires[branch.id] = { ohms: branch.ohms, drop: drop, current: current, loss: drop * current };
+      out.wires[branch.id] = {
+        ohms: branch.ohms, r: branch.r, x: branch.x, drop: drop, current: current, loss: drop * current
+      };
     });
 
     const ideal = engine.medidas.of(project, snapshot).loads;
@@ -160,6 +171,42 @@
       load.limit = engine.devices.kindOf(component.type) === 'lamp' ? DROP_LAMP : DROP_OTHER;
       load.over = load.percent > load.limit;
     });
+
+    /* Arranque directo de los motores: su impedancia baja unas seis veces y
+       la caída en los cables crece. Se compara con la tensión nominal. */
+    const byId = {};
+    project.components.forEach(function (component) { byId[component.id] = component; });
+    const startBranches = [];
+    loads.forEach(function (branch) {
+      const component = byId[branch.id];
+      if (!component || component.type.indexOf('motor') !== 0) return;
+      const ohms = branch.ohms / START_FACTOR;
+      const rad = Math.acos(START_COSPHI);
+      startBranches.push({
+        id: branch.id, a: branch.a, b: branch.b,
+        z: [ohms * Math.cos(rad), ohms * Math.sin(rad)], ohms: ohms
+      });
+    });
+    if (!startBranches.length) return;
+
+    const startLive = wires.concat(startBranches).filter(function (branch) {
+      return fed.has(network.find(branch.a));
+    });
+    const startVolts = kit.voltages(startLive, network.find, network.fixed);
+    const startTurn = {};
+    startBranches.forEach(function (branch) {
+      const k = startTurn[branch.id] = (startTurn[branch.id] || 0) + 1;
+      const rated = ideal[branch.id] && ideal[branch.id][k - 1];
+      if (!rated || !rated.voltage) return;
+      const voltage = kit.abs(kit.sub(startVolts(network.find(branch.a)), startVolts(network.find(branch.b))));
+      const percent = Math.max(0, rated.voltage - voltage) / rated.voltage * 100;
+      const load = out.loads[branch.id];
+      if (!load || (load.start && load.start.percent >= percent)) return;
+      load.start = {
+        voltage: voltage, percent: percent, limit: START_LIMIT, over: percent > START_LIMIT,
+        factor: START_FACTOR, cosphi: START_COSPHI
+      };
+    });
   }
 
   /* --- Cortocircuito ------------------------------------------------------- */
@@ -167,7 +214,8 @@
   /* Resistencia desde un nodo hasta la fuente que lo alimenta: se prueba con
      1 V a través de 1 Ω y se deduce del divisor de tensión. */
   function pathOhms(node, branches, network) {
-    if (network.fixed.has(node)) return 0;
+    if (network.fixed.has(node)) return [0, 0];
+    const kit = engine.medidas.kit;
     const near = reach([node], branches, network.find);
     const local = branches.filter(function (branch) { return near.has(network.find(branch.a)); });
     const fixed = new Map();
@@ -176,8 +224,12 @@
     fixed.set('#prueba', [1, 0]);
     const probe = { a: node, b: '#prueba', z: [1, 0], ohms: 1 };
     const find = function (name) { return name === '#prueba' ? name : network.find(name); };
-    const v = engine.medidas.kit.voltages(local.concat([probe]), find, fixed)(node)[0];
-    return v / (1 - v);
+    const v = kit.voltages(local.concat([probe]), find, fixed)(node);
+    /* Z = v / (1 − v) en complejos: parte real, resistencia; imaginaria, reactancia. */
+    const w = kit.sub([1, 0], v);
+    const den = w[0] * w[0] + w[1] * w[1];
+    if (den < 1e-18) return null;
+    return [(v[0] * w[0] + v[1] * w[1]) / den, (v[1] * w[0] - v[0] * w[1]) / den];
   }
 
   /* Fuente que alimenta un nodo: tensión fase-neutro e impedancia propia. */
@@ -198,24 +250,31 @@
 
   function divide(volts, ohms) { return ohms > NONE ? volts / ohms : null; }
 
+  /* Impedancia media de las fases tomadas: [resistencia, reactancia]. */
+  function meanOhms(phases) {
+    const sum = phases.reduce(function (acc, item) { return [acc[0] + item[0], acc[1] + item[1]]; }, [0, 0]);
+    return [sum[0] / phases.length, sum[1] / phases.length];
+  }
+
   /* Máxima: la impedancia de la fuente se suma en cuadratura (casi toda es
      reactiva junto a un transformador), que es el caso que da más corriente. */
   function maxCurrent(phases, neutral, feeder) {
     const z = feeder.ohms;
-    const mean = phases.reduce(function (sum, r) { return sum + r; }, 0) / phases.length;
-    if (phases.length >= 3) return divide(C_MAX * feeder.volts, Math.hypot(mean, z));
+    const mean = meanOhms(phases);
+    if (phases.length >= 3) return divide(C_MAX * feeder.volts, Math.hypot(mean[0], mean[1] + z));
     if (phases.length === 2) {
-      return divide(C_MAX * feeder.volts * Math.sqrt(3), Math.hypot(2 * mean, 2 * z));
+      return divide(C_MAX * feeder.volts * Math.sqrt(3), Math.hypot(2 * mean[0], 2 * mean[1] + 2 * z));
     }
-    return divide(C_MAX * feeder.volts, Math.hypot(mean + (neutral || 0), z));
+    const back = neutral || [0, 0];
+    return divide(C_MAX * feeder.volts, Math.hypot(mean[0] + back[0], mean[1] + back[1] + z));
   }
 
   /* Mínima: la impedancia de la fuente se suma entera, el caso que menos
      corriente da y el que decide si la protección llega a disparar. */
   function minCurrent(phases, neutral, feeder) {
     const z = feeder.ohms * (feeder.three ? 2 : 1);
-    const top = Math.max.apply(null, phases);
-    if (neutral !== null) return divide(C_MIN * feeder.volts, top + neutral + z);
+    const top = Math.max.apply(null, phases.map(function (item) { return item[0]; }));
+    if (neutral !== null) return divide(C_MIN * feeder.volts, top + neutral[0] + z);
     if (phases.length < 2) return null;
     return divide(C_MIN * feeder.volts * Math.sqrt(3), 2 * top + z);
   }
@@ -249,7 +308,7 @@
         const ohms = pathOhms(node, cold, network);
         if (ohms === null) return;
         seen.cold[name] = ohms;
-        seen.hot[name] = pathOhms(node, hot, network);
+        seen.hot[name] = pathOhms(node, hot, network) || ohms;
         if (name !== 'N') feeder = feeder || feederOf(node, cold, network, byId);
       });
       if (!feeder) return;
@@ -286,6 +345,34 @@
     return out;
   }
 
+  /* Sección orientativa: la menor normalizada que, puesta en todos los cables
+     con datos, deja la carga dentro de su límite de caída. No elige protección. */
+  function suggestSection(project, snapshot, loadId) {
+    if (!project || !snapshot) return null;
+    const baseLoad = compute(project, snapshot).loads[loadId];
+    if (!baseLoad || !baseLoad.over) return null;
+    let current = 0;
+    (project.wires || []).forEach(function (wire) {
+      const cable = dataOf(wire);
+      if (cable) current = Math.max(current, cable.section);
+    });
+    if (!current) return null;
+    for (let i = 0; i < SECTIONS.length; i += 1) {
+      const section = SECTIONS[i];
+      if (section <= current) continue;
+      const copy = Object.assign({}, project, {
+        wires: project.wires.map(function (wire) {
+          const cable = dataOf(wire);
+          if (!cable) return wire;
+          return Object.assign({}, wire, { cable: Object.assign({}, wire.cable, { section: section }) });
+        })
+      });
+      const load = compute(copy, snapshot).loads[loadId];
+      if (load && !load.over) return section;
+    }
+    return null;
+  }
+
   let last = { project: null, key: '', value: null };
 
   function of(project, snapshot) {
@@ -303,9 +390,14 @@
   engine.cables = {
     SECTIONS: SECTIONS,
     LIMITS: LIMITS,
+    X_PER_KM: X_PER_KM,
+    START_FACTOR: START_FACTOR,
+    START_COSPHI: START_COSPHI,
+    START_LIMIT: START_LIMIT,
     dataOf: dataOf,
     ohmsOf: ohmsOf,
     compute: compute,
+    suggestSection: suggestSection,
     of: of
   };
 })(window);

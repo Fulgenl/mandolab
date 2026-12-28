@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guia do MandoLab</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+</head>
+<body class="guide-page">
+  <main class="guide">
+    <header>
+      <h1>Guia do MandoLab</h1>
+      <p>Desenha um esquema elétrico de comando, põe-no a funcionar e vê o que acontece. Não é preciso instalar
+        nada nem ter ligação: abre <code>index.html</code> e está pronto.</p>
+      <p><a href="index.html?lang=pt">Abrir o MandoLab</a></p>
+      <nav class="guide-langs" aria-label="Idiomas do guia">
+        <a href="guia.html" hreflang="es">Español</a>
+        <a href="guia-en.html" hreflang="en">English</a>
+        <a href="guia-fr.html" hreflang="fr">Français</a>
+        <a href="guia-de.html" hreflang="de">Deutsch</a>
+        <a href="guia-it.html" hreflang="it">Italiano</a>
+        <a href="guia-pt.html" hreflang="pt" aria-current="page">Português</a>
+        <a href="guia-ru.html" hreflang="ru">Русский</a>
+      </nav>
+    </header>
+
+    <nav aria-label="Índice">
+      <ol>
+        <li><a href="#probar">Vê-lo funcionar num minuto</a></li>
+        <li><a href="#primero">O teu primeiro circuito</a></li>
+        <li><a href="#entender">Como se lê um esquema de comando</a></li>
+        <li><a href="#simular">Simular</a></li>
+        <li><a href="#cables">Calcular os cabos</a></li>
+        <li><a href="#automata">Programar um autómato</a></li>
+        <li><a href="#neumatica">Pneumática</a></li>
+        <li><a href="#paginas">Várias páginas</a></li>
+        <li><a href="#cade">Trazer um desenho do CADe SIMU</a></li>
+        <li><a href="#guardar">Guardar e imprimir</a></li>
+        <li><a href="#problemas">Se algo não funcionar</a></li>
+        <li><a href="#limites">O que não faz</a></li>
+      </ol>
+    </nav>
+
+    <section id="probar">
+      <h2>1. Vê-lo funcionar num minuto</h2>
+      <ol>
+        <li>Clica em <strong>Ver exemplos</strong> e abre «Marcha e paragem com enclausuramento».</li>
+        <li>Prime <kbd>F5</kbd> para o executar.</li>
+        <li>Clica no botão de marcha do desenho. O contactor fecha, a lâmpada acende e continua acesa ao largar.</li>
+        <li>Clica no botão de paragem. A lâmpada apaga-se.</li>
+      </ol>
+      <figure>
+        <img src="img/marcha-paro.svg" alt="Esquema de marcha e paragem com enclausuramento">
+        <figcaption>Marcha e paragem com enclausuramento, um dos treze exemplos.</figcaption>
+      </figure>
+      <p>Depois de ver um exemplo, clica em <strong>Prática guiada</strong>: há três desafios com um fio em falta.
+        A correção não olha para o desenho, executa o circuito com os seus botões.</p>
+    </section>
+
+    <section id="primero">
+      <h2>2. O teu primeiro circuito</h2>
+      <p>Uma lâmpada com o seu interruptor:</p>
+      <ol>
+        <li>Na lista da esquerda, clica em <strong>Fonte monofásica</strong> e depois na área de desenho.</li>
+        <li>Coloca do mesmo modo um <strong>Interruptor</strong> e uma <strong>Lâmpada / piloto</strong>.</li>
+        <li>Clica no borne <strong>L</strong> da fonte e depois no borne <strong>1</strong> do
+          interruptor. Já tens o primeiro fio.</li>
+        <li>Une o borne <strong>2</strong> do interruptor ao borne de cima da lâmpada, e o de baixo
+          ao borne <strong>N</strong> da fonte.</li>
+        <li>Prime <kbd>F5</kbd> e clica no interruptor. A lâmpada acende.</li>
+      </ol>
+      <p>Para corrigir: arrasta uma peça para a mover, <kbd>R</kbd> roda-a, <kbd>Del</kbd> apaga-a e
+        <kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz. <kbd>Esc</kbd> cancela um fio a meio.</p>
+    </section>
+
+    <section id="entender">
+      <h2>3. Como se lê um esquema de comando</h2>
+      <p>Quase todos têm duas partes. A <strong>potência</strong> leva a corrente ao motor. O
+        <strong>comando</strong> decide quando: é um circuito pequeno com botões, sensores e bobinas.</p>
+      <dl>
+        <dt>Bobina e contactos</dt>
+        <dd>Um contactor desenha-se repartido: a bobina no comando e os seus contactos onde forem precisos.
+          Reconhecem-se porque têm o mesmo nome, por exemplo KM1. Quando a bobina recebe tensão, movem-se todos ao mesmo tempo.</dd>
+        <dt>NA e NF</dt>
+        <dd>NA é normalmente aberto: não deixa passar até ser acionado. NF é normalmente fechado: deixa passar até
+          ser acionado. Um botão de marcha costuma ser NA e um de paragem NF.</dd>
+        <dt>Enclausuramento</dt>
+        <dd>Um contacto NA do próprio contactor, em paralelo com o botão de marcha. Mantém a bobina alimentada
+          quando largas o botão.</dd>
+        <dt>Relé térmico</dt>
+        <dd>Protege o motor de uma sobrecarga. Ao disparar, o seu contacto 95-96 abre-se e corta o comando; o 97-98
+          fecha-se e costuma acender um piloto de avaria.</dd>
+        <dt>Proteções</dt>
+        <dd>O magnetotérmico e o fusível cortam um curto-circuito. O diferencial corta uma fuga para a terra.</dd>
+      </dl>
+      <p>Para seguir um esquema, começa na fase L do comando e avança até à bobina: tudo o que estiver pelo meio
+        tem de estar fechado para o contactor fechar.</p>
+    </section>
+
+    <section id="simular">
+      <h2>4. Simular</h2>
+      <ul>
+        <li><kbd>F5</kbd> executa. Os fios com tensão e as peças ativas mudam de cor.</li>
+        <li>Aciona botões, seletores e sensores com um clique no desenho ou no painel da direita.</li>
+        <li>Nesse painel também podes provocar uma sobrecarga, disparar uma proteção e rearmá-la.</li>
+        <li>Os pontos em movimento marcam o percurso da corrente: sai pela fase e volta pelo neutro.
+          Em <strong>Animação</strong> podes escolher <strong>Eletrões</strong>, que vão e vêm como em corrente alternada.</li>
+        <li>Marca <strong>Medidas no esquema</strong> para ver volts e amperes em cada troço. Arrasta uma leitura
+          para a separar das outras e faz duplo clique nela para a ocultar; o botão
+          <strong>Mostrar as leituras ocultas</strong> devolve-a ao seu lugar. A lista de cargas mostra também os ohms.
+          Calculam-se com os dados de placa; um cabo sem comprimento nem secção conta como ideal.</li>
+        <li>Ao lado de cada bobina aparecem os contactos que aciona. Clica num para ir até ele.</li>
+        <li><strong>Rever o esquema</strong> procura bornes sem fio, contactos sem bobina e nomes repetidos.</li>
+      </ul>
+    </section>
+
+    <section id="cables">
+      <h2>5. Calcular os cabos</h2>
+      <ol>
+        <li>Seleciona um cabo e escreve o seu comprimento e a sua secção. Para os pôr em todos os que faltam, abre
+          <strong>Cálculo de cabos</strong> na ficha do projeto.</li>
+        <li>Se souberes a corrente de curto-circuito da rede, escreve-a na ficha da fonte (Icc).</li>
+        <li>Executa e põe as cargas em marcha: a janela diz quantos volts perde cada uma e avisa se passa
+          de 3 % em iluminação ou de 5 % no resto.</li>
+      </ol>
+      <p>Para a queda e o curto-circuito mínimo conta a resistência do cabo a 70 °C, e a 20 °C para o máximo, mais
+        uma reatância orientativa de 0,08 Ω/km. Também estima a queda no arranque de um motor (6 vezes a corrente
+        nominal e cosseno 0,35) e avisa se passar de 15 %. Se uma carga passar do limite, a janela sugere a menor
+        secção normalizada que o corrige em todos os cabos com dados; é orientativa e não escolhe a proteção.</p>
+      <p>O exemplo <strong>Queda de tensão numa linha longa</strong> já vem preparado.</p>
+    </section>
+
+    <section id="automata">
+      <h2>6. Programar um autómato</h2>
+      <p>Coloca um <strong>Autómato compacto</strong>, alimenta-o entre L e N, seleciona-o e clica em
+        <strong>Programar</strong>. Escreve-se uma linha por saída e ao lado aparece o seu desenho em contactos.</p>
+      <dl>
+        <dt><code>Q1 = (I1 OR Q1) AND NOT I2</code></dt>
+        <dd>Marcha com I1, paragem com I2 e enclausuramento.</dd>
+        <dt><code>T1 = TON(I1, 3s)</code></dt>
+        <dd>Temporizador: T1 fica ativo quando I1 está a 1 há três segundos.</dd>
+        <dt><code>C1 = CTU(I3, I4, 5)</code></dt>
+        <dd>Contador: C1 fica ativo à quinta pressão de I3; I4 põe-no a zero.</dd>
+      </dl>
+      <p>As saídas são contactos: levam a Q1 o que ligares em C.</p>
+    </section>
+
+    <section id="neumatica">
+      <h2>7. Pneumática</h2>
+      <ol>
+        <li>Une o compressor, a válvula e o cilindro pelas suas bocas: esses cabos desenham-se como tubos.</li>
+        <li>Para mover uma válvula elétrica, põe o mesmo nome (YV1, por exemplo) nela e na eletroválvula
+          do comando, em <strong>Dispositivo</strong>.</li>
+        <li>Na ficha do cilindro escreve que fins de curso aciona: ao chegar, os seus contactos mudam.</li>
+      </ol>
+      <p>O exemplo <strong>Vaivém de um cilindro</strong> já traz tudo montado.</p>
+    </section>
+
+    <section id="paginas">
+      <h2>8. Várias páginas</h2>
+      <p>Prime <strong>+ Página</strong> por baixo da área de desenho para separar, por exemplo, potência e comando.
+        Um duplo clique numa aba muda-lhe o nome. Uma bobina aciona os seus contactos mesmo que estejam noutra página.</p>
+      <p>Para continuar um cabo noutra página, põe uma peça <strong>Ligação</strong> em cada uma com o mesmo
+        nome: são o mesmo ponto elétrico.</p>
+    </section>
+
+    <section id="cade">
+      <h2>9. Trazer um desenho do CADe SIMU</h2>
+      <p>Arrasta o ficheiro <code>.cad</code> para a área de desenho. As peças são recolocadas e os cabos voltam a ser
+        traçados, por isso o desenho não fica idêntico, mas a ligação é a do desenho original.</p>
+      <p>Lê o relatório que aparece: diz que peças não foram reconhecidas e que cabos do original não chegam a tocar-se.
+        Essas falhas não se unem sozinhas; se forem um descuido, liga-os tu. Também se aceitam ficheiros
+        <code>.dxf</code> de texto.</p>
+    </section>
+
+    <section id="guardar">
+      <h2>10. Guardar e imprimir</h2>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> guarda o projeto num ficheiro <code>.json</code>. No Chrome e no Edge escreve
+          sempre sobre o mesmo; no Firefox e no Safari descarrega uma cópia de cada vez.</li>
+        <li><strong>Exportar</strong> cria um PDF, um SVG ou um PNG. O PDF leva todas as páginas; o SVG e o PNG,
+          só a que estás a ver.</li>
+        <li>O seletor da barra muda o idioma: espanhol, inglês, francês, alemão, italiano, português ou russo.
+          O PDF, o SVG e o PNG saem no idioma escolhido; o que escreveres e o CSV não se traduzem.
+          Este guia também está nos outros seis idiomas: usa as ligações em cima.</li>
+        <li><strong>Lista</strong> dá as peças e os cabos, e pode ser exportada para uma folha de cálculo.</li>
+        <li>Se fechares sem guardar, ao voltar é-te oferecido o rascunho. Fica guardado nesse navegador durante 14 dias:
+          não substitui guardar o ficheiro.</li>
+      </ul>
+    </section>
+
+    <section id="problemas">
+      <h2>11. Se algo não funcionar</h2>
+      <dl>
+        <dt>Carrego num comando e não acontece nada</dt>
+        <dd>Confirma que a simulação está em marcha (<kbd>F5</kbd>).</dd>
+        <dt>Um contactor não fecha</dt>
+        <dd>Prime «Rever o esquema». O mais habitual é um borne sem fio, um térmico disparado ou um contacto
+          NF aberto no caminho.</dd>
+        <dt>Dois cabos cruzam-se e não ligam</dt>
+        <dd>É o correto: um cruzamento não une. Para os unir, começa ou termina o cabo clicando no outro.</dd>
+        <dt>Um contacto não segue a sua bobina</dt>
+        <dd>Seleciona-o e escreve em «Dispositivo» o mesmo nome da bobina.</dd>
+        <dt>A simulação para ao editar</dt>
+        <dd>É normal quando mudas peças ou cabos. Volta a premir <kbd>F5</kbd>.</dd>
+      </dl>
+    </section>
+
+    <section id="limites">
+      <h2>12. O que não faz</h2>
+      <p>O MandoLab serve para aprender, desenhar e comprovar a lógica de um esquema. O cálculo de cabos é
+        orientativo: usa uma reatância fixa e um arranque padrão de motor, e não escolhe proteções. A prática
+        corrige a cablagem, não a qualidade da montagem. O autómato não imita nenhuma marca nem se liga a equipamentos
+        reais, e o ar simula-se sem pressões nem caudais exatos.</p>
+      <p class="guide-warning"><strong>Antes de montar uma instalação real, o esquema tem de ser revisto por um técnico
+        qualificado.</strong> Funcionar na simulação não garante que seja seguro nem regulamentar.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guide de MandoLab</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+</head>
+<body class="guide-page">
+  <main class="guide">
+    <header>
+      <h1>Guide de MandoLab</h1>
+      <p>Dessinez un schéma électrique de commande, mettez-le en marche et regardez ce qui se passe. Rien à
+        installer, aucune connexion nécessaire : ouvrez <code>index.html</code> et c'est tout.</p>
+      <p><a href="index.html?lang=fr">Ouvrir MandoLab</a></p>
+      <nav class="guide-langs" aria-label="Langues du guide">
+        <a href="guia.html" hreflang="es">Español</a>
+        <a href="guia-en.html" hreflang="en">English</a>
+        <a href="guia-fr.html" hreflang="fr" aria-current="page">Français</a>
+        <a href="guia-de.html" hreflang="de">Deutsch</a>
+        <a href="guia-it.html" hreflang="it">Italiano</a>
+        <a href="guia-pt.html" hreflang="pt">Português</a>
+        <a href="guia-ru.html" hreflang="ru">Русский</a>
+      </nav>
+    </header>
+
+    <nav aria-label="Sommaire">
+      <ol>
+        <li><a href="#probar">Le voir fonctionner en une minute</a></li>
+        <li><a href="#primero">Votre premier circuit</a></li>
+        <li><a href="#entender">Comment lire un schéma de commande</a></li>
+        <li><a href="#simular">Simuler</a></li>
+        <li><a href="#cables">Calculer les câbles</a></li>
+        <li><a href="#automata">Programmer un automate</a></li>
+        <li><a href="#neumatica">Pneumatique</a></li>
+        <li><a href="#paginas">Plusieurs pages</a></li>
+        <li><a href="#cade">Importer un plan de CADe SIMU</a></li>
+        <li><a href="#guardar">Enregistrer et imprimer</a></li>
+        <li><a href="#problemas">Si quelque chose ne marche pas</a></li>
+        <li><a href="#limites">Ce qu'il ne fait pas</a></li>
+      </ol>
+    </nav>
+
+    <section id="probar">
+      <h2>1. Le voir fonctionner en une minute</h2>
+      <ol>
+        <li>Cliquez sur <strong>Voir les exemples</strong> et chargez « Marche et arrêt avec maintien ».</li>
+        <li>Appuyez sur <kbd>F5</kbd> pour l'exécuter.</li>
+        <li>Cliquez sur le bouton marche du dessin. Le contacteur colle, la lampe s'allume et reste allumée quand vous relâchez.</li>
+        <li>Cliquez sur le bouton arrêt. La lampe s'éteint.</li>
+      </ol>
+      <figure>
+        <img src="img/marcha-paro.svg" alt="Schéma de marche et arrêt avec maintien">
+        <figcaption>Marche et arrêt avec maintien, l'un des treize exemples.</figcaption>
+      </figure>
+      <p>Une fois un exemple observé, cliquez sur <strong>Pratique guidée</strong> : trois défis attendent avec
+        un fil manquant. La correction ne regarde pas le dessin, elle exécute le circuit avec ses boutons.</p>
+    </section>
+
+    <section id="primero">
+      <h2>2. Votre premier circuit</h2>
+      <p>Une lampe avec son interrupteur :</p>
+      <ol>
+        <li>Dans la liste de gauche, cliquez sur <strong>Source monophasée</strong> puis sur la zone de dessin.</li>
+        <li>Placez de la même façon un <strong>Interrupteur</strong> et une <strong>Lampe / voyant</strong>.</li>
+        <li>Cliquez sur la borne <strong>L</strong> de la source puis sur la borne <strong>1</strong> de
+          l'interrupteur. Vous avez votre premier fil.</li>
+        <li>Reliez la borne <strong>2</strong> de l'interrupteur à la borne du haut de la lampe, et celle du bas
+          à la borne <strong>N</strong> de la source.</li>
+        <li>Appuyez sur <kbd>F5</kbd> et cliquez sur l'interrupteur. La lampe s'allume.</li>
+      </ol>
+      <p>Pour corriger : faites glisser une pièce pour la déplacer, <kbd>R</kbd> la fait pivoter,
+        <kbd>Suppr</kbd> l'efface et <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule. <kbd>Échap</kbd> annule un fil à moitié tracé.</p>
+    </section>
+
+    <section id="entender">
+      <h2>3. Comment lire un schéma de commande</h2>
+      <p>Presque tous ont deux parties. La <strong>puissance</strong> amène le courant au moteur. La
+        <strong>commande</strong> décide quand : c'est un petit circuit avec des boutons, des capteurs et des bobines.</p>
+      <dl>
+        <dt>Bobine et contacts</dt>
+        <dd>Un contacteur se dessine en morceaux : la bobine dans la commande et ses contacts là où il faut. On les
+          reconnaît parce qu'ils portent le même nom, par exemple KM1. Quand la bobine est alimentée, ils bougent
+          tous ensemble.</dd>
+        <dt>NO et NF</dt>
+        <dd>NO signifie normalement ouvert : il ne laisse pas passer avant d'être actionné. NF signifie normalement
+          fermé : il laisse passer jusqu'à ce qu'on l'actionne. Un bouton marche est en général NO et un bouton arrêt, NF.</dd>
+        <dt>Maintien</dt>
+        <dd>Un contact NO du contacteur lui-même, en parallèle avec le bouton marche. Il garde la bobine alimentée
+          lorsque vous relâchez le bouton.</dd>
+        <dt>Relais thermique</dt>
+        <dd>Protège le moteur contre les surcharges. Quand il déclenche, son contact 95-96 s'ouvre et coupe la
+          commande ; le 97-98 se ferme et allume souvent un voyant de défaut.</dd>
+        <dt>Protections</dt>
+        <dd>Le disjoncteur magnétothermique et le fusible coupent un court-circuit. Le différentiel coupe une fuite à la terre.</dd>
+      </dl>
+      <p>Pour suivre un schéma, partez de la phase L de la commande et avancez jusqu'à la bobine : tout ce qui se
+        trouve entre les deux doit être fermé pour que le contacteur colle.</p>
+    </section>
+
+    <section id="simular">
+      <h2>4. Simuler</h2>
+      <ul>
+        <li><kbd>F5</kbd> exécute. Les fils sous tension et les pièces actives changent de couleur.</li>
+        <li>Actionnez les boutons, sélecteurs et capteurs d'un clic sur le dessin ou depuis le panneau de droite.</li>
+        <li>Dans ce panneau, vous pouvez aussi provoquer une surcharge, déclencher une protection et la réarmer.</li>
+        <li>Les points en mouvement montrent le trajet du courant : il sort par la phase et revient par le neutre.
+          Dans <strong>Animation</strong>, vous pouvez choisir <strong>Électrons</strong>, qui vont et viennent comme en
+          courant alternatif.</li>
+        <li>Cochez <strong>Mesures sur le schéma</strong> pour voir les volts et les ampères sur chaque tronçon.
+          Faites glisser une mesure pour l'écarter des autres et double-cliquez dessus pour la masquer ; le bouton
+          <strong>Afficher les mesures masquées</strong> la remet à sa place. La liste des charges montre aussi les
+          ohms. Elles sont calculées à partir des données de plaque ; un câble sans longueur ni section compte comme idéal.</li>
+        <li>À côté de chaque bobine apparaissent les contacts qu'elle actionne. Cliquez sur l'un pour y aller.</li>
+        <li><strong>Vérifier le schéma</strong> cherche les bornes sans fil, les contacts sans bobine et les noms répétés.</li>
+      </ul>
+    </section>
+
+    <section id="cables">
+      <h2>5. Calculer les câbles</h2>
+      <ol>
+        <li>Sélectionnez un câble et saisissez sa longueur et sa section. Pour les mettre à tous ceux qui en manquent,
+          ouvrez <strong>Calcul des câbles</strong> dans la fiche du projet.</li>
+        <li>Si vous connaissez le courant de court-circuit du réseau, saisissez-le dans la fiche de la source (Icc).</li>
+        <li>Exécutez et mettez les charges en marche : la fenêtre indique combien de volts chacune perd et prévient
+          au-delà de 3 % pour l'éclairage ou de 5 % pour le reste.</li>
+      </ol>
+      <p>Pour la chute de tension et le court-circuit minimal, le calcul tient compte de la résistance du câble à
+        70 °C, et à 20 °C pour le maximal, plus une réactance indicative de 0,08 Ω/km. Il estime aussi la chute au
+        démarrage d'un moteur (6 fois le courant nominal et cosinus 0,35) et prévient au-delà de 15 %. Si une charge
+        dépasse sa limite, la fenêtre propose la plus petite section normalisée qui la ramène dans les limites sur
+        tous les câbles renseignés ; c'est indicatif et elle ne choisit pas la protection.</p>
+      <p>L'exemple <strong>Chute de tension sur une longue ligne</strong> est prêt à essayer.</p>
+    </section>
+
+    <section id="automata">
+      <h2>6. Programmer un automate</h2>
+      <p>Placez un <strong>Automate compact</strong>, alimentez-le entre L et N, sélectionnez-le et cliquez sur
+        <strong>Programmer</strong>. On écrit une ligne par sortie et son schéma en contacts apparaît à côté.</p>
+      <dl>
+        <dt><code>Q1 = (I1 OR Q1) AND NOT I2</code></dt>
+        <dd>Marche avec I1, arrêt avec I2 et maintien.</dd>
+        <dt><code>T1 = TON(I1, 3s)</code></dt>
+        <dd>Temporisateur : T1 s'active quand I1 est à 1 depuis trois secondes.</dd>
+        <dt><code>C1 = CTU(I3, I4, 5)</code></dt>
+        <dd>Compteur : C1 s'active à la cinquième impulsion sur I3 ; I4 le remet à zéro.</dd>
+      </dl>
+      <p>Les sorties sont des contacts : elles amènent à Q1 ce que vous branchez sur C.</p>
+    </section>
+
+    <section id="neumatica">
+      <h2>7. Pneumatique</h2>
+      <ol>
+        <li>Reliez le compresseur, le distributeur et le vérin par leurs orifices : ces fils sont dessinés comme des tubes.</li>
+        <li>Pour actionner un distributeur électrique, donnez-lui le même nom (YV1, par exemple) qu'à l'électrovanne
+          de la commande, dans <strong>Dispositif</strong>.</li>
+        <li>Dans la fiche du vérin, indiquez les fins de course qu'il touche : à leur arrivée, leurs contacts changent.</li>
+      </ol>
+      <p>L'exemple <strong>Va-et-vient d'un vérin</strong> est entièrement monté.</p>
+    </section>
+
+    <section id="paginas">
+      <h2>8. Plusieurs pages</h2>
+      <p>Cliquez sur <strong>+ Page</strong> sous la zone de dessin pour séparer, par exemple, puissance et commande.
+        Un double-clic sur un onglet le renomme. Une bobine actionne ses contacts même s'ils sont sur une autre page.</p>
+      <p>Pour continuer un fil sur une autre page, placez une pièce <strong>Liaison</strong> sur chacune avec le même
+        nom : elles forment le même point électrique.</p>
+    </section>
+
+    <section id="cade">
+      <h2>9. Importer un plan de CADe SIMU</h2>
+      <p>Faites glisser le fichier <code>.cad</code> sur la zone de dessin. Les pièces sont replacées et les fils
+        retracés : le dessin n'est pas identique, mais les connexions sont celles du plan.</p>
+      <p>Lisez le rapport qui s'affiche : il indique les pièces non reconnues et les fils du plan d'origine qui ne se
+        touchent pas tout à fait. Ces vides ne se rejoignent pas tout seuls ; si c'est un oubli, câblez-les vous-même.
+        Les fichiers <code>.dxf</code> texte sont aussi acceptés.</p>
+    </section>
+
+    <section id="guardar">
+      <h2>10. Enregistrer et imprimer</h2>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> enregistre le projet dans un fichier <code>.json</code>. Dans Chrome et Edge, il
+          écrit toujours dans le même ; dans Firefox et Safari, une copie est téléchargée à chaque fois.</li>
+        <li><strong>Exporter</strong> crée un PDF, un SVG ou un PNG. Le PDF contient toutes les pages ; le SVG et le PNG,
+          seulement celle que vous regardez.</li>
+        <li>Le sélecteur de la barre change la langue : espagnol, anglais, français, allemand, italien, portugais ou russe.
+          Le PDF, le SVG et le PNG sortent dans la langue choisie ; ce que vous écrivez et le CSV ne sont pas traduits.
+          Ce guide existe aussi dans les six autres langues : utilisez les liens ci-dessus.</li>
+        <li><strong>Liste</strong> donne les pièces et les câbles, et peut être exportée vers un tableur.</li>
+        <li>Si vous fermez sans enregistrer, au retour le brouillon vous est proposé. Il est gardé dans ce navigateur
+          pendant 14 jours : il ne remplace pas l'enregistrement du fichier.</li>
+      </ul>
+    </section>
+
+    <section id="problemas">
+      <h2>11. Si quelque chose ne marche pas</h2>
+      <dl>
+        <dt>J'actionne une commande et rien ne se passe</dt>
+        <dd>Vérifiez que la simulation est en marche (<kbd>F5</kbd>).</dd>
+        <dt>Un contacteur ne colle pas</dt>
+        <dd>Cliquez sur « Vérifier le schéma ». Le plus fréquent est une borne sans fil, un thermique déclenché ou un contact
+          NF ouvert sur le chemin.</dd>
+        <dt>Deux fils se croisent et ne se connectent pas</dt>
+        <dd>C'est normal : un croisement ne relie pas. Pour les relier, commencez ou terminez le fil en cliquant sur l'autre.</dd>
+        <dt>Un contact ne suit pas sa bobine</dt>
+        <dd>Sélectionnez-le et saisissez dans « Dispositif » le même nom que la bobine.</dd>
+        <dt>La simulation s'arrête quand je modifie</dt>
+        <dd>C'est normal quand vous changez des pièces ou des fils. Appuyez de nouveau sur <kbd>F5</kbd>.</dd>
+      </dl>
+    </section>
+
+    <section id="limites">
+      <h2>12. Ce qu'il ne fait pas</h2>
+      <p>MandoLab sert à apprendre, concevoir et vérifier la logique d'un schéma. Le calcul des câbles est
+        indicatif : il utilise une réactance fixe et un démarrage standard de moteur, et ne choisit pas les
+        protections. La pratique corrige le câblage, pas la qualité du montage. L'automate n'imite aucune marque et
+        ne se connecte pas à des équipements réels ; l'air est simulé sans pressions ni débits exacts.</p>
+      <p class="guide-warning"><strong>Avant de monter une installation réelle, un technicien qualifié doit vérifier
+        le schéma.</strong> Qu'il fonctionne en simulation ne garantit pas qu'il soit sûr ni conforme à la réglementation.</p>
+    </section>
+  </main>
+</body>
+</html>

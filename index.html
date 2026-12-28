@@ -122,6 +122,9 @@
         <button class="icon-btn" type="button" data-dialog="dlg-examples" data-tip="Esquemas de ejemplo" aria-label="Abrir esquemas de ejemplo">
           <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
         </button>
+        <button class="icon-btn" type="button" data-dialog="dlg-practice" data-tip="Retos de práctica" aria-label="Abrir los retos de práctica">
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"></use></svg>
+        </button>
         <button class="icon-btn" type="button" data-action="save" data-tip="Guardar (Ctrl+S)" aria-label="Guardar proyecto">
           <svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>
         </button>
@@ -268,6 +271,7 @@
             </div>
             <div class="welcome-actions">
               <button class="btn btn--primary" type="button" data-dialog="dlg-examples">Ver ejemplos</button>
+              <button class="btn btn--ghost" type="button" data-dialog="dlg-practice">Práctica guiada</button>
               <button class="btn btn--ghost" type="button" data-action="import">Importar .cad o .dxf</button>
               <a class="btn btn--ghost" href="guia.html" target="_blank" rel="noopener">Leer la guía</a>
               <button class="btn btn--ghost" type="button" data-dialog="dlg-shortcuts">Ver atajos</button>
@@ -275,6 +279,20 @@
             </div>
           </article>
         </div>
+
+        <!-- Panel del reto abierto: se queda sobre el lienzo mientras se completa. -->
+        <aside class="practice-hud" id="practice-hud" hidden aria-label="Reto de práctica">
+          <p class="eyebrow">Reto de práctica</p>
+          <strong class="practice-hud-title" id="practice-hud-title"></strong>
+          <p class="practice-goal" id="practice-goal"></p>
+          <p class="practice-hint" id="practice-hint" hidden></p>
+          <p class="practice-feedback" id="practice-feedback" aria-live="polite"></p>
+          <div class="practice-actions">
+            <button class="btn btn--sm btn--primary" type="button" id="practice-check">Comprobar</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="practice-show-hint" aria-expanded="false">Ver pista</button>
+            <button class="btn btn--sm btn--ghost" type="button" id="practice-exit">Salir</button>
+          </div>
+        </aside>
 
         <!-- Asas para recuperar un panel plegado. Solo se ven cuando lo está. -->
         <button class="panel-rail panel-rail--left" type="button" data-panel-toggle="palette"
@@ -414,6 +432,7 @@
                 </select>
               </label>
               <label><input type="checkbox" id="sim-measures"> Medidas en el esquema</label>
+              <button class="btn btn--sm" type="button" id="sim-measures-reset" hidden>Mostrar las lecturas ocultas</button>
             </div>
             <div class="sim-controls" id="sim-controls"></div>
             <p class="card-hint" id="sim-hint">Ejecuta el circuito y observa el resaltado de cables y bobinas.</p>
@@ -443,7 +462,7 @@
       <span class="status-dot" aria-hidden="true"></span>
       <span id="status-text">Listo</span>
       <span class="status-sep" aria-hidden="true"></span>
-      <span class="status-version" id="status-version">v1.2.0</span>
+      <span class="status-version" id="status-version">v1.3.0</span>
     </div>
 
     <div class="status-center">
@@ -659,6 +678,39 @@
     </div>
   </dialog>
 
+  <!-- RETOS DE PRÁCTICA -->
+  <dialog class="dialog dialog--practice" id="dlg-practice" aria-labelledby="dlg-practice-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Aula</p>
+        <h2 class="dialog-title" id="dlg-practice-title">Práctica guiada</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <p class="dialog-text">
+        Practica lo que has aprendido con tres retos. Cada uno parte de un esquema al que le falta
+        algo: léelo, complétalo y pulsa «Comprobar». La corrección ejecuta el circuito con sus
+        mandos, así que no basta con que el dibujo lo parezca.
+      </p>
+      <p class="examples-summary" id="practice-summary" aria-live="polite">0 de 3 retos conseguidos</p>
+      <div class="examples-grid" id="practice-list"></div>
+      <p class="dialog-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>Al abrir un reto se carga una copia sin guardar. Pulsa F5 para ver el circuito,
+        añade o corrige el cable que falta, y vuelve a pulsar F5 antes de «Comprobar».</span>
+      </p>
+    </div>
+
+    <div class="dialog-foot">
+      <button class="btn btn--ghost btn--sm" type="button" id="practice-reset" hidden>Borrar progreso</button>
+      <form method="dialog"><button class="btn btn--ghost" type="submit">Cerrar</button></form>
+    </div>
+  </dialog>
+
   <!-- LISTA DE PIEZAS Y CABLES -->
   <dialog class="dialog dialog--parts" id="dlg-parts" aria-labelledby="dlg-parts-title">
     <div class="dialog-head">
@@ -755,6 +807,13 @@
         <tbody></tbody>
       </table>
       <p class="card-hint" id="cables-drops-empty"></p>
+      <p class="card-hint" id="cables-suggest" hidden></p>
+      <h3 class="calc-title">Arranque de motores</h3>
+      <table class="parts-table calc-table" id="cables-start" hidden>
+        <thead><tr><th scope="col">Motor</th><th scope="col">Tensión</th><th scope="col">Caída</th><th scope="col">Aviso</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="card-hint" id="cables-start-empty"></p>
       <h3 class="calc-title">Corriente de cortocircuito</h3>
       <table class="parts-table calc-table" id="cables-faults" hidden>
         <thead><tr><th scope="col">Pieza</th><th scope="col">Máxima</th><th scope="col">Mínima</th></tr></thead>
@@ -767,7 +826,7 @@
         <div id="cables-form"></div>
         <button class="btn btn--sm" type="button" id="cables-apply">Poner estos datos</button>
       </div>
-      <p class="card-hint">Cuenta la resistencia del cable a 70 °C para la caída y para el cortocircuito mínimo, y a 20 °C para el máximo. No cuenta la reactancia ni el arranque de los motores. Límites: 3 % en alumbrado y 5 % en lo demás. Un técnico cualificado debe revisar cualquier instalación real.</p>
+      <p class="card-hint">Cuenta la resistencia del cable a 70 °C para la caída y para el cortocircuito mínimo, y a 20 °C para el máximo, más una reactancia orientativa de 0,08 Ω/km. En el arranque supone un motor con corriente directa de 6 veces la nominal y coseno 0,35, y avisa si la tensión cae más del 15 %. Límites: 3 % en alumbrado y 5 % en lo demás. Un técnico cualificado debe revisar cualquier instalación real.</p>
     </div>
 
     <div class="dialog-foot">
@@ -1039,12 +1098,16 @@
         </span>
         <div>
           <p class="about-name">MandoLab</p>
-          <p class="about-version" id="about-version">Versión 1.2.0</p>
+          <p class="about-version" id="about-version">Versión 1.3.0</p>
         </div>
       </div>
       <p class="about-text">
         Simulador de esquemas eléctricos de mando y automatismos que funciona en el navegador,
         sin instalar nada y sin conexión.
+      </p>
+      <p class="about-text">
+        Créditos: Fulgenl, idea, dirección y pruebas. Claude y DeepSeek, programación asistida por IA.
+        Mencionarlos no implica que respalden el proyecto.
       </p>
       <div class="about-grid">
         <div><span class="about-label">Tecnología</span><span>HTML, CSS y JavaScript puro</span></div>
@@ -1089,6 +1152,7 @@
   <script src="js/examples/filtro.js"></script>
   <script src="js/examples/circuits-mas.js"></script>
   <script src="js/examples/circuits-calculo.js"></script>
+  <script src="js/examples/practica.js"></script>
   <script src="js/io/pages.js"></script>
   <script src="js/io/project-extra.js"></script>
   <script src="js/io/project.js"></script>
@@ -1173,6 +1237,7 @@
   <script src="js/ui/cajetin.js"></script>
   <script src="js/ui/borrador.js"></script>
   <script src="js/ui/ejemplos.js"></script>
+  <script src="js/ui/practica.js"></script>
   <script src="js/ui/listado.js"></script>
   <script src="js/ui/listado-texto.js"></script>
   <script src="js/ui/listado-tablas.js"></script>
@@ -1208,6 +1273,7 @@
   <script src="js/i18n/ru-2.js"></script>
   <script src="js/i18n/ru-3.js"></script>
   <script src="js/i18n/extra.js"></script>
+  <script src="js/i18n/v131.js"></script>
   <script src="js/i18n/calculo-1.js"></script>
   <script src="js/i18n/calculo-2.js"></script>
   <script src="js/i18n/calculo-3.js"></script>

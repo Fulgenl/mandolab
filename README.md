@@ -13,16 +13,21 @@ instalar nada y sin conexión.
 2. Abre `index.html` con doble clic.
 3. Pulsa «Ver ejemplos», carga uno y ejecútalo con `F5`.
 
-La guía completa está en `guia.html`.
+La guía completa está en `guia.html`, también en inglés, francés, alemán, italiano, portugués y ruso
+(`guia-en.html` … `guia-ru.html`).
 
 ## Qué hace
 
 - 60 componentes con símbolos según UNE-EN 60617 y trece esquemas de ejemplo.
 - Simulación de contactores, temporizadores, sensores, térmicos, diferenciales y cortocircuitos.
-- Cálculo orientativo de la caída de tensión y de la corriente de cortocircuito.
+  Las cargas resistivas en serie, como dos lámparas, comparten la tensión.
+- Práctica guiada con tres retos que se corrigen ejecutando el circuito.
+- Cálculo orientativo de la caída de tensión y de la corriente de cortocircuito, con reactancia,
+  arranque de motores y sugerencia de sección.
 - Autómata compacto programable, con vista en contactos.
 - Neumática: cilindros, válvulas, reguladores y electroválvulas.
-- Medidas de voltios, amperios y ohmios, y animación del recorrido de la corriente.
+- Medidas de voltios, amperios y ohmios, animación del recorrido de la corriente y lecturas que se
+  pueden mover u ocultar.
 - Interfaz y PDF en español, inglés, francés, alemán, italiano, portugués y ruso.
 - Proyectos de varias páginas, revisión del esquema y lista de piezas y cables.
 - Importa `.cad` de CADe SIMU y `.dxf` de texto. Exporta PDF, SVG, PNG y CSV.
@@ -31,14 +36,18 @@ La guía completa está en `guia.html`.
 ## Navegadores
 
 Comprobado en Microsoft Edge y en Firefox 162, en Windows. Chrome usa el mismo motor que Edge. Safari, Linux y
-macOS no se han probado. Está pensado para una ventana de al menos 980 px de ancho.
+macOS no se han probado. Está pensado para una ventana de al menos 980 px de ancho, con ratón y teclado.
+Las guías traducidas están revisadas de forma automática; falta que las lea un hablante nativo de cada idioma.
 
 ## Límites
 
-El cálculo de cables es orientativo: no cuenta la reactancia, el arranque de los motores ni la elección de protecciones.
-El autómata no imita a ninguna marca ni se conecta a equipos reales, y el aire se simula sin presiones ni caudales exactos.
-Es una herramienta para aprender y diseñar: antes de montar una instalación real, el esquema debe revisarlo un
-técnico cualificado.
+El cálculo de cables es orientativo: usa una reactancia fija de 0,08 Ω/km y un arranque estándar de motor
+(6 veces la corriente nominal y coseno 0,35), y no elige protecciones. La sección que sugiere es una
+orientación, no un proyecto. La práctica corrige el cableado, no la calidad del montaje.
+Los termostatos, presostatos y el flotador se accionan a mano: no leen una temperatura, presión o nivel
+reales ni tienen consigna numérica. El autómata no imita a ninguna marca ni se conecta a equipos reales, y el
+aire se simula sin presiones ni caudales exactos. Es una herramienta para aprender y diseñar: antes de montar
+una instalación real, el esquema debe revisarlo un técnico cualificado.
 
 ## Fallos y sugerencias
 

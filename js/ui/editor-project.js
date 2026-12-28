@@ -257,6 +257,44 @@
     return true;
   }
 
+  /* Lectura de medidas de un cable: el doble clic la oculta o la vuelve a
+     mostrar. El arrastre guarda su desplazamiento (editor-pointer.js). */
+  function toggleWireMeasure(id) {
+    const wire = Editor.findWire(id);
+    if (!wire) return null;
+
+    Editor.pushHistory('measure:' + id);
+    const next = Object.assign({}, wire.measure || {});
+    if (next.hidden) delete next.hidden;
+    else next.hidden = true;
+    if (next.hidden || next.dx !== undefined) wire.measure = next;
+    else delete wire.measure;
+    Editor.render();
+    Editor.emitChange('measure');
+    Editor.emitStatus();
+    return Boolean(next.hidden);
+  }
+
+  /* Devuelve a la vista todas las lecturas ocultas. */
+  function clearHiddenMeasures() {
+    const wires = Editor.whole().wires.filter(function (wire) {
+      return wire.measure && wire.measure.hidden;
+    });
+    if (!wires.length) return 0;
+
+    Editor.pushHistory('measure:show');
+    wires.forEach(function (wire) {
+      const next = Object.assign({}, wire.measure);
+      delete next.hidden;
+      if (next.dx !== undefined) wire.measure = next;
+      else delete wire.measure;
+    });
+    Editor.render();
+    Editor.emitChange('measure');
+    Editor.emitStatus();
+    return wires.length;
+  }
+
   /* Historial -------------------------------------------------------------- */
   /* Instantánea del proyecto antes de cada cambio. `key` agrupa los cambios
      seguidos sobre lo mismo dentro de COALESCE_MS. */
@@ -348,6 +386,8 @@
   Editor.reset = resetProject;
   Editor.rename = renameProject;
   Editor.resetWireLabel = resetWireLabel;
+  Editor.toggleWireMeasure = toggleWireMeasure;
+  Editor.clearHiddenMeasures = clearHiddenMeasures;
 
   Editor.pushHistory = pushHistory;
   Editor.undo = undo;

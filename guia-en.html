@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MandoLab Guide</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+</head>
+<body class="guide-page">
+  <main class="guide">
+    <header>
+      <h1>MandoLab Guide</h1>
+      <p>Draw an electrical control diagram, run it and see what happens. There is nothing to install and no
+        connection is needed: open <code>index.html</code> and that's it.</p>
+      <p><a href="index.html?lang=en">Open MandoLab</a></p>
+      <nav class="guide-langs" aria-label="Guide languages">
+        <a href="guia.html" hreflang="es">Español</a>
+        <a href="guia-en.html" hreflang="en" aria-current="page">English</a>
+        <a href="guia-fr.html" hreflang="fr">Français</a>
+        <a href="guia-de.html" hreflang="de">Deutsch</a>
+        <a href="guia-it.html" hreflang="it">Italiano</a>
+        <a href="guia-pt.html" hreflang="pt">Português</a>
+        <a href="guia-ru.html" hreflang="ru">Русский</a>
+      </nav>
+    </header>
+
+    <nav aria-label="Contents">
+      <ol>
+        <li><a href="#probar">See it work in a minute</a></li>
+        <li><a href="#primero">Your first circuit</a></li>
+        <li><a href="#entender">Reading a control diagram</a></li>
+        <li><a href="#simular">Simulating</a></li>
+        <li><a href="#cables">Calculating cables</a></li>
+        <li><a href="#automata">Programming a PLC</a></li>
+        <li><a href="#neumatica">Pneumatics</a></li>
+        <li><a href="#paginas">Multiple pages</a></li>
+        <li><a href="#cade">Bringing in a CADe SIMU drawing</a></li>
+        <li><a href="#guardar">Saving and printing</a></li>
+        <li><a href="#problemas">If something does not work</a></li>
+        <li><a href="#limites">What it does not do</a></li>
+      </ol>
+    </nav>
+
+    <section id="probar">
+      <h2>1. See it work in a minute</h2>
+      <ol>
+        <li>Click <strong>View examples</strong> and load “Start and stop with latching”.</li>
+        <li>Press <kbd>F5</kbd> to run it.</li>
+        <li>Click the start pushbutton in the drawing. The contactor picks up, the lamp lights and stays on when you release it.</li>
+        <li>Click the stop pushbutton. The lamp goes off.</li>
+      </ol>
+      <figure>
+        <img src="img/marcha-paro.svg" alt="Start and stop circuit with latching">
+        <figcaption>Start and stop with latching, one of the thirteen examples.</figcaption>
+      </figure>
+      <p>Once you have seen an example, click <strong>Guided practice</strong>: there are three challenges with
+        a wire missing. Marking does not look at the drawing; it runs the circuit with its buttons.</p>
+    </section>
+
+    <section id="primero">
+      <h2>2. Your first circuit</h2>
+      <p>A lamp with its switch:</p>
+      <ol>
+        <li>In the list on the left, click <strong>Single-phase supply</strong> and then click the canvas.</li>
+        <li>Place a <strong>Switch</strong> and a <strong>Lamp / pilot light</strong> in the same way.</li>
+        <li>Click terminal <strong>L</strong> on the supply and then terminal <strong>1</strong> on the
+          switch. That is your first wire.</li>
+        <li>Join terminal <strong>2</strong> of the switch to the top terminal of the lamp, and the bottom
+          terminal to terminal <strong>N</strong> of the supply.</li>
+        <li>Press <kbd>F5</kbd> and click the switch. The lamp lights.</li>
+      </ol>
+      <p>To correct things: drag a part to move it, <kbd>R</kbd> rotates it, <kbd>Del</kbd> deletes it and
+        <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. <kbd>Esc</kbd> cancels a half-drawn wire.</p>
+    </section>
+
+    <section id="entender">
+      <h2>3. Reading a control diagram</h2>
+      <p>Almost all diagrams have two parts. The <strong>power circuit</strong> carries current to the motor.
+        The <strong>control circuit</strong> decides when: it is a small circuit with pushbuttons, sensors and coils.</p>
+      <dl>
+        <dt>Coil and contacts</dt>
+        <dd>A contactor is drawn in pieces: the coil in the control circuit and its contacts wherever they are
+          needed. You recognise them because they share the same name, for example KM1. When the coil is
+          energised, they all move together.</dd>
+        <dt>NO and NC</dt>
+        <dd>NO means normally open: it does not conduct until actuated. NC means normally closed: it conducts
+          until actuated. A start button is usually NO and a stop button NC.</dd>
+        <dt>Latching</dt>
+        <dd>A NO contact of the contactor itself, in parallel with the start pushbutton. It keeps the coil
+          energised when you release the button.</dd>
+        <dt>Thermal relay</dt>
+        <dd>Protects the motor from overload. When it trips, its 95-96 contact opens and breaks the control
+          circuit; 97-98 closes and usually lights a fault lamp.</dd>
+        <dt>Protections</dt>
+        <dd>The circuit breaker and fuse clear a short circuit. The residual-current device disconnects an earth leakage.</dd>
+      </dl>
+      <p>To follow a diagram, start at phase L of the control circuit and work towards the coil: everything in
+        between must be closed for the contactor to pick up.</p>
+    </section>
+
+    <section id="simular">
+      <h2>4. Simulating</h2>
+      <ul>
+        <li><kbd>F5</kbd> runs the circuit. Live wires and active parts change colour.</li>
+        <li>Operate pushbuttons, selectors and sensors with a click on the drawing or from the panel on the right.</li>
+        <li>In that panel you can also cause an overload, trip a protection and reset it.</li>
+        <li>The moving dots show the path of the current: out along the phase and back through the neutral.
+          Under <strong>Animation</strong> you can choose <strong>Electrons</strong>, which move back and forth as in
+          alternating current.</li>
+        <li>Tick <strong>Measurements on the diagram</strong> to see volts and amps on each section. Drag a
+          reading to move it apart from the others and double-click it to hide it; the
+          <strong>Show hidden readings</strong> button brings it back to its place. The load list also shows ohms.
+          They are calculated from nameplate data; a wire without length or cross-section counts as ideal.</li>
+        <li>Next to each coil you can see the contacts it operates. Click one to jump to it.</li>
+        <li><strong>Review diagram</strong> looks for terminals without a wire, contacts without a coil and repeated names.</li>
+      </ul>
+    </section>
+
+    <section id="cables">
+      <h2>5. Calculating cables</h2>
+      <ol>
+        <li>Select a wire and enter its length and cross-section. To fill these in on every wire that lacks them, open
+          <strong>Cable calculation</strong> in the project sheet.</li>
+        <li>If you know the short-circuit current of the supply, enter it in the supply sheet (Icc).</li>
+        <li>Run the circuit and start the loads: the window says how many volts each one loses and warns if it exceeds
+          3 % for lighting or 5 % for everything else.</li>
+      </ol>
+      <p>For the voltage drop and minimum short-circuit current it counts the cable resistance at 70 °C, and at
+        20 °C for the maximum, plus an indicative reactance of 0.08 Ω/km. It also estimates the drop when a motor
+        starts (6 times rated current at 0.35 power factor) and warns above 15 %. If a load exceeds its limit, the
+        window suggests the smallest standard cross-section that brings every wire with data within the limit; it
+        is indicative and does not choose the protection.</p>
+      <p>The example <strong>Voltage drop on a long line</strong> comes ready to try.</p>
+    </section>
+
+    <section id="automata">
+      <h2>6. Programming a PLC</h2>
+      <p>Place a <strong>Compact PLC</strong>, supply it between L and N, select it and click
+        <strong>Program</strong>. Write one line per output; its contact drawing appears beside it.</p>
+      <dl>
+        <dt><code>Q1 = (I1 OR Q1) AND NOT I2</code></dt>
+        <dd>Start with I1, stop with I2 and latch.</dd>
+        <dt><code>T1 = TON(I1, 3s)</code></dt>
+        <dd>Timer: T1 turns on when I1 has been 1 for three seconds.</dd>
+        <dt><code>C1 = CTU(I3, I4, 5)</code></dt>
+        <dd>Counter: C1 turns on at the fifth press of I3; I4 resets it to zero.</dd>
+      </dl>
+      <p>The outputs are contacts: they carry to Q1 whatever you connect to C.</p>
+    </section>
+
+    <section id="neumatica">
+      <h2>7. Pneumatics</h2>
+      <ol>
+        <li>Join the compressor, valve and cylinder by their ports: those wires are drawn as tubes.</li>
+        <li>To move an electric valve, give it and the solenoid valve in the control circuit the same name
+          (YV1, for example), in <strong>Device</strong>.</li>
+        <li>In the cylinder sheet, enter which limit switches it hits: when it reaches them, their contacts change.</li>
+      </ol>
+      <p>The example <strong>Cylinder out and back</strong> comes fully assembled.</p>
+    </section>
+
+    <section id="paginas">
+      <h2>8. Multiple pages</h2>
+      <p>Click <strong>+ Page</strong> below the canvas to separate, for example, power and control. Double-click
+        a tab to rename it. A coil moves its contacts even when they are on another page.</p>
+      <p>To continue a wire on another page, place a <strong>Link</strong> part on each page with the same
+        name: they are the same electrical point.</p>
+    </section>
+
+    <section id="cade">
+      <h2>9. Bringing in a CADe SIMU drawing</h2>
+      <p>Drag the <code>.cad</code> file onto the canvas. Parts are rearranged and wires are routed again, so the
+        drawing does not stay identical, but the connections are those of the original drawing.</p>
+      <p>Read the report that appears: it says which parts were not recognised and which wires in the original
+        drawing do not quite touch. Those gaps are not joined automatically; if they are an oversight, wire them
+        yourself. Text <code>.dxf</code> files are also accepted.</p>
+    </section>
+
+    <section id="guardar">
+      <h2>10. Saving and printing</h2>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>S</kbd> saves the project to a <code>.json</code> file. In Chrome and Edge it
+          always writes over the same file; in Firefox and Safari a copy is downloaded each time.</li>
+        <li><strong>Export</strong> creates a PDF, an SVG or a PNG. The PDF contains every page; the SVG and PNG,
+          only the page you are looking at.</li>
+        <li>The selector in the top bar changes the language: Spanish, English, French, German, Italian, Portuguese or Russian.
+          The PDF, SVG and PNG are produced in the chosen language; anything you type and the CSV are not translated.
+          This guide is also available in the other six languages: use the links above.</li>
+        <li><strong>List</strong> gives the parts and wires, and can be exported to a spreadsheet.</li>
+        <li>If you close without saving, when you come back you are offered the draft. It is kept in that browser
+          for 14 days: it is not a substitute for saving the file.</li>
+      </ul>
+    </section>
+
+    <section id="problemas">
+      <h2>11. If something does not work</h2>
+      <dl>
+        <dt>I press a control and nothing happens</dt>
+        <dd>Check that the simulation is running (<kbd>F5</kbd>).</dd>
+        <dt>A contactor does not pick up</dt>
+        <dd>Click “Review diagram”. The usual causes are a terminal without a wire, a tripped thermal relay or an
+          open NC contact in the path.</dd>
+        <dt>Two wires cross and do not connect</dt>
+        <dd>That is correct: a crossing does not join. To join them, start or end the wire by clicking on the other one.</dd>
+        <dt>A contact does not follow its coil</dt>
+        <dd>Select it and enter the same name as the coil in “Device”.</dd>
+        <dt>The simulation stops when I edit</dt>
+        <dd>That is normal when you change parts or wires. Press <kbd>F5</kbd> again.</dd>
+      </dl>
+    </section>
+
+    <section id="limites">
+      <h2>12. What it does not do</h2>
+      <p>MandoLab is for learning, designing and checking the logic of a diagram. Cable calculation is
+        indicative: it uses a fixed reactance and a standard motor start, and does not choose protections. Practice
+        checks the wiring, not the quality of the installation. The PLC does not imitate any brand or connect to real
+        equipment, and air is simulated without exact pressures or flow rates.</p>
+      <p class="guide-warning"><strong>Before building a real installation, a qualified technician must check the
+        diagram.</strong> Working in the simulation does not guarantee that it is safe or compliant with regulations.</p>
+    </section>
+  </main>
+</body>
+</html>

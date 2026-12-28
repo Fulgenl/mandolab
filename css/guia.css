@@ -54,6 +54,19 @@
   background: var(--surface-3);
 }
 
+/* Selector de idioma de la guía: enlaces estáticos, sin JavaScript. */
+.guide-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.guide .guide-langs a { text-decoration: none; }
+.guide .guide-langs a:hover { text-decoration: underline; }
+.guide .guide-langs a[aria-current="page"] { color: var(--text); font-weight: 700; }
+
 @media print {
   .guide { padding: 0; }
   .guide nav { display: none; }

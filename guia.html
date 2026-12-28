@@ -18,6 +18,15 @@
       <p>Dibuja un esquema eléctrico de mando, ponlo en marcha y mira qué pasa. No hace falta instalar nada
         ni tener conexión: abre <code>index.html</code> y ya está.</p>
       <p><a href="index.html">Abrir MandoLab</a></p>
+      <nav class="guide-langs" aria-label="Idiomas de la guía">
+        <a href="guia.html" hreflang="es" aria-current="page">Español</a>
+        <a href="guia-en.html" hreflang="en">English</a>
+        <a href="guia-fr.html" hreflang="fr">Français</a>
+        <a href="guia-de.html" hreflang="de">Deutsch</a>
+        <a href="guia-it.html" hreflang="it">Italiano</a>
+        <a href="guia-pt.html" hreflang="pt">Português</a>
+        <a href="guia-ru.html" hreflang="ru">Русский</a>
+      </nav>
     </header>
 
     <nav aria-label="Contenido">
@@ -49,6 +58,8 @@
         <img src="img/marcha-paro.svg" alt="Esquema de marcha y paro con enclavamiento">
         <figcaption>Marcha y paro con enclavamiento, uno de los trece ejemplos.</figcaption>
       </figure>
+      <p>Cuando hayas visto un ejemplo, pulsa <strong>Práctica guiada</strong>: hay tres retos con un cable
+        sin poner. La corrección no mira el dibujo, ejecuta el circuito con sus botones.</p>
     </section>
 
     <section id="primero">
@@ -101,9 +112,10 @@
         <li>Los puntos en movimiento marcan el recorrido de la corriente: sale por la fase y vuelve por el neutro.
           En <strong>Animación</strong> puedes elegir <strong>Electrones</strong>, que van y vienen como en
           corriente alterna.</li>
-        <li>Marca <strong>Medidas en el esquema</strong> para ver voltios y amperios en cada tramo. La lista de
-          cargas muestra además los ohmios. Se calculan con los datos de placa; un
-          cable sin longitud ni sección cuenta como ideal.</li>
+        <li>Marca <strong>Medidas en el esquema</strong> para ver voltios y amperios en cada tramo. Arrastra una
+          lectura para separarla de las demás y haz doble clic en ella para ocultarla; el botón
+          <strong>Mostrar las lecturas ocultas</strong> la devuelve a su sitio. La lista de cargas muestra además
+          los ohmios. Se calculan con los datos de placa; un cable sin longitud ni sección cuenta como ideal.</li>
         <li>Junto a cada bobina aparecen los contactos que mueve. Pulsa uno para ir a él.</li>
         <li><strong>Revisar el esquema</strong> busca bornes sin cable, contactos sin bobina y nombres repetidos.</li>
       </ul>
@@ -118,6 +130,11 @@
         <li>Ejecuta y pon en marcha las cargas: la ventana dice cuántos voltios pierde cada una y avisa si pasa
           del 3 % en alumbrado o del 5 % en lo demás.</li>
       </ol>
+      <p>Para la caída y el cortocircuito mínimo cuenta la resistencia del cable a 70 °C, y a 20 °C para el
+        máximo, más una reactancia orientativa de 0,08 Ω/km. También estima la caída al arrancar un motor
+        (6 veces la corriente nominal y coseno 0,35) y avisa si pasa del 15 %. Si una carga se pasa del límite,
+        la ventana sugiere la menor sección normalizada que lo corrige en todos los cables con datos; es
+        orientativa y no elige la protección.</p>
       <p>El ejemplo <strong>Caída de tensión en una línea larga</strong> lo trae preparado.</p>
     </section>
 
@@ -173,7 +190,7 @@
           solo la que estás viendo.</li>
         <li>El selector de la barra cambia el idioma: español, inglés, francés, alemán, italiano, portugués o ruso.
           El PDF, el SVG y el PNG salen en el idioma elegido; lo que escribas tú y el CSV no se traducen.
-          Esta guía está solo en español.</li>
+          Esta guía también está en los otros seis idiomas: usa los enlaces de arriba.</li>
         <li><strong>Lista</strong> da las piezas y los cables, y se puede exportar a una hoja de cálculo.</li>
         <li>Si cierras sin guardar, al volver se te ofrece recuperar el borrador. Se guarda en ese navegador
           durante 14 días: no sustituye a guardar el archivo.</li>
@@ -200,9 +217,9 @@
     <section id="limites">
       <h2>12. Lo que no hace</h2>
       <p>MandoLab sirve para aprender, diseñar y comprobar la lógica de un esquema. El cálculo de cables es
-        orientativo: no cuenta la reactancia, el arranque de los motores ni la elección de protecciones. El
-        autómata no imita a ninguna marca ni se conecta a equipos reales, y el aire se simula sin presiones
-        ni caudales exactos.</p>
+        orientativo: usa una reactancia fija y un arranque estándar de motor, y no elige protecciones. La
+        práctica corrige el cableado, no la calidad del montaje. El autómata no imita a ninguna marca ni se
+        conecta a equipos reales, y el aire se simula sin presiones ni caudales exactos.</p>
       <p class="guide-warning"><strong>Antes de montar una instalación real, el esquema debe revisarlo un técnico
         cualificado.</strong> Que funcione en la simulación no garantiza que sea seguro ni reglamentario.</p>
     </section>

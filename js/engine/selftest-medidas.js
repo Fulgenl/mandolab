@@ -86,6 +86,40 @@
         if (!short.fault || Object.keys(short.wires).length) throw new Error('Mide en cortocircuito');
         return 'El cable tiene tensión pero 0 A; en cortocircuito no se inventan medidas';
       }
+    },
+    {
+      name: 'Dos lámparas en serie se encienden a medias',
+      run: function () {
+        const project = {
+          components: [comp('G', 'fuente-1f'), comp('A', 'lampara'), comp('B', 'lampara')],
+          wires: wires(['G:L>A:1', 'A:2>B:1', 'B:2>G:N'])
+        };
+        const snapshot = engine.solve(project, {});
+        if (!snapshot.energized.A || !snapshot.energized.B) throw new Error('La serie no se enciende');
+        const result = engine.medidas.compute(project, snapshot);
+        near(result.loads.A[0].voltage, 115, 'Tensión de cada lámpara');
+        near(result.loads.B[0].voltage, 115, 'Tensión de la segunda');
+        near(result.loads.A[0].current, 115 / result.loads.A[0].ohms, 'Intensidad de la serie');
+        near(result.loads.A[0].current, result.loads.B[0].current, 'Misma intensidad en las dos');
+        near(result.wires.w1.current, result.loads.A[0].current, 'El cable del medio lleva la serie');
+        if (!result.wires.w1.direction) throw new Error('El cable del medio no se mueve');
+
+        /* Una serie que no llega a ningún potencial de vuelta no conduce. */
+        const open = {
+          components: [comp('G', 'fuente-1f'), comp('A', 'lampara'), comp('B', 'lampara')],
+          wires: wires(['G:L>A:1', 'A:2>B:1'])
+        };
+        const idle = engine.solve(open, {});
+        if (idle.energized.A || idle.energized.B) throw new Error('Enciende una serie abierta');
+        /* Dos bobinas en serie no se dan por buenas: el mando no cambia. */
+        const coils = {
+          components: [comp('G', 'fuente-1f'), comp('K1', 'bobina-contactor'), comp('K2', 'bobina-contactor')],
+          wires: wires(['G:L>K1:A1', 'K1:A2>K2:A1', 'K2:A2>G:N'])
+        };
+        const control = engine.solve(coils, {});
+        if (control.energized.K1 || control.energized.K2) throw new Error('Dos bobinas en serie se activan');
+        return '115 V y 0,13 A en cada lámpara; la serie abierta no conduce';
+      }
     }
   );
 })(window);

@@ -16,6 +16,27 @@
         const size = i18n.size('en');
         if (size < 800) throw new Error('faltan textos: ' + size);
         ['fr', 'de', 'it', 'pt', 'ru'].forEach(function (code) { same(i18n.size(code), size); });
+
+        /* Además del número, cada clave debe existir en todos, tener texto y
+           conservar el mismo número de huecos «{}». */
+        const maps = {};
+        (CADE.I18nQueue || []).forEach(function (item) {
+          const map = maps[item[0]] = maps[item[0]] || {};
+          Object.keys(item[1]).forEach(function (key) { map[key] = item[1][key]; });
+        });
+        const keys = Object.keys(maps.en || {});
+        const holes = function (text) { return (String(text).match(/\{\}/g) || []).length; };
+        ['fr', 'de', 'it', 'pt', 'ru'].forEach(function (code) {
+          keys.forEach(function (key) {
+            const value = maps[code][key];
+            if (typeof value !== 'string' || !value.trim()) {
+              throw new Error(code + ': falta el texto de «' + key + '»');
+            }
+            if (holes(value) !== holes(key)) {
+              throw new Error(code + ': huecos distintos en «' + key + '»');
+            }
+          });
+        });
       }
     },
     {

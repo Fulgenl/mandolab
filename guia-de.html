@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MandoLab-Anleitung</title>
+  <script src="js/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+</head>
+<body class="guide-page">
+  <main class="guide">
+    <header>
+      <h1>MandoLab-Anleitung</h1>
+      <p>Zeichne einen elektrischen Steuerstromlaufplan, starte ihn und sieh zu, was passiert. Nichts zu
+        installieren, keine Verbindung nötig: Öffne <code>index.html</code>, und es kann losgehen.</p>
+      <p><a href="index.html?lang=de">MandoLab öffnen</a></p>
+      <nav class="guide-langs" aria-label="Sprachen der Anleitung">
+        <a href="guia.html" hreflang="es">Español</a>
+        <a href="guia-en.html" hreflang="en">English</a>
+        <a href="guia-fr.html" hreflang="fr">Français</a>
+        <a href="guia-de.html" hreflang="de" aria-current="page">Deutsch</a>
+        <a href="guia-it.html" hreflang="it">Italiano</a>
+        <a href="guia-pt.html" hreflang="pt">Português</a>
+        <a href="guia-ru.html" hreflang="ru">Русский</a>
+      </nav>
+    </header>
+
+    <nav aria-label="Inhalt">
+      <ol>
+        <li><a href="#probar">In einer Minute in Aktion sehen</a></li>
+        <li><a href="#primero">Deine erste Schaltung</a></li>
+        <li><a href="#entender">Einen Steuerstromlaufplan lesen</a></li>
+        <li><a href="#simular">Simulieren</a></li>
+        <li><a href="#cables">Leitungen berechnen</a></li>
+        <li><a href="#automata">Eine SPS programmieren</a></li>
+        <li><a href="#neumatica">Pneumatik</a></li>
+        <li><a href="#paginas">Mehrere Seiten</a></li>
+        <li><a href="#cade">Eine Zeichnung aus CADe SIMU übernehmen</a></li>
+        <li><a href="#guardar">Speichern und drucken</a></li>
+        <li><a href="#problemas">Wenn etwas nicht funktioniert</a></li>
+        <li><a href="#limites">Was es nicht kann</a></li>
+      </ol>
+    </nav>
+
+    <section id="probar">
+      <h2>1. In einer Minute in Aktion sehen</h2>
+      <ol>
+        <li>Klicke auf <strong>Beispiele ansehen</strong> und lade „Ein und Aus mit Selbsthaltung“.</li>
+        <li>Drücke <kbd>F5</kbd>, um sie auszuführen.</li>
+        <li>Klicke auf den Starttaster in der Zeichnung. Das Schütz zieht an, die Lampe leuchtet und bleibt nach dem Loslassen an.</li>
+        <li>Klicke auf den Stopptaster. Die Lampe erlischt.</li>
+      </ol>
+      <figure>
+        <img src="img/marcha-paro.svg" alt="Ein- und Ausschaltung mit Selbsthaltung">
+        <figcaption>Ein und Aus mit Selbsthaltung, eines der dreizehn Beispiele.</figcaption>
+      </figure>
+      <p>Wenn du ein Beispiel gesehen hast, klicke auf <strong>Geführte Übung</strong>: Drei Aufgaben warten, denen
+        jeweils eine Leitung fehlt. Die Auswertung schaut nicht auf die Zeichnung, sondern führt die Schaltung mit
+        ihren Tastern aus.</p>
+    </section>
+
+    <section id="primero">
+      <h2>2. Deine erste Schaltung</h2>
+      <p>Eine Lampe mit ihrem Schalter:</p>
+      <ol>
+        <li>Klicke in der Liste links auf <strong>Einphasige Quelle</strong> und dann auf die Zeichenfläche.</li>
+        <li>Platziere genauso einen <strong>Schalter</strong> und eine <strong>Lampe / Meldeleuchte</strong>.</li>
+        <li>Klicke auf Klemme <strong>L</strong> der Quelle und dann auf Klemme <strong>1</strong> des
+          Schalters. Die erste Leitung steht.</li>
+        <li>Verbinde Klemme <strong>2</strong> des Schalters mit der oberen Klemme der Lampe und die untere
+          mit Klemme <strong>N</strong> der Quelle.</li>
+        <li>Drücke <kbd>F5</kbd> und klicke auf den Schalter. Die Lampe leuchtet.</li>
+      </ol>
+      <p>Zum Korrigieren: Ziehe ein Bauteil, um es zu verschieben, <kbd>R</kbd> dreht es, <kbd>Entf</kbd> löscht es und
+        <kbd>Strg</kbd>+<kbd>Z</kbd> macht rückgängig. <kbd>Esc</kbd> bricht eine halb gezeichnete Leitung ab.</p>
+    </section>
+
+    <section id="entender">
+      <h2>3. Einen Steuerstromlaufplan lesen</h2>
+      <p>Fast alle haben zwei Teile. Der <strong>Leistungsteil</strong> führt den Strom zum Motor. Der
+        <strong>Steuerteil</strong> entscheidet, wann: Er ist eine kleine Schaltung mit Tastern, Sensoren und Spulen.</p>
+      <dl>
+        <dt>Spule und Kontakte</dt>
+        <dd>Ein Schütz wird aufgeteilt gezeichnet: die Spule im Steuerteil und seine Kontakte dort, wo sie gebraucht
+          werden. Man erkennt sie am gleichen Namen, zum Beispiel KM1. Sobald die Spule Spannung bekommt, schalten
+          alle gemeinsam.</dd>
+        <dt>NO und NC</dt>
+        <dd>NO heißt normalerweise offen: Er lässt erst Strom durch, wenn er betätigt wird. NC heißt normalerweise
+          geschlossen: Er lässt Strom durch, bis er betätigt wird. Ein Starttaster ist meist NO, ein Stopptaster NC.</dd>
+        <dt>Selbsthaltung</dt>
+        <dd>Ein NO-Kontakt des Schützes selbst, parallel zum Starttaster. Er hält die Spule versorgt, wenn du den
+          Taster loslässt.</dd>
+        <dt>Thermisches Relais</dt>
+        <dd>Schützt den Motor vor Überlast. Beim Auslösen öffnet sein Kontakt 95-96 und unterbricht die Steuerung;
+          97-98 schließt und schaltet meist eine Störmeldeleuchte ein.</dd>
+        <dt>Schutzeinrichtungen</dt>
+        <dd>Leitungsschutzschalter und Sicherung unterbrechen einen Kurzschluss. Der Fehlerstromschutzschalter unterbricht einen Erdschluss.</dd>
+      </dl>
+      <p>Um einem Plan zu folgen, beginne bei Phase L der Steuerung und arbeite dich bis zur Spule vor: Alles
+        dazwischen muss geschlossen sein, damit das Schütz anzieht.</p>
+    </section>
+
+    <section id="simular">
+      <h2>4. Simulieren</h2>
+      <ul>
+        <li><kbd>F5</kbd> startet. Leitungen unter Spannung und aktive Bauteile ändern ihre Farbe.</li>
+        <li>Betätige Taster, Wahlschalter und Sensoren per Klick in der Zeichnung oder im rechten Bereich.</li>
+        <li>Dort kannst du auch eine Überlast erzeugen, einen Schutz auslösen und ihn wieder einschalten.</li>
+        <li>Die wandernden Punkte zeigen den Weg des Stroms: hinaus über die Phase und zurück über den Neutralleiter.
+          Unter <strong>Animation</strong> kannst du <strong>Elektronen</strong> wählen, die wie beim Wechselstrom hin und her gehen.</li>
+        <li>Setze ein Häkchen bei <strong>Messwerte im Plan</strong>, um Volt und Ampere an jedem Abschnitt zu sehen.
+          Ziehe eine Anzeige, um sie von den anderen zu trennen, und doppelklicke darauf, um sie auszublenden; die
+          Schaltfläche <strong>Verborgene Messwerte anzeigen</strong> holt sie an ihren Platz zurück. Die Lastliste zeigt
+          außerdem die Ohmwerte. Sie werden aus den Typenschilddaten berechnet; eine Leitung ohne Länge und Querschnitt gilt als ideal.</li>
+        <li>Neben jeder Spule erscheinen die Kontakte, die sie betätigt. Klicke auf einen, um dorthin zu springen.</li>
+        <li><strong>Plan prüfen</strong> sucht Klemmen ohne Leitung, Kontakte ohne Spule und doppelte Namen.</li>
+      </ul>
+    </section>
+
+    <section id="cables">
+      <h2>5. Leitungen berechnen</h2>
+      <ol>
+        <li>Wähle eine Leitung und trage Länge und Querschnitt ein. Um beides bei allen fehlenden einzutragen, öffne
+          <strong>Leitungsberechnung</strong> im Projektblatt.</li>
+        <li>Wenn du den Kurzschlussstrom des Netzes kennst, trage ihn im Blatt der Quelle ein (Icc).</li>
+        <li>Starte die Simulation und setze die Lasten in Betrieb: Das Fenster zeigt, wie viele Volt jede verliert, und
+          warnt oberhalb von 3 % bei Beleuchtung oder 5 % bei allem anderen.</li>
+      </ol>
+      <p>Für Spannungsfall und minimalen Kurzschlussstrom zählt der Leitungswiderstand bei 70 °C, bei 20 °C für den
+        maximalen, dazu eine orientierende Reaktanz von 0,08 Ω/km. Außerdem schätzt es den Spannungsfall beim Anlauf
+        eines Motors ab (6-facher Nennstrom, Leistungsfaktor 0,35) und warnt oberhalb von 15 %. Überschreitet eine Last
+        ihren Grenzwert, schlägt das Fenster den kleinsten Normquerschnitt vor, der alle Leitungen mit Angaben wieder
+        in den Grenzwert bringt; das ist orientierend und wählt keinen Schutz aus.</p>
+      <p>Das Beispiel <strong>Spannungsfall auf einer langen Leitung</strong> ist fertig vorbereitet.</p>
+    </section>
+
+    <section id="automata">
+      <h2>6. Eine SPS programmieren</h2>
+      <p>Platziere eine <strong>Kompakt-SPS</strong>, versorge sie zwischen L und N, wähle sie aus und klicke auf
+        <strong>Programmieren</strong>. Man schreibt eine Zeile je Ausgang, daneben erscheint das Kontaktbild.</p>
+      <dl>
+        <dt><code>Q1 = (I1 OR Q1) AND NOT I2</code></dt>
+        <dd>Start mit I1, Stopp mit I2 und Selbsthaltung.</dd>
+        <dt><code>T1 = TON(I1, 3s)</code></dt>
+        <dd>Zeitrelais: T1 schaltet ein, wenn I1 drei Sekunden lang 1 ist.</dd>
+        <dt><code>C1 = CTU(I3, I4, 5)</code></dt>
+        <dd>Zähler: C1 schaltet beim fünften Impuls auf I3 ein; I4 setzt ihn auf null zurück.</dd>
+      </dl>
+      <p>Die Ausgänge sind Kontakte: Sie führen zu Q1, was du an C anschließt.</p>
+    </section>
+
+    <section id="neumatica">
+      <h2>7. Pneumatik</h2>
+      <ol>
+        <li>Verbinde Verdichter, Ventil und Zylinder über ihre Anschlüsse: Diese Leitungen werden als Rohre gezeichnet.</li>
+        <li>Um ein elektrisches Ventil zu betätigen, gib ihm und dem Elektroventil der Steuerung denselben Namen
+          (zum Beispiel YV1), im Feld <strong>Gerät</strong>.</li>
+        <li>Trage im Blatt des Zylinders ein, welche Endschalter er betätigt: Bei Erreichen ändern sich ihre Kontakte.</li>
+      </ol>
+      <p>Das Beispiel <strong>Hin- und Herbewegung eines Zylinders</strong> ist komplett aufgebaut.</p>
+    </section>
+
+    <section id="paginas">
+      <h2>8. Mehrere Seiten</h2>
+      <p>Klicke unter der Zeichenfläche auf <strong>+ Seite</strong>, um zum Beispiel Leistung und Steuerung zu trennen.
+        Ein Doppelklick auf eine Registerkarte benennt sie um. Eine Spule betätigt ihre Kontakte auch auf einer anderen Seite.</p>
+      <p>Um eine Leitung auf einer anderen Seite fortzusetzen, platziere auf jeder Seite ein Bauteil <strong>Verbindung</strong>
+        mit demselben Namen: Sie sind derselbe elektrische Punkt.</p>
+    </section>
+
+    <section id="cade">
+      <h2>9. Eine Zeichnung aus CADe SIMU übernehmen</h2>
+      <p>Ziehe die Datei <code>.cad</code> auf die Zeichenfläche. Die Bauteile werden neu angeordnet und die Leitungen neu
+        verlegt, deshalb sieht die Zeichnung nicht gleich aus, aber die Verbindungen entsprechen dem Plan.</p>
+      <p>Lies den Bericht: Er nennt nicht erkannte Bauteile und Leitungen des Originals, die sich nicht ganz berühren.
+        Diese Lücken werden nicht von selbst geschlossen; wenn es ein Versehen war, verdrahte sie selbst. Auch
+        Textdateien <code>.dxf</code> werden angenommen.</p>
+    </section>
+
+    <section id="guardar">
+      <h2>10. Speichern und drucken</h2>
+      <ul>
+        <li><kbd>Strg</kbd>+<kbd>S</kbd> speichert das Projekt in einer <code>.json</code>-Datei. In Chrome und Edge
+          wird immer dieselbe Datei überschrieben; in Firefox und Safari wird jedes Mal eine Kopie heruntergeladen.</li>
+        <li><strong>Exportieren</strong> erzeugt ein PDF, ein SVG oder ein PNG. Das PDF enthält alle Seiten; SVG und PNG
+          nur die Seite, die du gerade siehst.</li>
+        <li>Die Auswahl in der Leiste wechselt die Sprache: Spanisch, Englisch, Französisch, Deutsch, Italienisch, Portugiesisch oder Russisch.
+          PDF, SVG und PNG erscheinen in der gewählten Sprache; selbst Geschriebenes und die CSV werden nicht übersetzt.
+          Diese Anleitung gibt es auch in den anderen sechs Sprachen: Nutze die Links oben.</li>
+        <li><strong>Liste</strong> liefert die Bauteile und Leitungen und lässt sich in eine Tabellendatei ausführen.</li>
+        <li>Wenn du ohne Speichern schließt, wird dir beim Zurückkehren der Entwurf angeboten. Er bleibt in diesem
+          Browser 14 Tage lang erhalten: Das ersetzt nicht das Speichern der Datei.</li>
+      </ul>
+    </section>
+
+    <section id="problemas">
+      <h2>11. Wenn etwas nicht funktioniert</h2>
+      <dl>
+        <dt>Ich betätige ein Bedienelement und nichts passiert</dt>
+        <dd>Prüfe, ob die Simulation läuft (<kbd>F5</kbd>).</dd>
+        <dt>Ein Schütz zieht nicht an</dt>
+        <dd>Klicke auf „Plan prüfen“. Am häufigsten sind eine Klemme ohne Leitung, ein ausgelöstes Thermorelais oder ein
+          offener NC-Kontakt im Stromweg.</dd>
+        <dt>Zwei Leitungen kreuzen sich und verbinden nicht</dt>
+        <dd>Das ist richtig: Eine Kreuzung verbindet nicht. Um sie zu verbinden, beginne oder beende die Leitung mit einem Klick auf die andere.</dd>
+        <dt>Ein Kontakt folgt seiner Spule nicht</dt>
+        <dd>Wähle ihn aus und trage unter „Gerät“ denselben Namen wie bei der Spule ein.</dd>
+        <dt>Die Simulation stoppt beim Bearbeiten</dt>
+        <dd>Das ist normal, wenn du Bauteile oder Leitungen änderst. Drücke erneut <kbd>F5</kbd>.</dd>
+      </dl>
+    </section>
+
+    <section id="limites">
+      <h2>12. Was es nicht kann</h2>
+      <p>MandoLab dient zum Lernen, Entwerfen und Prüfen der Logik eines Plans. Die Leitungsberechnung ist
+        orientierend: Sie arbeitet mit einer festen Reaktanz und einem üblichen Motoranlauf und wählt keine
+        Schutzeinrichtungen aus. Die Übung prüft die Verdrahtung, nicht die Qualität der Montage. Die SPS imitiert
+        keine Marke und verbindet sich nicht mit echten Geräten; Luft wird ohne genaue Drücke und Durchflüsse simuliert.</p>
+      <p class="guide-warning"><strong>Bevor du eine reale Anlage baust, muss eine Fachkraft den Plan prüfen.</strong>
+        Dass er in der Simulation funktioniert, garantiert weder Sicherheit noch Normgerechtheit.</p>
+    </section>
+  </main>
+</body>
+</html>

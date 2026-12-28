@@ -14,12 +14,14 @@
   function byId(id) { return document.getElementById(id); }
 
   /* Estado que se calcula: el de la simulación o, parada, el de reposo. */
-  function result() {
+  function current() {
     const project = CADE.Editor.whole();
     const info = CADE.Simulation.state().sim;
     const snapshot = (info && info.snapshot) || CADE.engine.solve(project, {});
-    return CADE.engine.cables.of(project, snapshot);
+    return { project: project, snapshot: snapshot, data: CADE.engine.cables.of(project, snapshot) };
   }
+
+  function result() { return current().data; }
 
   function electricWires() {
     const project = CADE.Editor.whole();
@@ -57,6 +59,29 @@
     }).join('');
   }
 
+  function startRows(data) {
+    return Object.keys(data.loads).filter(function (id) { return data.loads[id].start; }).map(function (id) {
+      const start = data.loads[id].start;
+      return '<tr' + (start.over ? ' class="is-over"' : '') + '><th scope="row">' + named(id) + '</th>' +
+        '<td>' + CADE.Medidas.number(start.voltage) + ' V</td>' +
+        '<td>' + start.percent.toFixed(2).replace('.', ',') + ' %</td>' +
+        '<td>' + start.limit + ' %</td></tr>';
+    }).join('');
+  }
+
+  /* Sección orientativa para las cargas que pasan de su límite de caída. */
+  function tips(info) {
+    const list = [];
+    Object.keys(info.data.loads).forEach(function (id) {
+      const load = info.data.loads[id];
+      if (!load.over) return;
+      const section = CADE.engine.cables.suggestSection(info.project, info.snapshot, id);
+      if (section) list.push(named(id) + ': ' + CADE.Medidas.number(section) + ' mm²');
+    });
+    return list.length ? 'Sección orientativa para bajar del límite (en todos los cables con datos): ' +
+      list.join(' · ') + '.' : '';
+  }
+
   function table(target, rows, empty) {
     byId(target).querySelector('tbody').innerHTML = rows;
     byId(target).hidden = !rows;
@@ -66,7 +91,8 @@
 
   function render() {
     if (!dialog || !dialog.open) return;
-    const data = result();
+    const info = current();
+    const data = info.data;
     const missing = electricWires().filter(function (wire) { return !CADE.engine.cables.dataOf(wire); }).length;
     byId('cables-known').textContent = String(data.known);
     byId('cables-missing').textContent = String(missing);
@@ -75,6 +101,11 @@
       ? 'Hay un cortocircuito en el esquema: arréglalo para poder calcular.'
       : 'Ejecuta la simulación y acciona el circuito: solo se calculan las cargas en marcha.';
     table('cables-drops', data.fault ? '' : dropRows(data), none);
+    const tip = data.fault ? '' : tips(info);
+    byId('cables-suggest').textContent = tip;
+    byId('cables-suggest').hidden = !tip;
+    table('cables-start', data.fault ? '' : startRows(data), data.fault ? none
+      : 'Pon en marcha un motor con cables con datos para estimar el arranque.');
     table('cables-faults', data.fault ? '' : faultRows(data), data.fault ? none
       : 'Pon la longitud y la sección de los cables, o la Icc de la fuente, para poder calcularlo.');
 

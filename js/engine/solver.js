@@ -147,6 +147,7 @@
       loads.push({
         id: component.id,
         kind: model.kind,
+        coil: model.kind === 'coil',
         terminals: model.load.slice(),
         masks: [a, b],
         energized: on,
@@ -154,6 +155,68 @@
         power: rating ? rating.power : 0,
         current: on && rating ? rating.current : 0
       });
+    });
+
+    /* Cargas en serie: un nodo intermedio no tiene tensión de fuente, pero si
+       el grupo de cargas unidas a él desemboca en dos potenciales distintos,
+       todas conducen. Las bobinas y los motores trifásicos quedan como estaban. */
+    const groupOf = new Map();
+    const rootOf = function (node) {
+      let root = node;
+      if (!groupOf.has(root)) groupOf.set(root, root);
+      while (groupOf.get(root) !== root) root = groupOf.get(root);
+      while (groupOf.get(node) !== root) {
+        const next = groupOf.get(node);
+        groupOf.set(node, root);
+        node = next;
+      }
+      return root;
+    };
+    const joinLoads = function (a, b) {
+      if (!groupOf.has(a)) groupOf.set(a, a);
+      if (!groupOf.has(b)) groupOf.set(b, b);
+      const ra = rootOf(a);
+      const rb = rootOf(b);
+      if (ra !== rb) groupOf.set(rb, ra);
+    };
+    const endsOf = function (load) {
+      return [network.netOf(load.id, load.terminals[0]), network.netOf(load.id, load.terminals[1])];
+    };
+
+    /* Solo se atraviesan nodos sin tensión propia: un nodo con fase o neutro
+       es un extremo y no se cruza para seguir por otra carga en paralelo. */
+    loads.forEach(function (load) {
+      if (load.kind === 'motor3' || load.coil) return;
+      const ends = endsOf(load);
+      if (ends[0] && ends[1] && !ends[0].mask && !ends[1].mask) joinLoads(ends[0], ends[1]);
+    });
+
+    const groupMask = new Map();
+    const addBoundary = function (interior, mask) {
+      if (!mask) return;
+      const root = rootOf(interior);
+      groupMask.set(root, (groupMask.get(root) || 0) | mask);
+    };
+    loads.forEach(function (load) {
+      if (load.kind === 'motor3' || load.coil) return;
+      const ends = endsOf(load);
+      if (!ends[0] || !ends[1] || ends[0] === ends[1]) return;
+      if (ends[0].mask && !ends[1].mask) addBoundary(ends[1], ends[0].mask);
+      if (ends[1].mask && !ends[0].mask) addBoundary(ends[0], ends[1].mask);
+    });
+
+    const SUPPLY = PHASE.L1 | PHASE.L2 | PHASE.L3 | PHASE.N | PHASE.PE;
+    loads.forEach(function (load) {
+      if (load.kind === 'motor3' || load.coil || load.energized) return;
+      const ends = endsOf(load);
+      if (!ends[0] || !ends[1] || ends[0] === ends[1]) return;
+      if (ends[0].mask && ends[1].mask) return;
+      const interior = ends[0].mask ? ends[1] : ends[0];
+      const mask = (groupMask.get(rootOf(interior)) || 0) | ends[0].mask | ends[1].mask;
+      if ((mask & (PHASE.L1 | PHASE.L2 | PHASE.L3)) && net.bits(mask & SUPPLY) >= 2) {
+        load.energized = true;
+        energized[load.id] = true;
+      }
     });
 
     /* Bobinas energizadas por etiqueta de aparato. */

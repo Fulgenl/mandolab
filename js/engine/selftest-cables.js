@@ -99,6 +99,50 @@
         near(result.wires.p.current * result.wires.p.ohms, result.wires.w0.current * one, 'Reparto');
         return 'Tres fases y reparto en paralelo';
       }
+    },
+    {
+      name: 'Reactancia del cable, arranque de motor y sección sugerida',
+      run: function () {
+        const result = calc(heater(0, CU));
+        const r = 50 / (48 * 2.5);
+        const x = 0.08 * 50 / 1000;
+        near(result.wires.w0.x, x, 'Reactancia por hilo');
+        near(result.wires.w0.r, r, 'Resistencia por hilo');
+        near(result.wires.w0.ohms, Math.hypot(r, x), 'Impedancia del hilo');
+        if (result.wires.w0.x >= result.wires.w0.r) throw new Error('La reactancia no puede mandar en 2,5 mm²');
+
+        /* Motor trifásico: con 100 m de 2,5 mm² el arranque avisa; con 5 m, no. */
+        const motor = function (cable) {
+          return {
+            components: [comp('G', 'fuente-3f'), comp('M', 'motor-3f')],
+            wires: wires(['G:L1>M:U1', 'G:L2>M:V1', 'G:L3>M:W1'], cable)
+          };
+        };
+        const long = calc(motor({ length: 600, section: 2.5, material: 'cu' }));
+        if (!long.loads.M.start) throw new Error('No calcula el arranque del motor');
+        if (!long.loads.M.start.over || long.loads.M.start.limit !== 15) throw new Error('No avisa del arranque');
+        if (!(long.loads.M.start.percent > long.loads.M.percent)) throw new Error('El arranque debe caer más que el régimen');
+        const short = calc(motor({ length: 5, section: 6, material: 'cu' }));
+        if (short.loads.M.start.over) throw new Error('Con cable corto no debe avisar');
+        if (short.loads.M.start.percent <= 0) throw new Error('El arranque siempre tiene alguna caída');
+        const ideal = calc(motor(undefined));
+        if (ideal.loads.M.start.percent > 0.001) throw new Error('Sin datos de cable no hay caída');
+
+        /* Sección sugerida: 4 mm² aún pasa del 5 % a 120 m; 6 mm² lo cumple. */
+        const project = heater(0, { length: 120, section: 2.5, material: 'cu' });
+        const snapshot = engine.solve(project, {});
+        const far = calc(project);
+        if (!far.loads.R.over) throw new Error('120 m de 2,5 mm² debe pasarse');
+        if (engine.cables.suggestSection(project, snapshot, 'R') !== 6) {
+          throw new Error('La sugerencia debería ser 6 mm²: ' + engine.cables.suggestSection(project, snapshot, 'R'));
+        }
+        const thick = heater(0, { length: 120, section: 6, material: 'cu' });
+        const thickSnapshot = engine.solve(thick, {});
+        if (engine.cables.suggestSection(thick, thickSnapshot, 'R') !== null) {
+          throw new Error('Si ya cumple no debe sugerir nada');
+        }
+        return 'Reactancia 0,08 Ω/km, arranque 6×In y 6 mm² sugeridos';
+      }
     }
   );
 })(window);

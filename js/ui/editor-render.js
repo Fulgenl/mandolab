@@ -260,8 +260,9 @@
       '" text-anchor="' + at.anchor + '">' + escapeHtml(String(number)) + '</text>';
   }
 
-  /* La lectura va en el centro del tramo más largo, al otro lado del número. */
-  function measureMarkup(points, text) {
+  /* La lectura va en el centro del tramo más largo, al otro lado del número.
+     `place` es el ajuste guardado en el cable: { dx, dy } y/o { hidden }. */
+  function measureMarkup(points, text, place) {
     let best = 1;
     let length = -1;
     for (let i = 1; i < points.length; i += 1) {
@@ -273,9 +274,13 @@
     const flat = points[best].y === points[best - 1].y;
 
     /* En los tramos verticales se escribe a lo largo, para no pisar al vecino. */
-    const at = flat ? { x: x, y: y + 12 } : { x: x + 10, y: y };
+    let at = flat ? { x: x, y: y + 12 } : { x: x + 10, y: y };
+    const moved = place && Number.isFinite(place.dx) && Number.isFinite(place.dy);
+    if (moved) at = { x: at.x + place.dx, y: at.y + place.dy };
+    const hidden = Boolean(place && place.hidden);
 
-    return '<text class="wire-measure" x="' + fmt(at.x) + '" y="' + fmt(at.y) +
+    return '<text class="wire-measure' + (moved ? ' is-manual' : '') + (hidden ? ' is-hidden' : '') +
+      '" x="' + fmt(at.x) + '" y="' + fmt(at.y) +
       '" text-anchor="middle"' +
       (flat ? '' : ' transform="rotate(-90 ' + fmt(at.x) + ' ' + fmt(at.y) + ')"') + '>' +
       escapeHtml(text) + '</text>';
@@ -321,7 +326,7 @@
       '<circle class="wire-junction" cx="' + fmt(first.x) + '" cy="' + fmt(first.y) + '" r="2.6"/>' +
       '<circle class="wire-junction" cx="' + fmt(last.x) + '" cy="' + fmt(last.y) + '" r="2.6"/>' +
       wireNumberMarkup(points, number, spot) +
-      (measure && measure.current ? measureMarkup(points, reading) : '') +
+      (measure && measure.current ? measureMarkup(points, reading, wire.measure) : '') +
       '</g>';
   }
 

@@ -49,6 +49,18 @@
     document.documentElement.setAttribute(pref.attr, value);
   }
 
+  /* Botón para recuperar las lecturas ocultas con doble clic. Solo se enseña
+     cuando hay alguna. */
+  function syncHidden() {
+    const button = document.getElementById('sim-measures-reset');
+    if (!button || !CADE.Editor || !CADE.Editor.whole) return;
+    const count = CADE.Editor.whole().wires.filter(function (wire) {
+      return wire.measure && wire.measure.hidden;
+    }).length;
+    button.hidden = count === 0;
+    button.textContent = 'Mostrar las lecturas ocultas (' + count + ')';
+  }
+
   function init() {
     PREFS.forEach(function (pref) {
       const control = document.getElementById(pref.id);
@@ -66,6 +78,22 @@
         try { global.localStorage.setItem(pref.key, next); } catch (error) { /* sin memoria */ }
       });
     });
+
+    const reset = document.getElementById('sim-measures-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        if (CADE.Editor && CADE.Editor.clearHiddenMeasures) CADE.Editor.clearHiddenMeasures();
+        syncHidden();
+      });
+    }
+    if (CADE.util && CADE.util.bus) {
+      CADE.util.bus.on('editor:change', syncHidden);
+      CADE.util.bus.on('project:state', syncHidden);
+    }
+    document.addEventListener('change', function (event) {
+      if (event.target && event.target.id === 'sim-measures') syncHidden();
+    });
+    syncHidden();
   }
 
   CADE.Medidas = { number: number, wireText: wireText, loadText: loadText };

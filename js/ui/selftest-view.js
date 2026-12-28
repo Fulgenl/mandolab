@@ -392,5 +392,58 @@
             return 'El número se aparta de piezas, cables y otros números';
           }
         },
+        {
+          name: 'Lecturas de medidas movibles y ocultables',
+          run: function () {
+            const render = CADE.EditorRender;
+            const wire = { id: 'w-1', points: [[0, 100], [200, 100]] };
+            const current = { voltage: 230, current: 0.26, direction: 1, angle: 0 };
+            const base = render.wireMarkup(wire, false, true, 'l1', 1, null, current);
+            if (base.indexOf('wire-measure" x="100" y="112"') === -1) {
+              throw new Error('La lectura no parte del centro del tramo');
+            }
+            const moved = render.wireMarkup(Object.assign({}, wire, { measure: { dx: 20, dy: -10 } }),
+              false, true, 'l1', 1, null, current);
+            if (moved.indexOf('wire-measure is-manual" x="120" y="102"') === -1) {
+              throw new Error('La lectura no se mueve a mano');
+            }
+            const hidden = render.wireMarkup(Object.assign({}, wire, { measure: { hidden: true } }),
+              false, true, 'l1', 1, null, current);
+            if (hidden.indexOf('wire-measure is-hidden') === -1) throw new Error('La lectura oculta no se marca');
+            if (base.indexOf('is-hidden') !== -1) throw new Error('Sin ocultar no debe llevar la clase');
+
+            const project = CADE.io.project.normalize({
+              format: 'mandolab', version: 1, meta: { name: 'Lecturas' }, components: [],
+              wires: [
+                { id: 'w-1', points: [[0, 100], [200, 100]], measure: { dx: 20, dy: -10, hidden: true } },
+                { id: 'w-2', points: [[0, 100], [200, 100]], measure: { dx: 'x', dy: 0 } },
+                { id: 'w-3', points: [[0, 100], [200, 100]], measure: { hidden: 'sí' } }
+              ]
+            });
+            const first = project.wires[0].measure;
+            if (!first || first.dx !== 20 || first.dy !== -10 || first.hidden !== true) {
+              throw new Error('No guarda la lectura movida y oculta');
+            }
+            if (project.wires[1].measure || project.wires[2].measure) {
+              throw new Error('Acepta ajustes de lectura sin sentido');
+            }
+
+            /* Editor: doble clic oculta o muestra y el botón recupera todas. */
+            const Editor = CADE.Editor;
+            Editor.load(project);
+            if (Editor.toggleWireMeasure('w-1') !== false || Editor.findWire('w-1').measure.hidden) {
+              throw new Error('No vuelve a mostrar la lectura oculta');
+            }
+            if (Editor.toggleWireMeasure('w-1') !== true) throw new Error('No oculta la lectura');
+            if (Editor.clearHiddenMeasures() !== 1 || Editor.findWire('w-1').measure.hidden) {
+              throw new Error('No recupera todas las ocultas');
+            }
+            if (Editor.findWire('w-1').measure.dx !== 20) {
+              throw new Error('Al recuperar pierde el desplazamiento manual');
+            }
+            Editor.reset();
+            return 'Se arrastra, se oculta con doble clic y se recupera sin perder su sitio';
+          }
+        },
   );
 })(window);

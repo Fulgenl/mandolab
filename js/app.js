@@ -10,7 +10,7 @@
   const CADE = global.CADE = global.CADE || {};
 
   CADE.App = {
-    version: '1.2.0',
+    version: '1.3.0',
     ready: false
   };
 
@@ -32,6 +32,7 @@
       CADE.Archive.init();
       if (CADE.SheetUI) CADE.SheetUI.init();
       if (CADE.ExamplesUI) CADE.ExamplesUI.init();
+      if (CADE.PracticeUI) CADE.PracticeUI.init();
       if (CADE.PartsList) CADE.PartsList.init();
       CADE.ReviewUI.init();
       CADE.NoteInline.init();
