@@ -9,7 +9,7 @@ instalar nada y sin conexión.
 
 ## Empezar en tu equipo
 
-1. [Descarga el ZIP](https://github.com/Fulgenl/mandolab/archive/refs/heads/main.zip) y descomprime la carpeta entera.
+1. [Descarga el ZIP](https://github.com/Fulgenl/mandolab/releases/download/v1.3.0/MandoLab-1.3.0.zip) y descomprime la carpeta entera.
 2. Abre `index.html` con doble clic.
 3. Pulsa «Ver ejemplos», carga uno y ejecútalo con `F5`.
 
